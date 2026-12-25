@@ -7,7 +7,7 @@
  "teams": {
   "angels-of-death": {
    "file": "teams/angels-of-death.json",
-   "version": "e29f0ca3f76c",
+   "version": "9e5602d0f258",
    "sets": [
     {
      "name": "Angels Of Death",
@@ -16,26 +16,46 @@
     {
      "name": "Blood Ravens by Slambo",
      "count": 22
+    },
+    {
+     "name": "KT24 Angels of Death",
+     "count": 34
+    },
+    {
+     "name": "Lamenters",
+     "count": 22
+    },
+    {
+     "name": "Variety pack: four chapters",
+     "count": 58
     }
    ]
   },
   "battleclade": {
    "file": "teams/battleclade.json",
-   "version": "2bd6b915b6e4",
+   "version": "dedd2b4027e2",
    "sets": [
     {
      "name": "Battleclade",
      "count": 13
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 10
     }
    ]
   },
   "blades-of-khaine": {
    "file": "teams/blades-of-khaine.json",
-   "version": "11a52612e483",
+   "version": "de45308f2c55",
    "sets": [
     {
      "name": "Blades of Khaine by MightyMoth",
      "count": 28
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 20
     }
    ]
   },
@@ -71,11 +91,15 @@
   },
   "celestian-insidiants": {
    "file": "teams/celestian-insidiants.json",
-   "version": "2422f7f2f747",
+   "version": "04f81f82890b",
    "sets": [
     {
      "name": "Celestian Insidiants",
      "count": 12
+    },
+    {
+     "name": "Argent Shroud",
+     "count": 11
     }
    ]
   },
@@ -115,7 +139,7 @@
   },
   "deathwatch": {
    "file": "teams/deathwatch.json",
-   "version": "49e9555ba8c2",
+   "version": "6e1144b7c59d",
    "sets": [
     {
      "name": "Deathwatch by Journey",
@@ -123,6 +147,10 @@
     },
     {
      "name": "Deathwatch by Slambo",
+     "count": 11
+    },
+    {
+     "name": "KT3 operatives DEC 26",
      "count": 11
     }
    ]
@@ -139,11 +167,15 @@
   },
   "exaction-squad": {
    "file": "teams/exaction-squad.json",
-   "version": "059e936993fb",
+   "version": "df3e5c5ecdf7",
    "sets": [
     {
      "name": "Exaction Squad",
      "count": 20
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 15
     }
    ]
   },
@@ -159,11 +191,15 @@
   },
   "farstalker-kinband": {
    "file": "teams/farstalker-kinband.json",
-   "version": "1b709ebb1c2c",
+   "version": "689c0fbba2c7",
    "sets": [
     {
      "name": "Farstalker Kinband",
      "count": 16
+    },
+    {
+     "name": "Farstalker Kinband 2",
+     "count": 17
     }
    ]
   },
@@ -193,31 +229,59 @@
   },
   "goremongers": {
    "file": "teams/goremongers.json",
-   "version": "cda5a536d2d9",
+   "version": "40c0c8e72463",
    "sets": [
     {
      "name": "Goremongers",
+     "count": 8
+    },
+    {
+     "name": "KT3 operatives DEC 26",
      "count": 8
     }
    ]
   },
   "hand-of-the-archon": {
    "file": "teams/hand-of-the-archon.json",
-   "version": "74f952be40c2",
+   "version": "b94d307d491d",
    "sets": [
     {
      "name": "Hand of the Archon by Journey",
      "count": 17
+    },
+    {
+     "name": "Kill Team Hand of the Archon",
+     "count": 16
+    },
+    {
+     "name": "Ready to play KT24",
+     "count": 15
+    },
+    {
+     "name": "KillTeam 2026 Español",
+     "count": 15
+    },
+    {
+     "name": "Hand of Archon Killteam",
+     "count": 14
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 16
     }
    ]
   },
   "hearthkyn-salvagers": {
    "file": "teams/hearthkyn-salvagers.json",
-   "version": "a2fe0855cc1e",
+   "version": "cf52fff904c7",
    "sets": [
     {
      "name": "Hearthkyn by AlAzif",
      "count": 32
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 31
     }
    ]
   },
@@ -228,6 +292,30 @@
     {
      "name": "Hernkyn Yaegirs",
      "count": 13
+    }
+   ]
+  },
+  "hierotek-circle": {
+   "file": "teams/hierotek-circle.json",
+   "version": "fd45d785a8be",
+   "sets": [
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 12
+    }
+   ]
+  },
+  "hunter-clade": {
+   "file": "teams/hunter-clade.json",
+   "version": "795487ce388e",
+   "sets": [
+    {
+     "name": "Updated Roster",
+     "count": 28
+    },
+    {
+     "name": "Hunter Clade KT 3",
+     "count": 21
     }
    ]
   },
@@ -243,11 +331,15 @@
   },
   "inquisitorial-agents": {
    "file": "teams/inquisitorial-agents.json",
-   "version": "a1f959972db2",
+   "version": "ebfd3f5567dd",
    "sets": [
     {
      "name": "Full roster, all options",
      "count": 60
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 13
     }
    ]
   },
@@ -271,29 +363,55 @@
     }
    ]
   },
+  "legionaries": {
+   "file": "teams/legionaries.json",
+   "version": "6cb48ba5958e",
+   "sets": [
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 24
+    }
+   ]
+  },
   "mandrakes": {
    "file": "teams/mandrakes.json",
-   "version": "bf107ca0f17e",
+   "version": "d673e5fdc794",
    "sets": [
     {
      "name": "Mandrakes by AlAzif",
      "count": 9
+    },
+    {
+     "name": "Mandrakes KillTeam",
+     "count": 10
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 10
     }
    ]
   },
   "murderwings": {
    "file": "teams/murderwings.json",
-   "version": "3b9263989319",
+   "version": "328c7096f38e",
    "sets": [
     {
      "name": "Murderwings by MIHLOBASS and bezvvad",
      "count": 12
+    },
+    {
+     "name": "Ravenwing",
+     "count": 10
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 21
     }
    ]
   },
   "nemesis-claw": {
    "file": "teams/nemesis-claw.json",
-   "version": "1f1dccbd905f",
+   "version": "409f88b6ded5",
    "sets": [
     {
      "name": "Nemesis Claw by Draikon",
@@ -302,6 +420,10 @@
     {
      "name": "First Claw by Slambo",
      "count": 15
+    },
+    {
+     "name": "Killteams for Dudes",
+     "count": 10
     }
    ]
   },
@@ -319,9 +441,19 @@
     }
    ]
   },
+  "novitiates": {
+   "file": "teams/novitiates.json",
+   "version": "c4b539ffac0e",
+   "sets": [
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 16
+    }
+   ]
+  },
   "phobos-strike-team": {
    "file": "teams/phobos-strike-team.json",
-   "version": "7b5fcee69ac6",
+   "version": "a222390a5cf9",
    "sets": [
     {
      "name": "Raven Guard by Journey",
@@ -330,22 +462,30 @@
     {
      "name": "Raven Guard for bezvvad by Journey",
      "count": 15
+    },
+    {
+     "name": "Ultramarines, KT3 operatives DEC 26",
+     "count": 15
     }
    ]
   },
   "plague-marines": {
    "file": "teams/plague-marines.json",
-   "version": "9de3182524b7",
+   "version": "8504e687432a",
    "sets": [
     {
      "name": "Plague Marines",
+     "count": 8
+    },
+    {
+     "name": "KT3 operatives DEC 26",
      "count": 8
     }
    ]
   },
   "ratlings": {
    "file": "teams/ratlings.json",
-   "version": "953c47ec4a86",
+   "version": "229c18be94a4",
    "sets": [
     {
      "name": "Ratlings",
@@ -353,6 +493,10 @@
     },
     {
      "name": "Ratlings by Slambo",
+     "count": 27
+    },
+    {
+     "name": "KillTeam 2026 Español",
      "count": 27
     }
    ]
@@ -379,17 +523,29 @@
   },
   "scout-squad": {
    "file": "teams/scout-squad.json",
-   "version": "27249da2f0e8",
+   "version": "463312afc812",
    "sets": [
     {
      "name": "Scout Squad",
      "count": 22
+    },
+    {
+     "name": "Tomekeepers",
+     "count": 11
+    },
+    {
+     "name": "Blood Angels, Killteams for Dudes",
+     "count": 22
+    },
+    {
+     "name": "Raven Guard, KT3 operatives DEC 26",
+     "count": 11
     }
    ]
   },
   "spectre-squad": {
    "file": "teams/spectre-squad.json",
-   "version": "63e5e7b2d853",
+   "version": "f25b62314f1d",
    "sets": [
     {
      "name": "Tallarn by Journey",
@@ -398,12 +554,16 @@
     {
      "name": "Genestealer Cults by Slambo",
      "count": 18
+    },
+    {
+     "name": "Spectre Squad for KT",
+     "count": 36
     }
    ]
   },
   "tempestus-aquilons": {
    "file": "teams/tempestus-aquilons.json",
-   "version": "480d3d556fc2",
+   "version": "5a3626d1e961",
    "sets": [
     {
      "name": "Tempestus Aquilons",
@@ -412,42 +572,58 @@
     {
      "name": "Aquilons by Journey",
      "count": 15
+    },
+    {
+     "name": "Cadians as Aquilons",
+     "count": 11
     }
    ]
   },
   "vespid-stingwings": {
    "file": "teams/vespid-stingwings.json",
-   "version": "7a2860df1b70",
+   "version": "3911cf71aea2",
    "sets": [
     {
      "name": "Vespid Stingwings",
      "count": 10
+    },
+    {
+     "name": "Recolour KT26",
+     "count": 12
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 7
     }
    ]
   },
   "void-dancer-troupe": {
    "file": "teams/void-dancer-troupe.json",
-   "version": "35b4afd09d5b",
+   "version": "e95aec69a71f",
    "sets": [
     {
      "name": "Void-dancers by Journey",
      "count": 8
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 30
     }
    ]
   },
   "warpcoven": {
    "file": "teams/warpcoven.json",
-   "version": "96fb4d879a0e",
+   "version": "8b9d5e53d21c",
    "sets": [
     {
      "name": "Warpcoven",
-     "count": 21
+     "count": 20
     }
    ]
   },
   "wolf-scouts": {
    "file": "teams/wolf-scouts.json",
-   "version": "513fa667fbfa",
+   "version": "fa7935ac79de",
    "sets": [
     {
      "name": "Wolf Scouts by AlAzif",
@@ -456,15 +632,51 @@
     {
      "name": "Red Corsairs by Slambo",
      "count": 8
+    },
+    {
+     "name": "Proxies",
+     "count": 7
+    },
+    {
+     "name": "Wolf Scouts 2",
+     "count": 8
+    }
+   ]
+  },
+  "wrecka-krew": {
+   "file": "teams/wrecka-krew.json",
+   "version": "378c17bd5072",
+   "sets": [
+    {
+     "name": "Wrecka Krew KillTeam",
+     "count": 11
+    }
+   ]
+  },
+  "wyrmblade": {
+   "file": "teams/wyrmblade.json",
+   "version": "7141cd58ee72",
+   "sets": [
+    {
+     "name": "Ready to play KT24",
+     "count": 19
+    },
+    {
+     "name": "KT3 operatives DEC 26",
+     "count": 25
     }
    ]
   },
   "xv26-stealth-battlesuits": {
    "file": "teams/xv26-stealth-battlesuits.json",
-   "version": "910d889fd9f2",
+   "version": "d0802696a03c",
    "sets": [
     {
      "name": "Xv26 Stealth Battlesuits",
+     "count": 14
+    },
+    {
+     "name": "KT3 operatives DEC 26",
      "count": 14
     }
    ]

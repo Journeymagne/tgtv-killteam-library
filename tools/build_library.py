@@ -23,7 +23,14 @@ SCRIPT_MARK = '@KT_MODEL_SCRIPT@'
 EXTRA_CARDS = {'inquisitorial-agents': ['exaction-squad', 'death-korps', 'kasrkin', 'imperial-navy-breachers']}
 # The mod spells these differently from the datacards.
 ALIASES = {'elucia vayne': 'elucia vhane', 'locatr': 'lokatr', 'ventriloquar': 'ventrilokar',
-           'fellork boy': 'fellgor warrior', 'tzaangor fighter': 'tzaangor warrior', 'mercutian': 'night lord heavy gunner'}
+           'fellork boy': 'fellgor warrior', 'tzaangor fighter': 'tzaangor warrior', 'mercutian': 'night lord heavy gunner',
+           'sicarian ruststalker assassin': 'sicarian ruststalker warrior', 'skitarii vanguard shocktrooper': 'skitarii vanguard warrior',
+           'sicarian infiltrator tracker': 'sicarian infiltrator warrior', 'raptor bp chainsword': 'murderwing raptor',
+           'raptor pp chainsword': 'murderwing raptor', 'rune prist': 'wolf scout rune priest skjald'}
+# Weapons of models whose mod lists the wrong ones.
+CARRIED = {('hunter-clade', 'Skitarii Ranger Alpha (Phosphor Pistol)'): ['Phosphor blast pistol', 'Arc maul']}
+# Operatives without a published datacard whose Move is out of date in some mods.
+MOVES = {('hand-of-the-archon', 6): 7}
 # Published datacard values that look like extraction errors: keep the mod's.
 KEEP = {('ratlings', 'ratling bomber', 'Wounds')}
 # Shields that change the Save stat of the operative carrying them.
@@ -31,7 +38,8 @@ SHIELDS = {'slabshield': 3, 'dominator maul assault shield': 3, 'tzaangor blade 
 # A kill team can include these operatives only once: further models with the
 # same look and weapons are left out. Others, such as troopers, keep their copies.
 ONCE = {('brood-brothers', 'brood brother vox operator'), ('death-korps', 'death korps veteran'),
-        ('deathwatch', 'blademaster veteran'), ('mandrakes', 'mandrake nightfiend'), ('nemesis-claw', 'visionary')}
+        ('deathwatch', 'blademaster veteran'), ('mandrakes', 'mandrake nightfiend'), ('nemesis-claw', 'visionary'),
+        ('warpcoven', 'sorcerer of destiny')}
 # Script blocks of a model that are kept next to the standard script.
 KEPT_BLOCKS = ('KT_MODEL_FACING',)
 # Fields of a saved state that belong to a past game, not to the model.
@@ -88,7 +96,7 @@ def find_card(slug, state, nickname):
     info = state.get('info') or {}
     keys = []
     for text in (model_name(nickname), info.get('modelType'), info.get('name')):
-        for key in (norm(text), norm(re.sub(r'\s(w/|with |LC$|\().*$', '', text or '')), norm(re.sub(r'\sLC$', '', text or ''))):
+        for key in (norm(text), norm(re.sub(r'\s(w/|with |LC$|\().*$', '', text or '')), norm(re.sub(r'\sL[CR]$', '', text or ''))):
             key = ALIASES.get(key, key)
             if key and key not in keys:
                 keys.append(key)
@@ -148,7 +156,7 @@ def align(slug, obj, state):
 
 
 def base_weapon(name):
-    return re.sub(r'\band ', '', norm(re.sub(r'\s*\([^)]*\)', '', plain(name))))
+    return re.sub(r'\band |(?<=[a-z])\d$', '', norm(re.sub(r'\s*\([^)]*\)', '', plain(name))))
 
 
 def refresh(slug, obj, state):
@@ -157,12 +165,22 @@ def refresh(slug, obj, state):
     card = find_card(slug, {}, obj['Nickname']) or find_card(slug, state, obj['Nickname'])
     if not card:
         notes.append(f'{label}: NO DATACARD, left as in the mod')
+        old = state['stats'].get('Move')
+        if (slug, old) in MOVES:
+            state['stats']['Move'] = MOVES[slug, old]
+            obj['Description'] = re.sub(r'(\]MOVE\[-\]\s*(?:\[[0-9A-Fa-f]{6}\])?)\d+', lambda m: m.group(1) + str(MOVES[slug, old]), obj['Description'], count=1)
+            notes.append(f'{label}: Move {old} -> {MOVES[slug, old]}')
         return
     card.setdefault('weapons', [])
+    if plain(obj['Nickname']) == plain(obj['Nickname']).lower():
+        obj['Nickname'] = re.sub(re.escape(model_name(obj['Nickname'])) + '$', card['name'].title(), obj['Nickname'])
+    for weapon in card['weapons']:  # footnote marks
+        weapon['name'] = re.sub(r'(?<=[a-z)])\d$', '', weapon['name'])
     # The tooltip names the weapons the sculpt carries.
     carried = [m.group(1) for m in re.finditer(r'^\s*\[[0-9A-Fa-f]{6}\][MR]\[-\]\s*(.+)', obj.get('Description', ''), re.M)]
     carried += [weapon_name(w) for w in (state.get('info') or {}).get('weapons') or []] if not carried else []
     carried = carried or (state.get('info') or {}).get('upgrades') or []
+    carried = CARRIED.get((slug, model_name(obj['Nickname'])), carried)
     wanted = list(dict.fromkeys(filter(None, map(base_weapon, carried))))
     names = list(dict.fromkeys(base_weapon(w['name']) for w in card['weapons']))
     chosen = set()
@@ -293,7 +311,7 @@ def build(mod_path):
             state = prepare(team, obj, extra)
             weapons = [weapon_name(w) for w in (state.get('info') or {}).get('weapons') or []]
             weapons = list(dict.fromkeys(re.sub(r'\s*\([^)]*\)$', '', w) for w in weapons if w))
-            copy = (model_name(obj['Nickname']), tuple(weapons), look(obj))
+            copy = (re.sub(r'\s*\(.*\)$', '', model_name(obj['Nickname'])), tuple(weapons), look(obj))
             if copy in seen and (team, norm(copy[0])) in ONCE:
                 notes.append(f'{team}: {copy[0]}: left out a second copy')
                 continue
@@ -316,7 +334,9 @@ def build(mod_path):
             raise SystemExit(f'New bag {bag["GUID"]} "{plain(bag["Nickname"])}": add it to tools/sets.json')
         add(entry['team'], entry['name'], bag['GUID'], bag['ContainedObjects'])
     for path in sorted((ROOT / 'tools/extra').glob('*.json')):
-        entry = json.loads(path.read_text(encoding='utf-8'))
+        # The old address of the Steam file server no longer answers.
+        text = re.sub(r'https?://cloud-3\.steamusercontent\.com', 'https://steamusercontent-a.akamaihd.net', path.read_text(encoding='utf-8'))
+        entry = json.loads(text)
         add(entry['team'], entry['name'], path.stem, entry['objects'], True)
     return teams
 

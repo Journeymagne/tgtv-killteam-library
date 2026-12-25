@@ -52,18 +52,20 @@ def main():
         table = mods.setdefault(entry['mod'], load(entry['mod']))['ObjectStates']
         if 'guid' in entry:
             found = [f for bag, f in bags(table) if bag['GUID'] == entry['guid']]
-            if len(found) != 1:
+            if any(f != found[0] for f in found):  # the same bag may lie in several places
+                raise SystemExit(f'{entry["name"]}: different bags share the id {entry["guid"]}')
+            if not found:
                 raise SystemExit(f'{entry["name"]}: bag {entry["guid"]} found {len(found)} times')
             objects = found[0]
         else:
-            objects = [o for o in figures(table) if 'KTUIMini' in (o.get('Tags') or [])]
+            objects = [o for o in figures(table) if 'KTUIMini' in (o.get('Tags') or []) or state_of(o).get('stats')]
         # Some sets keep their data in the script: take it from the same operative of another set.
         donors = {}
         if 'data' in entry:
             for _, found in bags(mods.setdefault(entry['data'], load(entry['data']))['ObjectStates']):
                 donors.update({plain(o['Nickname']).split()[-1]: state_of(o) for o in found if state_of(o).get('stats')})
-        for obj in objects:
-            state = state_of(obj) or donors.get(plain(obj['Nickname']).split()[-1]) or {}
+        def clean(obj, parent=None):  # another state of a model (a different head) may have no data of its own
+            state = state_of(obj) or donors.get(plain(obj['Nickname']).split()[-1]) or json.loads(json.dumps(parent or {}))
             if not state.get('stats'):
                 raise SystemExit(f'{entry["name"]}: {plain(obj["Nickname"])} has no operative data')
             for key in ('owner', 'savePos', 'order', 'ready'):
@@ -73,6 +75,11 @@ def main():
                 obj[key] = ''
             for key in ('CustomUIAssets', 'AttachedVectorLines'):
                 obj.pop(key, None)
+            for other in (obj.get('States') or {}).values():
+                clean(other, state)
+
+        for obj in objects:
+            clean(obj)
         name = f'{entry["team"]}-{entry["mod"]}{"-" + entry["guid"] if "guid" in entry else ""}.json'
         text = json.dumps({'team': entry['team'], 'name': entry['name'], 'mod': entry['mod'], 'objects': objects},
                           ensure_ascii=False, separators=(',', ':'))
