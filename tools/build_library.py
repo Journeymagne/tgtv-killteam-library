@@ -245,6 +245,9 @@ def prepare(slug, obj, extra=False):
     """One object (or one of its states) without its script and game state."""
     for key in ('XmlUI', 'CustomUIAssets', 'AttachedVectorLines'):
         obj.pop(key, None)
+    mesh = obj.get('CustomMesh') or {}
+    if 'pastebin.com' in (mesh.get('ColliderURL') or ''):  # not a file host the game can rely on
+        mesh['ColliderURL'] = mesh['MeshURL']
     obj['Locked'] = False
     obj['Hands'] = False  # the Setup Area overlaps the Teal and Yellow hands
     state = json.loads(obj.get('LuaScriptState') or '{}') if (obj.get('LuaScriptState') or '').startswith('{') else {}
