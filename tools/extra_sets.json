@@ -64,5 +64,6 @@
  {"team": "wrecka-krew", "name": "Wrecka Krew KillTeam", "mod": "3681535449", "guid": "c8d82b"},
  {"team": "wyrmblade", "name": "KT3 operatives DEC 26", "mod": "3837669956", "guid": "99924f"},
  {"team": "wyrmblade", "name": "Ready to play KT24", "mod": "3609642698", "guid": "23aac1"},
- {"team": "xv26-stealth-battlesuits", "name": "KT3 operatives DEC 26", "mod": "3837669956", "guid": "c03b09"}
+ {"team": "xv26-stealth-battlesuits", "name": "KT3 operatives DEC 26", "mod": "3837669956", "guid": "c03b09"},
+ {"team": "pathfinders", "name": "Pathfinders", "mod": "3336372255", "guid": "673728"}
 ]

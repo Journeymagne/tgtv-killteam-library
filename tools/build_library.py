@@ -26,7 +26,8 @@ ALIASES = {'elucia vayne': 'elucia vhane', 'locatr': 'lokatr', 'ventriloquar': '
            'fellork boy': 'fellgor warrior', 'tzaangor fighter': 'tzaangor warrior', 'mercutian': 'night lord heavy gunner',
            'sicarian ruststalker assassin': 'sicarian ruststalker warrior', 'skitarii vanguard shocktrooper': 'skitarii vanguard warrior',
            'sicarian infiltrator tracker': 'sicarian infiltrator warrior', 'raptor bp chainsword': 'murderwing raptor',
-           'raptor pp chainsword': 'murderwing raptor', 'rune prist': 'wolf scout rune priest skjald'}
+           'raptor pp chainsword': 'murderwing raptor', 'rune prist': 'wolf scout rune priest skjald',
+           'communications specialist pathfinder': 'comms specialist pathfinder'}
 # Weapons of models whose mod lists the wrong ones.
 CARRIED = {('hunter-clade', 'Skitarii Ranger Alpha (Phosphor Pistol)'): ['Phosphor blast pistol', 'Arc maul']}
 # Operatives without a published datacard whose Move is out of date in some mods.

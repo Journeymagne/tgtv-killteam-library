@@ -451,6 +451,16 @@
     }
    ]
   },
+  "pathfinders": {
+   "file": "teams/pathfinders.json",
+   "version": "ce529ab4efc8",
+   "sets": [
+    {
+     "name": "Pathfinders",
+     "count": 17
+    }
+   ]
+  },
   "phobos-strike-team": {
    "file": "teams/phobos-strike-team.json",
    "version": "a222390a5cf9",
