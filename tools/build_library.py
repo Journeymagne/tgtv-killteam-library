@@ -152,6 +152,7 @@ def prepare(slug, obj):
     for key in ('XmlUI', 'CustomUIAssets', 'AttachedVectorLines'):
         obj.pop(key, None)
     obj['Locked'] = False
+    obj['Hands'] = False  # the Setup Area overlaps the Teal and Yellow hands
     state = json.loads(obj.get('LuaScriptState') or '{}') if (obj.get('LuaScriptState') or '').startswith('{') else {}
     if state.get('stats'):
         clean_state(state, state['stats'])

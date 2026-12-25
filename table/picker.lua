@@ -7,16 +7,19 @@
 -- with their script already inside, so this object never writes scripts.
 LIBRARY_URL = "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/main/"
 local CARDS_URL = "https://raw.githubusercontent.com/Wen-Qualtu/kt-datacards/refs/heads/main/output/team-urls.json"
+local LOGO_URL = "https://raw.githubusercontent.com/Wen-Qualtu/kt-datacards/main/layers/integration/%s/artwork/icons/%s-icon-token-transparent.png"
 local SCRIPT_MARK = "@KT_MODEL_SCRIPT@"
 local INDEX_MAX_AGE = 300 -- s before the lists are read again
 
--- Miniatures go to the hidden zones on the scoreboard side; `front` is the
--- models' rotation, `rows` the direction from the board's edge outwards.
+-- Miniatures go to the player's Setup Area, outside the strip next to the board
+-- where the card box puts the datacards and tokens. `front` is the models'
+-- rotation, `out` the direction from the board to the player's edge.
 local SIDES = {
-    Red = {zone = "067c7f", center = {54.6, 30.9}, front = 0, rows = 1, box = {-37.5, 2, 24}, boxTurn = 0},
-    Blue = {zone = "9ac878", center = {54.8, -31.8}, front = 180, rows = -1, box = {-37.5, 2, -24}, boxTurn = 180},
+    Red = {front = 0, out = 1, box = {-37.5, 2, 24}, boxTurn = 0},
+    Blue = {front = 180, out = -1, box = {-37.5, 2, -24}, boxTurn = 180},
 }
-local ZONE_WIDTH, ZONE_DEPTH = 23, 21
+local AREA_X, AREA_Z = {-46, -23}, {29.5, 42.5} -- z is mirrored for Blue
+local AREA_WIDTH, AREA_DEPTH = AREA_X[2] - AREA_X[1], AREA_Z[2] - AREA_Z[1]
 local PREVIEW_TAG = "KTPickerPreview"
 local PER_PAGE = 30
 local ORANGE, DARK, LIGHT, OFF = "#E95208", "#1D1B1B", "#F0ECE8", "#3A3636"
@@ -33,7 +36,7 @@ local function say(player, text, bad)
     if player and player.color then player.broadcast(text, bad and {1, 0.45, 0.3} or {1, 0.75, 0.3}) end
 end
 local function title(slug)
-    return (slug:gsub("%-", " "):gsub("(%a)(%w*)", function(a, b) return a:upper() .. b end))
+    return (slug:gsub("%-", " "):gsub("(%a)(%w*)", function(a, b) return a:upper() .. b end):gsub("^Xv", "XV"))
 end
 local function decode(text)
     local ok, data = pcall(function() return JSON.decode(text) end)
@@ -58,8 +61,15 @@ local function button(id, handler, x, y, w, h, label, fill, ink, size)
         id, handler, size or 26, fill or OFF, ink or LIGHT, size or 26), "Button", esc(label))
 end
 local function label(x, y, w, h, text, size, align, ink)
-    return box(x, y, w, h, string.format('fontSize="%d" alignment="%s" color="%s" resizeTextForBestFit="true" '
+    return box(x, y, w, h, string.format('fontSize="%d" alignment="%s" color="%s" raycastTarget="false" resizeTextForBestFit="true" '
         .. 'resizeTextMinSize="12" resizeTextMaxSize="%d"', size, align or "MiddleLeft", ink or LIGHT, size), "Text", esc(text))
+end
+-- The team's logo on a dark tile. Clicks go through to the button below it.
+local function logo(slug, x, y, w, h)
+    local high = h - 8
+    local wide = math.floor(high * 1.115) -- the pictures are 438 x 393
+    return box(x, y, w, h, 'color="' .. DARK .. '" raycastTarget="false"', "Image")
+        .. box(x + math.floor((w - wide) / 2), y + 4, wide, high, 'image="logo_' .. slug .. '" raycastTarget="false"', "Image")
 end
 -- The board stretches its UI, so the panel is scaled back to even proportions.
 local PANEL_POSITION, PANEL_SCALE = "-140 0 -60", "1 1.55 1"
@@ -90,13 +100,15 @@ function draw.teams()
     local height = math.min(74, math.floor(820 / math.ceil(#index.list / columns)))
     for i, slug in ipairs(index.list) do
         local column, row = (i - 1) % columns, math.floor((i - 1) / columns)
-        parts[#parts + 1] = button("team_" .. i, "pickTeam", column * 342, 84 + row * height, 332, height - 8,
-            title(slug), index.teams[slug] and "#A83A06" or OFF, LIGHT, 24)
+        local x, y = column * 342, 84 + row * height
+        parts[#parts + 1] = button("team_" .. i, "pickTeam", x, y, 332, height - 8, "", index.teams[slug] and "#A83A06" or OFF)
+        parts[#parts + 1] = logo(slug, x, y, 78, height - 8)
+        parts[#parts + 1] = label(x + 86, y, 240, height - 8, title(slug), 24, "MiddleCenter")
     end
     render(parts)
 end
 function draw.sets()
-    local parts = {label(0, 0, 1000, 64, title(team.slug) .. ": choose a miniature set", 34)}
+    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 900, 64, title(team.slug) .. ": choose a miniature set", 34)}
     colorButtons(parts, 1000)
     parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, "Back to teams")
     for i, entry in ipairs(team.sets) do
@@ -119,7 +131,7 @@ end
 function draw.models()
     local models = set and set.models or {}
     local pages = math.max(1, math.ceil(#models / PER_PAGE))
-    local parts = {label(0, 0, 990, 64, title(team.slug) .. (set and ": " .. set.name or ": no miniatures yet, cards only"), 32)}
+    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 900, 64, title(team.slug) .. (set and ": " .. set.name or ": no miniatures yet, cards only"), 32)}
     colorButtons(parts, 1000)
     parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, team.sets and #team.sets > 1 and "Back to sets" or "Back to teams")
     for i = (page - 1) * PER_PAGE + 1, math.min(#models, page * PER_PAGE) do
@@ -164,6 +176,9 @@ local function loadLists(done)
             end
             table.sort(list)
             index.list = list
+            local logos = {}
+            for i, slug in ipairs(list) do logos[i] = {name = "logo_" .. slug, url = LOGO_URL:format(slug, slug)} end
+            self.UI.setCustomAssets(logos)
             done(true)
         end)
     end)
@@ -219,23 +234,26 @@ end
 
 -- ---------------------------------------------------------------- spawning
 local function occupied(side)
-    local zone = getObjectFromGUID(SIDES[side].zone)
-    if pickedCount() > 0 and zone then
-        for _, object in ipairs(zone.getObjects()) do
-            if object.hasTag("KTUIMini") then return "miniatures in the hidden zone" end
+    if pickedCount() > 0 then
+        for _, object in ipairs(getObjectsWithTag("KTUIMini")) do
+            local p = object.getPosition()
+            local z = p.z * SIDES[side].out
+            if p.x > AREA_X[1] - 1 and p.x < AREA_X[2] + 1 and z > AREA_Z[1] - 1 and z < AREA_Z[2] + 1 then
+                return "miniatures in the Setup Area"
+            end
         end
     end
     if withCards then
         for _, tag in ipairs({"KTCardsDatacard", "KTCardsStrategyPloy", "KTCardsFirefightPloy", "KTCardsFactionRule", "KTCardsEquipment"}) do
             for _, object in ipairs(getObjectsWithTag(tag)) do
                 local p = object.getPosition()
-                if p.x > -35 and p.x < 14 and p.z * SIDES[side].rows > 20 then return "team cards on the table" end
+                if p.x > -35 and p.x < 14 and p.z * SIDES[side].out > 20 then return "team cards on the table" end
             end
         end
     end
 end
 
--- Rows of models, `gap` apart; nil when they don't fit the zone.
+-- Rows of models, `gap` apart; nil when they don't fit the area.
 local function rowsFor(models, gap)
     local rows, row, used, depth, total = {}, {}, 0, 0, 0
     local function close()
@@ -245,20 +263,18 @@ local function rowsFor(models, gap)
     end
     for _, model in ipairs(models) do
         local size = math.max(model.base[1], model.base[2])
-        if #row > 0 and used + size > ZONE_WIDTH then close() end
+        if #row > 0 and used + size > AREA_WIDTH then close() end
         row[#row + 1] = {model = model, offset = used + size / 2}
         used, depth = used + size + gap, math.max(depth, size)
     end
     close()
-    return total - gap <= ZONE_DEPTH and rows or nil
+    return total - gap <= AREA_DEPTH and rows or nil
 end
 
--- Positions for the models: rows in the middle of the zone, as wide apart as fits.
+-- Positions for the models: rows in the middle of the area, as wide apart as fits.
 local function layout(models, side)
     local info = SIDES[side]
-    local zone = getObjectFromGUID(info.zone)
-    local cx, cz = info.center[1], info.center[2]
-    if zone then local p = zone.getPosition(); cx, cz = p.x, p.z end
+    local cx, cz = (AREA_X[1] + AREA_X[2]) / 2, (AREA_Z[1] + AREA_Z[2]) / 2 * info.out
     local rows, gap
     for _, try in ipairs({2, 1.5, 1.1, 0.8, 0.5, 0.2, 0.05}) do
         rows, gap = rowsFor(models, try), try
@@ -271,7 +287,7 @@ local function layout(models, side)
     for _, line in ipairs(rows) do
         for _, item in ipairs(line.models) do
             places[#places + 1] = {model = item.model, position = {
-                cx + (item.offset - line.width / 2) * -info.rows, 1.5, cz + (z + line.depth / 2) * info.rows}}
+                cx + (item.offset - line.width / 2) * -info.out, 1.5, cz + (z + line.depth / 2) * info.out}}
         end
         z = z + line.depth + gap
     end
