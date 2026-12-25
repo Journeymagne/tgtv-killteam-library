@@ -6,8 +6,12 @@ Every bag of models in the mod becomes a set of its team (tools/sets.json maps
 bags to teams). Stats and same-named weapons are aligned with the team's
 published datacards. Models are stored without their script: the picker inserts
 model-script.lua when it spawns them. Prints what changed since the last build.
+
+Sets from other mods lie in tools/extra (written by tools/import_extra.py).
+Their stats, weapons and rules are often from an older edition, so they are
+rebuilt from the published datacards.
 """
-import hashlib, json, re, sys, unicodedata, urllib.request
+import difflib, hashlib, json, re, sys, unicodedata, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,9 +22,12 @@ SCRIPT_MARK = '@KT_MODEL_SCRIPT@'
 # Inquisitorial Agents take operatives from these teams.
 EXTRA_CARDS = {'inquisitorial-agents': ['exaction-squad', 'death-korps', 'kasrkin', 'imperial-navy-breachers']}
 # The mod spells these differently from the datacards.
-ALIASES = {'elucia vayne': 'elucia vhane', 'locatr': 'lokatr', 'ventriloquar': 'ventrilokar'}
+ALIASES = {'elucia vayne': 'elucia vhane', 'locatr': 'lokatr', 'ventriloquar': 'ventrilokar',
+           'fellork boy': 'fellgor warrior', 'tzaangor fighter': 'tzaangor warrior', 'mercutian': 'night lord heavy gunner'}
 # Published datacard values that look like extraction errors: keep the mod's.
 KEEP = {('ratlings', 'ratling bomber', 'Wounds')}
+# Shields that change the Save stat of the operative carrying them.
+SHIELDS = {'slabshield': 3, 'dominator maul assault shield': 3, 'tzaangor blade shield': 4}
 # Script blocks of a model that are kept next to the standard script.
 KEPT_BLOCKS = ('KT_MODEL_FACING',)
 # Fields of a saved state that belong to a past game, not to the model.
@@ -136,6 +143,89 @@ def align(slug, obj, state):
     obj['Description'] = text
 
 
+def base_weapon(name):
+    return re.sub(r'\band ', '', norm(re.sub(r'\s*\([^)]*\)', '', plain(name))))
+
+
+def refresh(slug, obj, state):
+    """Rebuild stats, weapons, rules and the tooltip from the published datacard."""
+    label = f'{slug}: {model_name(obj["Nickname"])}'
+    card = find_card(slug, {}, obj['Nickname']) or find_card(slug, state, obj['Nickname'])
+    if not card:
+        notes.append(f'{label}: NO DATACARD, left as in the mod')
+        return
+    card.setdefault('weapons', [])
+    # The tooltip names the weapons the sculpt carries.
+    carried = [m.group(1) for m in re.finditer(r'^\s*\[[0-9A-Fa-f]{6}\][MR]\[-\]\s*(.+)', obj.get('Description', ''), re.M)]
+    carried += [weapon_name(w) for w in (state.get('info') or {}).get('weapons') or []] if not carried else []
+    carried = carried or (state.get('info') or {}).get('upgrades') or []
+    wanted = list(dict.fromkeys(filter(None, map(base_weapon, carried))))
+    names = list(dict.fromkeys(base_weapon(w['name']) for w in card['weapons']))
+    chosen = set()
+    for name in wanted:
+        # Old names carry the firing mode ("plasma gun standard") or half of a pair of weapons.
+        close = [name] if name in names else sorted((n for n in names if f'{name} '.startswith(f'{n} ') or f'{n} '.startswith(f'{name} ')), key=len)[-1:]
+        close = close or difflib.get_close_matches(name, names, 1, 0.75)
+        if close:
+            chosen.add(close[0])
+        else:
+            notes.append(f'{label}: weapon "{name}" is not on the datacard ({", ".join(names)})')
+    melee = {base_weapon(w['name']) for w in card['weapons'] if w['type'] == 'melee'}
+    for kind in ('ranged', 'melee'):
+        same = {base_weapon(w['name']) for w in card['weapons'] if w['type'] == kind}
+        if same and not same & chosen and (not chosen or (len(same) == 1 and (kind == 'melee' or len(melee) < 2))):
+            chosen |= same
+            notes.append(f'{label}: added {", ".join(sorted(same))}')
+    weapons = [w for w in card['weapons'] if base_weapon(w['name']) in chosen]
+    stats = {key: number(card['stats'].get(key)) for key in ('APL', 'Move', 'Save', 'Wounds')}
+    stats['Save'] = min([stats['Save'] or 9] + [SHIELDS[name] for name in chosen if name in SHIELDS])
+    for key, value in stats.items():
+        old = state['stats'].get(key)
+        if value is None or (slug, norm(card['name']), key) in KEEP:
+            stats[key] = old
+        elif old != value:
+            notes.append(f'{label}: {key} {old} -> {value}')
+    keywords = list(dict.fromkeys(['Operative'] + [k.strip() for k in card.get('keywords') or []]))
+    info = state.setdefault('info', {})
+    abilities = [{'name': a['name'], 'text': a['text']} for a in card.get('abilities') or []]
+    actions = [{'name': a['name'], 'text': a['text']} for a in card.get('actions') or []]
+    info.update({'abilities': abilities, 'actions': actions, 'psychic': [], 'special': [], 'categories': keywords,
+                 'name': model_name(obj['Nickname']), 'modelType': card['name'].title(),
+                 'rules': {k: v for w in weapons for k, v in (w.get('weapon_rules') or {}).items()},
+                 'stats': {'APL': str(stats['APL']), 'Move': f'{stats["Move"]}"', 'Save': f'{stats["Save"]}+', 'Wounds': str(stats['Wounds'])},
+                 'upgrades': [w['name'] for w in weapons],
+                 'weapons': [{'name': f'({"R" if w["type"] == "ranged" else "M"}) {w["name"]}',
+                              'stats': {k: str((w.get('stats') or {}).get(k) or '-') for k in ('ATK', 'HIT', 'DMG', 'WR')}} for w in weapons]})
+    state['stats'], state['name'] = stats, card['name'].title()
+    state.setdefault('modelid', norm(f'{slug} {card["name"]}').replace(' ', '-'))
+    state.setdefault('uiHeight', 2)
+    for key in ('hiddenRoles', 'roles', 'items'):
+        state.setdefault(key, [])
+    lines = [card['name'].title(),
+             f'[D36B3E][[84E680]APL[-] [ffffff]{stats["APL"]}[-]] [[84E680]MOVE[-] [ffffff]{stats["Move"]}"[-]]',
+             f'[[84E680]SAVE[-] [ffffff]{stats["Save"]}+[-]] [[84E680]WOUNDS[-] [ffffff]{stats["Wounds"]}[-]][-]',
+             f'[C5C5C5]{", ".join(keywords)}[-]', '[31B32B]Weapons[-]']
+    for weapon in info['weapons']:
+        kind, name, have = weapon['name'][1], weapon['name'][4:], weapon['stats']
+        lines += [f'[{"1E87FF" if kind == "R" else "F4641D"}]{kind}[-] {name}',
+                  f'[84E680]ATK[-] {have["ATK"]} [84E680]HIT[-] {have["HIT"]} [84E680]DMG[-] {have["DMG"]}']
+        lines += [f'[84E680]WR[-]: {have["WR"]}'] if have['WR'] != '-' else []
+        lines.append('')
+    lines[-1] = '---'
+    if abilities:
+        lines += ['[31B32B]Abilities[-]'] + [f'- [EF8450]{a["name"]}[-]' for a in abilities]
+    if actions:
+        lines += ['[31B32B]Actions[-]'] + [f'- [D46D6C]{a["name"]}[-]' for a in actions]
+    obj['Description'] = '\n'.join(lines)
+    full = '{%d/%d}' % (stats['Wounds'], stats['Wounds'])
+    obj['Nickname'] = re.sub(r'\{\d+/\d+\}', full, obj['Nickname']) if '{' in obj['Nickname'] else f'{full} {plain(obj["Nickname"])}'
+    obj['Tags'] = sorted(set(keywords) | {state['modelid']})
+    size = [int(n) for n in re.findall(r'\d+', str(card.get('base_size') or ''))]
+    have = [state['base'].get('x'), state['base'].get('z')]
+    if size and max(abs(a - b) for a, b in zip(sorted(have), sorted((size * 2)[:2]))) > 1:
+        notes.append(f'{label}: base {have}, datacard {card["base_size"]}')
+
+
 def clean_state(state, stats):
     for key in GAME_STATE:
         state.pop(key, None)
@@ -147,7 +237,7 @@ def clean_state(state, stats):
     return state
 
 
-def prepare(slug, obj):
+def prepare(slug, obj, extra=False):
     """One object (or one of its states) without its script and game state."""
     for key in ('XmlUI', 'CustomUIAssets', 'AttachedVectorLines'):
         obj.pop(key, None)
@@ -156,7 +246,7 @@ def prepare(slug, obj):
     state = json.loads(obj.get('LuaScriptState') or '{}') if (obj.get('LuaScriptState') or '').startswith('{') else {}
     if state.get('stats'):
         clean_state(state, state['stats'])
-        align(slug, obj, state)
+        (refresh if extra else align)(slug, obj, state)
         state['uiAngle'] = 180  # sculpts face the enemy, the wound bar reads from behind
         state['wounds'] = state['stats'].get('Wounds') or 0
         obj['LuaScriptState'] = json.dumps(state, ensure_ascii=False, separators=(',', ':'))
@@ -169,7 +259,7 @@ def prepare(slug, obj):
     for child in obj.get('ChildObjects') or []:
         child['LuaScript'] = child['LuaScriptState'] = child['XmlUI'] = ''
     for sub in (obj.get('States') or {}).values():
-        prepare(slug, sub)
+        prepare(slug, sub, extra)
     return state
 
 
@@ -182,15 +272,11 @@ def build(mod_path):
     mod = json.loads(Path(mod_path).read_text(encoding='utf-8'))
     mapping = json.loads((ROOT / 'tools/sets.json').read_text(encoding='utf-8'))
     teams = {}
-    for bag in mod['ObjectStates']:
-        if bag['Name'] != 'Custom_Model_Bag' or not bag.get('ContainedObjects'):
-            continue
-        entry = mapping.get(bag['GUID'])
-        if not entry:
-            raise SystemExit(f'New bag {bag["GUID"]} "{plain(bag["Nickname"])}": add it to tools/sets.json')
+
+    def add(team, name, key, objects, extra=False):
         models = []
-        for obj in bag['ContainedObjects']:
-            state = prepare(entry['team'], obj)
+        for obj in objects:
+            state = prepare(team, obj, extra)
             weapons = [weapon_name(w) for w in (state.get('info') or {}).get('weapons') or []]
             weapons = list(dict.fromkeys(re.sub(r'\s*\([^)]*\)$', '', w) for w in weapons if w))
             models.append({'name': model_name(obj['Nickname']), 'gear': ', '.join(weapons),
@@ -201,8 +287,18 @@ def build(mod_path):
         toughest = max(range(len(models)), key=lambda i: (models[i]['operative'], models[i]['wounds'], -i))
         for model in models:
             del model['wounds']
-        teams.setdefault(entry['team'], []).append(
-            {'name': entry['name'], 'guid': bag['GUID'], 'preview': toughest + 1, 'models': models})
+        teams.setdefault(team, []).append({'name': name, 'guid': key, 'preview': toughest + 1, 'models': models})
+
+    for bag in mod['ObjectStates']:
+        if bag['Name'] != 'Custom_Model_Bag' or not bag.get('ContainedObjects'):
+            continue
+        entry = mapping.get(bag['GUID'])
+        if not entry:
+            raise SystemExit(f'New bag {bag["GUID"]} "{plain(bag["Nickname"])}": add it to tools/sets.json')
+        add(entry['team'], entry['name'], bag['GUID'], bag['ContainedObjects'])
+    for path in sorted((ROOT / 'tools/extra').glob('*.json')):
+        entry = json.loads(path.read_text(encoding='utf-8'))
+        add(entry['team'], entry['name'], path.stem, entry['objects'], True)
     return teams
 
 

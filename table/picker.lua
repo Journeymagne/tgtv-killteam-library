@@ -28,6 +28,8 @@ local index, cards, modelScript, scriptVersion, checkedAt
 local teamFiles = {}
 local screen, color, team, set, picked, page, withCards = "start", "Red", nil, nil, {}, 1, true
 local session = 0
+local spawned = {Red = {}, Blue = {}} -- guids of what the picker spawned for each side
+local armed, armedVersion -- the side whose Clear button was pressed once
 
 local function esc(text)
     return (tostring(text or ""):gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
@@ -85,15 +87,26 @@ local function colorButtons(parts, x)
     end
 end
 
+local function clearButtons(parts, x, y, w, h)
+    armed = nil
+    for i, side in ipairs({"Red", "Blue"}) do
+        parts[#parts + 1] = button("clear_" .. side, "clearSide", x + (i - 1) * (w + 10), y, w, h, "Clear " .. side,
+            side == "Red" and "#7A1E19" or "#174B82")
+    end
+end
+
 local draw = {}
 function draw.start()
-    render({button("open", "openPicker", 550, 340, 600, 160, "Choose a kill team", ORANGE, LIGHT, 48)})
+    local parts = {button("open", "openPicker", 550, 300, 600, 160, "Choose a kill team", ORANGE, LIGHT, 48)}
+    clearButtons(parts, 550, 480, 295, 90)
+    render(parts)
 end
 function draw.busy(text)
     render({label(0, 340, 1700, 160, text or "Loading...", 44, "MiddleCenter")})
 end
 function draw.teams()
-    local parts = {label(0, 0, 900, 64, "Choose a kill team. Grey teams have cards only.", 30)}
+    local parts = {label(0, 0, 720, 64, "Choose a kill team. Grey teams have cards only.", 30)}
+    clearButtons(parts, 750, 0, 200, 64)
     colorButtons(parts, 1180)
     parts[#parts + 1] = button("close", "closePicker", 1540, 0, 160, 64, "Close")
     local columns = 5
@@ -108,7 +121,8 @@ function draw.teams()
     render(parts)
 end
 function draw.sets()
-    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 900, 64, title(team.slug) .. ": choose a miniature set", 34)}
+    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": choose a miniature set", 34)}
+    clearButtons(parts, 595, 0, 190, 64)
     colorButtons(parts, 1000)
     parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, "Back to teams")
     for i, entry in ipairs(team.sets) do
@@ -131,7 +145,8 @@ end
 function draw.models()
     local models = set and set.models or {}
     local pages = math.max(1, math.ceil(#models / PER_PAGE))
-    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 900, 64, title(team.slug) .. (set and ": " .. set.name or ": no miniatures yet, cards only"), 32)}
+    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. (set and ": " .. set.name or ": no miniatures yet, cards only"), 32)}
+    clearButtons(parts, 595, 0, 190, 64)
     colorButtons(parts, 1000)
     parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, team.sets and #team.sets > 1 and "Back to sets" or "Back to teams")
     for i = (page - 1) * PER_PAGE + 1, math.min(#models, page * PER_PAGE) do
@@ -253,6 +268,67 @@ local function occupied(side)
     end
 end
 
+-- The team an object belongs to, read from its card, box, token or dice pictures.
+local CARD_TYPES = {Card = true, Deck = true}
+local TEAM_TYPES = {Card = true, Deck = true, Bag = true, Infinite = true, Dice = true, Tile = true, Generic = true}
+local function teamOf(object)
+    if not TEAM_TYPES[object.type] then return nil end
+    local ok, slug = pcall(function() return JSON.encode(object.getCustomObject()):match("/kt%-datacards/.-/output/([%w%-]+)/") end)
+    return ok and slug or nil
+end
+-- "ANGEL OF DEATH" (a model's tag) and "angels-of-death" (a team) give the same key.
+local function teamKey(text)
+    return (text:lower():gsub("[^%w]+", " "):gsub("(%w+)", function(word) return (word:gsub("s$", "")) end))
+end
+-- The side whose half beyond the board holds the point, if any.
+local function areaOf(p)
+    if p.x < -50 or p.x > 14 or math.abs(p.z) < 19 or math.abs(p.z) > 48 then return nil end
+    return p.z > 0 and "Red" or "Blue"
+end
+
+-- Removes a side's miniatures, team cards, card box, tokens and dice. A team
+-- belongs to the side with most of its cards. When both sides play the same
+-- team, what the picker did not spawn is split by the middle of the board.
+local function clearTable(side)
+    local other = side == "Red" and "Blue" or "Red"
+    local objects, teams, count = getAllObjects(), {}, {Red = {}, Blue = {}}
+    for i, object in ipairs(objects) do
+        local slug = teamOf(object)
+        teams[i] = slug
+        local area = slug and CARD_TYPES[object.type] and areaOf(object.getPosition())
+        if area then count[area][slug] = (count[area][slug] or 0) + 1 end
+    end
+    local mine, shared, keys = {}, {}, {}
+    for slug, n in pairs(count[side]) do
+        local theirs = count[other][slug] or 0
+        shared[slug] = n >= 4 and theirs >= 4
+        mine[slug] = shared[slug] or n > theirs
+        if mine[slug] and not shared[slug] then keys[teamKey(slug)] = true end
+    end
+    local minis, rest = 0, 0
+    for i, object in ipairs(objects) do
+        local guid, slug, p = object.getGUID(), teams[i], object.getPosition()
+        local mini = object.hasTag("KTUIMini")
+        local remove = spawned[side][guid]
+        if not remove and not spawned[other][guid] then
+            if mini then
+                remove = areaOf(p) == side
+                if not remove and areaOf(p) ~= other then
+                    for _, tag in ipairs(object.getTags()) do remove = remove or keys[teamKey(tag)] end
+                end
+            elseif slug and mine[slug] then
+                remove = not shared[slug] or p.z * SIDES[side].out > 0
+            end
+        end
+        if remove then
+            if mini then minis = minis + 1 else rest = rest + 1 end
+            object.destruct()
+        end
+    end
+    spawned[side] = {}
+    return minis, rest
+end
+
 -- Rows of models, `gap` apart; nil when they don't fit the area.
 local function rowsFor(models, gap)
     local rows, row, used, depth, total = {}, {}, 0, 0, 0
@@ -307,6 +383,7 @@ local function spawnModels(models, side, player, done)
                 rotation = {0, SIDES[side].front, 0}, sound = false,
                 callback_function = function(model)
                     waiting = waiting - 1
+                    spawned[side][model.getGUID()] = true
                     if owner and place.model.operative then
                         Wait.frames(function() if model ~= nil then pcall(function() model.call("setOwningPlayer", owner) end) end end, 2)
                     end
@@ -335,6 +412,7 @@ local function spawnCards(slug, side, player, done)
         local info = SIDES[side]
         local ok, object = pcall(spawnObjectJSON, {json = text, position = info.box, rotation = {0, info.boxTurn, 0}, sound = false})
         if not ok or not object then return done("The card box could not be spawned.") end
+        Wait.frames(function() if object ~= nil then spawned[side][object.getGUID()] = true end end, 2)
         if not a then return done("Press \"KT table\" on the card box to lay the cards out.") end
         local function place()
             Wait.time(function()
@@ -424,6 +502,29 @@ function nextPage()
     page = page % math.ceil(#set.models / PER_PAGE) + 1
     draw.models()
 end
+-- The first press asks, the second one within 5 seconds clears.
+function clearSide(player, _, id)
+    local side = id:match("^clear_(%a+)$")
+    if not SIDES[side] or screen == "busy" then return end
+    if armed ~= side then
+        if armed then self.UI.setAttribute("clear_" .. armed, "text", "Clear " .. armed) end
+        armed = side
+        self.UI.setAttribute(id, "text", "Sure? " .. side)
+        local version = {}
+        armedVersion = version
+        Wait.time(function()
+            if armed ~= side or armedVersion ~= version then return end
+            armed = nil
+            self.UI.setAttribute(id, "text", "Clear " .. side)
+        end, 5)
+        return
+    end
+    armed = nil
+    self.UI.setAttribute(id, "text", "Clear " .. side)
+    local minis, rest = clearTable(side)
+    if minis + rest == 0 then return say(player, side .. " has nothing to clear.") end
+    say(player, side .. " cleared: " .. minis .. " miniatures, " .. rest .. " cards and other team items.")
+end
 function spawnTeam(player)
     if screen ~= "models" then return end
     local models = {}
@@ -432,7 +533,7 @@ function spawnTeam(player)
     end
     if #models == 0 and not withCards then return say(player, "Select models or turn the cards on.", true) end
     local side, slug, taken = color, team.slug, occupied(color)
-    if taken then return say(player, side .. " already has " .. taken .. ". Remove them first; nothing was changed.", true) end
+    if taken then return say(player, side .. " already has " .. taken .. ". Press Clear " .. side .. " first; nothing was changed.", true) end
     show("busy", "Spawning " .. title(slug) .. " for " .. side .. "...")
     local function finish(problem)
         if problem then say(player, problem, true) end
@@ -454,7 +555,12 @@ function spawnTeam(player)
     end)
 end
 
-function onLoad()
+function onSave()
+    return JSON.encode(spawned)
+end
+function onLoad(state)
+    local saved = state and state ~= "" and decode(state)
+    if saved then spawned = {Red = saved.Red or {}, Blue = saved.Blue or {}} end
     clearPreviews()
     show("start")
 end

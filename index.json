@@ -7,11 +7,25 @@
  "teams": {
   "angels-of-death": {
    "file": "teams/angels-of-death.json",
-   "version": "0e7814791e7a",
+   "version": "e29f0ca3f76c",
    "sets": [
     {
      "name": "Angels Of Death",
      "count": 14
+    },
+    {
+     "name": "Blood Ravens by Slambo",
+     "count": 22
+    }
+   ]
+  },
+  "battleclade": {
+   "file": "teams/battleclade.json",
+   "version": "059670e21f97",
+   "sets": [
+    {
+     "name": "Battleclade",
+     "count": 13
     }
    ]
   },
@@ -45,6 +59,16 @@
     }
    ]
   },
+  "canoptek-circle": {
+   "file": "teams/canoptek-circle.json",
+   "version": "d4f15077e836",
+   "sets": [
+    {
+     "name": "Canoptek Circle",
+     "count": 8
+    }
+   ]
+  },
   "celestian-insidiants": {
    "file": "teams/celestian-insidiants.json",
    "version": "2422f7f2f747",
@@ -67,21 +91,39 @@
   },
   "corsair-voidscarred": {
    "file": "teams/corsair-voidscarred.json",
-   "version": "e6fa2a6250a3",
+   "version": "7fd91d75bb5a",
    "sets": [
     {
      "name": "Corsairs by Journey",
      "count": 15
+    },
+    {
+     "name": "Corsairs by Slambo",
+     "count": 14
+    }
+   ]
+  },
+  "death-korps": {
+   "file": "teams/death-korps.json",
+   "version": "c24eef56e718",
+   "sets": [
+    {
+     "name": "Death Korps",
+     "count": 19
     }
    ]
   },
   "deathwatch": {
    "file": "teams/deathwatch.json",
-   "version": "0c0ca2a2613a",
+   "version": "0a61dc4ba996",
    "sets": [
     {
      "name": "Deathwatch by Journey",
      "count": 9
+    },
+    {
+     "name": "Deathwatch by Slambo",
+     "count": 11
     }
    ]
   },
@@ -92,6 +134,26 @@
     {
      "name": "Elucidian Starstriders",
      "count": 10
+    }
+   ]
+  },
+  "exaction-squad": {
+   "file": "teams/exaction-squad.json",
+   "version": "059e936993fb",
+   "sets": [
+    {
+     "name": "Exaction Squad",
+     "count": 20
+    }
+   ]
+  },
+  "exodite-dragon-masters": {
+   "file": "teams/exodite-dragon-masters.json",
+   "version": "ea68c685ec84",
+   "sets": [
+    {
+     "name": "Dragon Masters by Seaborne",
+     "count": 7
     }
    ]
   },
@@ -107,11 +169,35 @@
   },
   "fellgor-ravagers": {
    "file": "teams/fellgor-ravagers.json",
-   "version": "7da3d58203c6",
+   "version": "a94926ea1c07",
    "sets": [
     {
      "name": "Fellgor Ravagers",
      "count": 10
+    },
+    {
+     "name": "FellORKs by Slambo",
+     "count": 15
+    }
+   ]
+  },
+  "gellerpox-infected": {
+   "file": "teams/gellerpox-infected.json",
+   "version": "95b52a379589",
+   "sets": [
+    {
+     "name": "Gellerpox Infected",
+     "count": 22
+    }
+   ]
+  },
+  "goremongers": {
+   "file": "teams/goremongers.json",
+   "version": "cda5a536d2d9",
+   "sets": [
+    {
+     "name": "Goremongers",
+     "count": 8
     }
    ]
   },
@@ -135,6 +221,26 @@
     }
    ]
   },
+  "hernkyn-yaegirs": {
+   "file": "teams/hernkyn-yaegirs.json",
+   "version": "9e37acbb13cc",
+   "sets": [
+    {
+     "name": "Hernkyn Yaegirs",
+     "count": 13
+    }
+   ]
+  },
+  "imperial-navy-breachers": {
+   "file": "teams/imperial-navy-breachers.json",
+   "version": "3bdb86c62f56",
+   "sets": [
+    {
+     "name": "Imperial Navy Breachers",
+     "count": 17
+    }
+   ]
+  },
   "inquisitorial-agents": {
    "file": "teams/inquisitorial-agents.json",
    "version": "a1f959972db2",
@@ -152,6 +258,16 @@
     {
      "name": "Kasrkin",
      "count": 15
+    }
+   ]
+  },
+  "kommandos": {
+   "file": "teams/kommandos.json",
+   "version": "7ede3d91867e",
+   "sets": [
+    {
+     "name": "Kommandos",
+     "count": 13
     }
    ]
   },
@@ -177,11 +293,15 @@
   },
   "nemesis-claw": {
    "file": "teams/nemesis-claw.json",
-   "version": "fa2de2f2e9af",
+   "version": "73a8528381b3",
    "sets": [
     {
      "name": "Nemesis Claw by Draikon",
      "count": 11
+    },
+    {
+     "name": "First Claw by Slambo",
+     "count": 15
     }
    ]
   },
@@ -225,11 +345,35 @@
   },
   "ratlings": {
    "file": "teams/ratlings.json",
-   "version": "ac7b0c619315",
+   "version": "953c47ec4a86",
    "sets": [
     {
      "name": "Ratlings",
      "count": 14
+    },
+    {
+     "name": "Ratlings by Slambo",
+     "count": 27
+    }
+   ]
+  },
+  "raveners": {
+   "file": "teams/raveners.json",
+   "version": "56241713aedf",
+   "sets": [
+    {
+     "name": "Raveners",
+     "count": 9
+    }
+   ]
+  },
+  "sanctifiers": {
+   "file": "teams/sanctifiers.json",
+   "version": "eae17db8c89d",
+   "sets": [
+    {
+     "name": "Sanctifiers",
+     "count": 17
     }
    ]
   },
@@ -245,11 +389,15 @@
   },
   "spectre-squad": {
    "file": "teams/spectre-squad.json",
-   "version": "5e00780360fa",
+   "version": "63e5e7b2d853",
    "sets": [
     {
      "name": "Tallarn by Journey",
      "count": 13
+    },
+    {
+     "name": "Genestealer Cults by Slambo",
+     "count": 18
     }
    ]
   },
@@ -267,6 +415,16 @@
     }
    ]
   },
+  "vespid-stingwings": {
+   "file": "teams/vespid-stingwings.json",
+   "version": "7a2860df1b70",
+   "sets": [
+    {
+     "name": "Vespid Stingwings",
+     "count": 10
+    }
+   ]
+  },
   "void-dancer-troupe": {
    "file": "teams/void-dancer-troupe.json",
    "version": "35b4afd09d5b",
@@ -277,12 +435,26 @@
     }
    ]
   },
+  "warpcoven": {
+   "file": "teams/warpcoven.json",
+   "version": "96fb4d879a0e",
+   "sets": [
+    {
+     "name": "Warpcoven",
+     "count": 21
+    }
+   ]
+  },
   "wolf-scouts": {
    "file": "teams/wolf-scouts.json",
-   "version": "b805c8146e39",
+   "version": "513fa667fbfa",
    "sets": [
     {
      "name": "Wolf Scouts by AlAzif",
+     "count": 8
+    },
+    {
+     "name": "Red Corsairs by Slambo",
      "count": 8
     }
    ]
