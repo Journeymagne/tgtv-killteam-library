@@ -22,7 +22,7 @@ local AREA_X, AREA_Z = {-46, -23}, {29.5, 42.5} -- z is mirrored for Blue
 local AREA_WIDTH, AREA_DEPTH = AREA_X[2] - AREA_X[1], AREA_Z[2] - AREA_Z[1]
 local PREVIEW_TAG = "KTPickerPreview"
 local PER_PAGE = 30
-local SAMPLES, SAMPLE_SCALE, SAMPLE_WIDTH = 3, 2, 4.5 -- models, their enlargement, the widest base
+local SAMPLES, SAMPLE_SCALE, SAMPLE_WIDTH = 3, 2, 3.6 -- models, their enlargement, the widest base
 local ORANGE, DARK, LIGHT, OFF = "#E95208", "#1D1B1B", "#F0ECE8", "#3A3636"
 
 local index, cards, modelScript, scriptVersion, checkedAt
@@ -137,14 +137,14 @@ end
 function draw.preview()
     local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": " .. set.name, 34)}
     clearButtons(parts, 595, 0, 190, 64)
-    colorButtons(parts, 1000)
-    parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, #team.sets > 1 and "Back to sets" or "Back to teams")
+    colorButtons(parts, 1370)
+    parts[#parts + 1] = button("back", "back", 0, 815, 420, 80, #team.sets > 1 and "Back to sets" or "Back to teams", OFF, LIGHT, 34)
     for i, model in ipairs(samples) do
         local x = math.floor(1700 * (i - 0.5) / #samples) - 270
         parts[#parts + 1] = label(x, 690, 540, 44, model.name, 30, "MiddleCenter")
         parts[#parts + 1] = label(x, 734, 540, 34, model.gear, 20, "MiddleCenter", "#D0C8C0")
     end
-    parts[#parts + 1] = button("choose", "chooseModels", 400, 815, 900, 80, "Choose operatives (" .. #set.models .. " models)", ORANGE, LIGHT, 34)
+    parts[#parts + 1] = button("choose", "chooseModels", 440, 815, 1260, 80, "Choose operatives (" .. #set.models .. " models)", ORANGE, LIGHT, 34)
     render(parts)
 end
 local function pickedCount()
@@ -293,7 +293,7 @@ local function showSamples()
     for i, model in ipairs(samples) do
         local enlarge = math.max(1, math.min(SAMPLE_SCALE, SAMPLE_WIDTH / math.max(model.base[1], model.base[2])))
         local z = origin.z + 17.5 * (0.5 - (i - 0.5) / #samples)
-        spawnPreview(model, "preview", {origin.x - 0.4, origin.y + 1.2, z}, enlarge, model.name)
+        spawnPreview(model, "preview", {origin.x - 1.5, origin.y + 1.2, z}, enlarge, model.name)
     end
 end
 
