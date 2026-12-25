@@ -28,6 +28,10 @@ ALIASES = {'elucia vayne': 'elucia vhane', 'locatr': 'lokatr', 'ventriloquar': '
 KEEP = {('ratlings', 'ratling bomber', 'Wounds')}
 # Shields that change the Save stat of the operative carrying them.
 SHIELDS = {'slabshield': 3, 'dominator maul assault shield': 3, 'tzaangor blade shield': 4}
+# A kill team can include these operatives only once: further models with the
+# same look and weapons are left out. Others, such as troopers, keep their copies.
+ONCE = {('brood-brothers', 'brood brother vox operator'), ('death-korps', 'death korps veteran'),
+        ('deathwatch', 'blademaster veteran'), ('mandrakes', 'mandrake nightfiend'), ('nemesis-claw', 'visionary')}
 # Script blocks of a model that are kept next to the standard script.
 KEPT_BLOCKS = ('KT_MODEL_FACING',)
 # Fields of a saved state that belong to a past game, not to the model.
@@ -263,6 +267,13 @@ def prepare(slug, obj, extra=False):
     return state
 
 
+def look(obj):
+    """The meshes and pictures of an object, to tell copies from other sculpts."""
+    parts = [obj.get(kind) or {} for kind in ('CustomMesh', 'CustomAssetbundle', 'CustomImage')]
+    links = [str(part.get(key) or '') for part in parts for key in ('MeshURL', 'DiffuseURL', 'AssetbundleURL', 'ImageURL')]
+    return tuple(re.sub(r'^https?://[^/]+', '', link) for link in links) + tuple(look(c) for c in obj.get('ChildObjects') or [])
+
+
 def base_inches(state):
     base = state.get('base') or {}
     return [round((base.get(k) or 32) / 25.4, 2) for k in ('x', 'z')]
@@ -274,11 +285,16 @@ def build(mod_path):
     teams = {}
 
     def add(team, name, key, objects, extra=False):
-        models = []
+        models, seen = [], set()
         for obj in objects:
             state = prepare(team, obj, extra)
             weapons = [weapon_name(w) for w in (state.get('info') or {}).get('weapons') or []]
             weapons = list(dict.fromkeys(re.sub(r'\s*\([^)]*\)$', '', w) for w in weapons if w))
+            copy = (model_name(obj['Nickname']), tuple(weapons), look(obj))
+            if copy in seen and (team, norm(copy[0])) in ONCE:
+                notes.append(f'{team}: {copy[0]}: left out a second copy')
+                continue
+            seen.add(copy)
             models.append({'name': model_name(obj['Nickname']), 'gear': ', '.join(weapons),
                            'base': base_inches(state), 'operative': bool(state.get('stats')),
                            'wounds': state.get('wounds') or 0,

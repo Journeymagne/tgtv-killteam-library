@@ -51,11 +51,11 @@
   },
   "brood-brothers": {
    "file": "teams/brood-brothers.json",
-   "version": "35c95a2902da",
+   "version": "5203dcd583ea",
    "sets": [
     {
      "name": "Brood Brothers",
-     "count": 23
+     "count": 22
     }
    ]
   },
@@ -105,21 +105,21 @@
   },
   "death-korps": {
    "file": "teams/death-korps.json",
-   "version": "c24eef56e718",
+   "version": "31f932c5ceb1",
    "sets": [
     {
      "name": "Death Korps",
-     "count": 19
+     "count": 18
     }
    ]
   },
   "deathwatch": {
    "file": "teams/deathwatch.json",
-   "version": "0a61dc4ba996",
+   "version": "49e9555ba8c2",
    "sets": [
     {
      "name": "Deathwatch by Journey",
-     "count": 9
+     "count": 8
     },
     {
      "name": "Deathwatch by Slambo",
@@ -273,11 +273,11 @@
   },
   "mandrakes": {
    "file": "teams/mandrakes.json",
-   "version": "f0046d6e7023",
+   "version": "bf107ca0f17e",
    "sets": [
     {
      "name": "Mandrakes by AlAzif",
-     "count": 10
+     "count": 9
     }
    ]
   },
@@ -293,11 +293,11 @@
   },
   "nemesis-claw": {
    "file": "teams/nemesis-claw.json",
-   "version": "73a8528381b3",
+   "version": "1f1dccbd905f",
    "sets": [
     {
      "name": "Nemesis Claw by Draikon",
-     "count": 11
+     "count": 10
     },
     {
      "name": "First Claw by Slambo",
