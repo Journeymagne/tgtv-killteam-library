@@ -1,0 +1,301 @@
+{
+ "schema": 1,
+ "script": {
+  "file": "model-script.lua",
+  "version": "6cb6023d3ab8"
+ },
+ "teams": {
+  "angels-of-death": {
+   "file": "teams/angels-of-death.json",
+   "version": "0e7814791e7a",
+   "sets": [
+    {
+     "name": "Angels Of Death",
+     "count": 14
+    }
+   ]
+  },
+  "blades-of-khaine": {
+   "file": "teams/blades-of-khaine.json",
+   "version": "11a52612e483",
+   "sets": [
+    {
+     "name": "Blades of Khaine by MightyMoth",
+     "count": 28
+    }
+   ]
+  },
+  "blooded": {
+   "file": "teams/blooded.json",
+   "version": "00cc3f9c553b",
+   "sets": [
+    {
+     "name": "Blooded",
+     "count": 20
+    }
+   ]
+  },
+  "brood-brothers": {
+   "file": "teams/brood-brothers.json",
+   "version": "35c95a2902da",
+   "sets": [
+    {
+     "name": "Brood Brothers",
+     "count": 23
+    }
+   ]
+  },
+  "celestian-insidiants": {
+   "file": "teams/celestian-insidiants.json",
+   "version": "2422f7f2f747",
+   "sets": [
+    {
+     "name": "Celestian Insidiants",
+     "count": 12
+    }
+   ]
+  },
+  "chaos-cult": {
+   "file": "teams/chaos-cult.json",
+   "version": "e0fead39377d",
+   "sets": [
+    {
+     "name": "Chaos Cult",
+     "count": 22
+    }
+   ]
+  },
+  "corsair-voidscarred": {
+   "file": "teams/corsair-voidscarred.json",
+   "version": "e6fa2a6250a3",
+   "sets": [
+    {
+     "name": "Corsairs by Journey",
+     "count": 15
+    }
+   ]
+  },
+  "deathwatch": {
+   "file": "teams/deathwatch.json",
+   "version": "0c0ca2a2613a",
+   "sets": [
+    {
+     "name": "Deathwatch by Journey",
+     "count": 9
+    }
+   ]
+  },
+  "elucidian-starstriders": {
+   "file": "teams/elucidian-starstriders.json",
+   "version": "8fd3fec0f487",
+   "sets": [
+    {
+     "name": "Elucidian Starstriders",
+     "count": 10
+    }
+   ]
+  },
+  "farstalker-kinband": {
+   "file": "teams/farstalker-kinband.json",
+   "version": "1b709ebb1c2c",
+   "sets": [
+    {
+     "name": "Farstalker Kinband",
+     "count": 16
+    }
+   ]
+  },
+  "fellgor-ravagers": {
+   "file": "teams/fellgor-ravagers.json",
+   "version": "7da3d58203c6",
+   "sets": [
+    {
+     "name": "Fellgor Ravagers",
+     "count": 10
+    }
+   ]
+  },
+  "hand-of-the-archon": {
+   "file": "teams/hand-of-the-archon.json",
+   "version": "74f952be40c2",
+   "sets": [
+    {
+     "name": "Hand of the Archon by Journey",
+     "count": 17
+    }
+   ]
+  },
+  "hearthkyn-salvagers": {
+   "file": "teams/hearthkyn-salvagers.json",
+   "version": "a2fe0855cc1e",
+   "sets": [
+    {
+     "name": "Hearthkyn by AlAzif",
+     "count": 32
+    }
+   ]
+  },
+  "inquisitorial-agents": {
+   "file": "teams/inquisitorial-agents.json",
+   "version": "a1f959972db2",
+   "sets": [
+    {
+     "name": "Full roster, all options",
+     "count": 60
+    }
+   ]
+  },
+  "kasrkin": {
+   "file": "teams/kasrkin.json",
+   "version": "a8d3255d3cd4",
+   "sets": [
+    {
+     "name": "Kasrkin",
+     "count": 15
+    }
+   ]
+  },
+  "mandrakes": {
+   "file": "teams/mandrakes.json",
+   "version": "f0046d6e7023",
+   "sets": [
+    {
+     "name": "Mandrakes by AlAzif",
+     "count": 10
+    }
+   ]
+  },
+  "murderwings": {
+   "file": "teams/murderwings.json",
+   "version": "3b9263989319",
+   "sets": [
+    {
+     "name": "Murderwings by MIHLOBASS and bezvvad",
+     "count": 12
+    }
+   ]
+  },
+  "nemesis-claw": {
+   "file": "teams/nemesis-claw.json",
+   "version": "fa2de2f2e9af",
+   "sets": [
+    {
+     "name": "Nemesis Claw by Draikon",
+     "count": 11
+    }
+   ]
+  },
+  "nobz-mob": {
+   "file": "teams/nobz-mob.json",
+   "version": "063a931841b3",
+   "sets": [
+    {
+     "name": "Boss Nobz by Vermilion",
+     "count": 13
+    },
+    {
+     "name": "Pirates by ImGefest and NazarDesign",
+     "count": 13
+    }
+   ]
+  },
+  "phobos-strike-team": {
+   "file": "teams/phobos-strike-team.json",
+   "version": "7b5fcee69ac6",
+   "sets": [
+    {
+     "name": "Raven Guard by Journey",
+     "count": 15
+    },
+    {
+     "name": "Raven Guard for bezvvad by Journey",
+     "count": 15
+    }
+   ]
+  },
+  "plague-marines": {
+   "file": "teams/plague-marines.json",
+   "version": "9de3182524b7",
+   "sets": [
+    {
+     "name": "Plague Marines",
+     "count": 8
+    }
+   ]
+  },
+  "ratlings": {
+   "file": "teams/ratlings.json",
+   "version": "ac7b0c619315",
+   "sets": [
+    {
+     "name": "Ratlings",
+     "count": 14
+    }
+   ]
+  },
+  "scout-squad": {
+   "file": "teams/scout-squad.json",
+   "version": "27249da2f0e8",
+   "sets": [
+    {
+     "name": "Scout Squad",
+     "count": 22
+    }
+   ]
+  },
+  "spectre-squad": {
+   "file": "teams/spectre-squad.json",
+   "version": "5e00780360fa",
+   "sets": [
+    {
+     "name": "Tallarn by Journey",
+     "count": 13
+    }
+   ]
+  },
+  "tempestus-aquilons": {
+   "file": "teams/tempestus-aquilons.json",
+   "version": "480d3d556fc2",
+   "sets": [
+    {
+     "name": "Tempestus Aquilons",
+     "count": 16
+    },
+    {
+     "name": "Aquilons by Journey",
+     "count": 15
+    }
+   ]
+  },
+  "void-dancer-troupe": {
+   "file": "teams/void-dancer-troupe.json",
+   "version": "35b4afd09d5b",
+   "sets": [
+    {
+     "name": "Void-dancers by Journey",
+     "count": 8
+    }
+   ]
+  },
+  "wolf-scouts": {
+   "file": "teams/wolf-scouts.json",
+   "version": "b805c8146e39",
+   "sets": [
+    {
+     "name": "Wolf Scouts by AlAzif",
+     "count": 8
+    }
+   ]
+  },
+  "xv26-stealth-battlesuits": {
+   "file": "teams/xv26-stealth-battlesuits.json",
+   "version": "910d889fd9f2",
+   "sets": [
+    {
+     "name": "Xv26 Stealth Battlesuits",
+     "count": 14
+    }
+   ]
+  }
+ }
+}
