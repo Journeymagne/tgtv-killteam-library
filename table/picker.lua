@@ -131,7 +131,7 @@ function draw.sets()
     local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": choose a miniature set", 34)}
     clearButtons(parts, 595, 0, 190, 64)
     colorButtons(parts, 1000)
-    parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, "Back to teams")
+    parts[#parts + 1] = button("back", "back", 1345, 0, 200, 64, "Back to teams")
     for i, entry in ipairs(team.sets) do
         local y, height = setLine(i)
         parts[#parts + 1] = button("set_" .. i, "pickSet", 0, y, 1480, height,
@@ -275,7 +275,7 @@ local function showSets()
         local model = entry.models[entry.preview or 1]
         local y, height = setLine(i)
         local enlarge = math.min(1.5, height * UNIT / math.max(model.base[1], model.base[2]))
-        spawnPreview(model, "sets", {origin.x + 3.9 - (y + height / 2) * UNIT, origin.y + 1.2, origin.z - 7.7}, enlarge, entry.name, true)
+        spawnPreview(model, "sets", {origin.x + 3.6 - (y + height / 2) * UNIT, origin.y + 1.2, origin.z - 7.7}, enlarge, entry.name, true)
     end
 end
 -- Random operatives of the set, different ones as far as it has them.
