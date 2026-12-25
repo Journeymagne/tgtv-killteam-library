@@ -122,13 +122,19 @@ function draw.teams()
     end
     render(parts)
 end
+-- Set lines and the model at the right end of each share one height, in panel units.
+local function setLine(i)
+    local step = math.min(200, 800 / #team.sets)
+    return 100 + (i - 1) * step, step - 15
+end
 function draw.sets()
     local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": choose a miniature set", 34)}
     clearButtons(parts, 595, 0, 190, 64)
     colorButtons(parts, 1000)
     parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, "Back to teams")
     for i, entry in ipairs(team.sets) do
-        parts[#parts + 1] = button("set_" .. i, "pickSet", 0, 100 + (i - 1) * 130, 1700, 115,
+        local y, height = setLine(i)
+        parts[#parts + 1] = button("set_" .. i, "pickSet", 0, y, 1480, height,
             i .. ".  " .. entry.name .. "  (" .. #entry.models .. " models)", "#A83A06", LIGHT, 36)
     end
     render(parts)
@@ -138,7 +144,7 @@ function draw.preview()
     local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": " .. set.name, 34)}
     clearButtons(parts, 595, 0, 190, 64)
     colorButtons(parts, 1370)
-    parts[#parts + 1] = button("back", "back", 0, 815, 420, 80, #team.sets > 1 and "Back to sets" or "Back to teams", OFF, LIGHT, 34)
+    parts[#parts + 1] = button("back", "back", 0, 815, 420, 80, "Back to sets", OFF, LIGHT, 34)
     for i, model in ipairs(samples) do
         local x = math.floor(1700 * (i - 0.5) / #samples) - 270
         parts[#parts + 1] = label(x, 690, 540, 44, model.name, 30, "MiddleCenter")
@@ -244,7 +250,8 @@ local function clearPreviews()
     for _, object in ipairs(getObjectsWithTag(PREVIEW_TAG)) do object.destruct() end
 end
 -- Places a locked copy without a script; it goes away when the player leaves `on`.
-local function spawnPreview(model, on, position, enlarge, name)
+-- With `hover` the pointer shows its name.
+local function spawnPreview(model, on, position, enlarge, name, hover)
     local version = session
     local text = model.json:gsub(SCRIPT_MARK, "")
     spawnObjectJSON({json = text, position = position, rotation = {0, 270, 0}, sound = false,
@@ -252,19 +259,23 @@ local function spawnPreview(model, on, position, enlarge, name)
             if version ~= session or screen ~= on then object.destruct(); return end
             object.setTags({PREVIEW_TAG})
             object.setName(name)
-            object.setDescription("Preview. Choose the operatives on the picker.")
+            object.setDescription("")
             if enlarge ~= 1 then object.setScale(object.getScale():scale(enlarge)) end
             Wait.condition(function()
-                if object ~= nil then object.setLock(true); object.interactable = false end
+                if object ~= nil then object.setLock(true); object.interactable = hover == true end
             end, function() return object == nil or (not object.loading_custom and object.resting) end, 15)
         end})
 end
--- One model beside each line of the set list.
+-- One model at the right end of each set line, named after the set.
+local UNIT = 17.5 / 1700 -- table inches in one panel unit
 local function showSets()
     clearPreviews()
     local origin = self.getPosition()
     for i, entry in ipairs(team.sets) do
-        spawnPreview(entry.models[entry.preview or 1], "sets", {origin.x + 6 - i * 3, origin.y + 1, origin.z - 13}, 1, i .. ". " .. entry.name)
+        local model = entry.models[entry.preview or 1]
+        local y, height = setLine(i)
+        local enlarge = math.min(1.5, height * UNIT / math.max(model.base[1], model.base[2]))
+        spawnPreview(model, "sets", {origin.x + 3.9 - (y + height / 2) * UNIT, origin.y + 1.2, origin.z - 7.7}, enlarge, entry.name, true)
     end
 end
 -- Random operatives of the set, different ones as far as it has them.
@@ -513,9 +524,7 @@ function pickTeam(player, _, id)
         if data.sets and #data.sets > 1 then
             show("sets")
             showSets()
-        elseif set then
-            showSamples()
-        else
+        else -- nothing to choose between
             openModels()
         end
     end)
