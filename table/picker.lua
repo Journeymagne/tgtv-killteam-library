@@ -22,11 +22,13 @@ local AREA_X, AREA_Z = {-46, -23}, {29.5, 42.5} -- z is mirrored for Blue
 local AREA_WIDTH, AREA_DEPTH = AREA_X[2] - AREA_X[1], AREA_Z[2] - AREA_Z[1]
 local PREVIEW_TAG = "KTPickerPreview"
 local PER_PAGE = 30
+local SAMPLES, SAMPLE_SCALE, SAMPLE_WIDTH = 3, 2, 4.5 -- models, their enlargement, the widest base
 local ORANGE, DARK, LIGHT, OFF = "#E95208", "#1D1B1B", "#F0ECE8", "#3A3636"
 
 local index, cards, modelScript, scriptVersion, checkedAt
 local teamFiles = {}
 local screen, color, team, set, picked, page, withCards = "start", "Red", nil, nil, {}, 1, true
+local samples = {} -- the models that show what a set looks like
 local session = 0
 local spawned = {Red = {}, Blue = {}} -- guids of what the picker spawned for each side
 local armed, armedVersion -- the side whose Clear button was pressed once
@@ -131,6 +133,20 @@ function draw.sets()
     end
     render(parts)
 end
+-- Three models of the set stand on the tablet between the title and the buttons.
+function draw.preview()
+    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": " .. set.name, 34)}
+    clearButtons(parts, 595, 0, 190, 64)
+    colorButtons(parts, 1000)
+    parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, #team.sets > 1 and "Back to sets" or "Back to teams")
+    for i, model in ipairs(samples) do
+        local x = math.floor(1700 * (i - 0.5) / #samples) - 270
+        parts[#parts + 1] = label(x, 690, 540, 44, model.name, 30, "MiddleCenter")
+        parts[#parts + 1] = label(x, 734, 540, 34, model.gear, 20, "MiddleCenter", "#D0C8C0")
+    end
+    parts[#parts + 1] = button("choose", "chooseModels", 400, 815, 900, 80, "Choose operatives (" .. #set.models .. " models)", ORANGE, LIGHT, 34)
+    render(parts)
+end
 local function pickedCount()
     local n = 0
     for _ in pairs(picked) do n = n + 1 end
@@ -227,23 +243,57 @@ end
 local function clearPreviews()
     for _, object in ipairs(getObjectsWithTag(PREVIEW_TAG)) do object.destruct() end
 end
-local function showPreviews()
+-- Places a locked copy without a script; it goes away when the player leaves `on`.
+local function spawnPreview(model, on, position, enlarge, name)
+    local version = session
+    local text = model.json:gsub(SCRIPT_MARK, "")
+    spawnObjectJSON({json = text, position = position, rotation = {0, 270, 0}, sound = false,
+        callback_function = function(object)
+            if version ~= session or screen ~= on then object.destruct(); return end
+            object.setTags({PREVIEW_TAG})
+            object.setName(name)
+            object.setDescription("Preview. Choose the operatives on the picker.")
+            if enlarge ~= 1 then object.setScale(object.getScale():scale(enlarge)) end
+            Wait.condition(function()
+                if object ~= nil then object.setLock(true); object.interactable = false end
+            end, function() return object == nil or (not object.loading_custom and object.resting) end, 15)
+        end})
+end
+-- One model beside each line of the set list.
+local function showSets()
     clearPreviews()
-    local version, origin = session, self.getPosition()
+    local origin = self.getPosition()
     for i, entry in ipairs(team.sets) do
-        local model = entry.models[entry.preview or 1]
-        local text = model.json:gsub(SCRIPT_MARK, "")
-        spawnObjectJSON({json = text, rotation = {0, 270, 0}, sound = false,
-            position = {origin.x + 6 - i * 3, origin.y + 1, origin.z - 13},
-            callback_function = function(object)
-                if version ~= session or screen ~= "sets" then object.destruct(); return end
-                object.setTags({PREVIEW_TAG})
-                object.setName(i .. ". " .. entry.name)
-                object.setDescription("Preview. Choose the set on the picker.")
-                Wait.condition(function()
-                    if object ~= nil then object.setLock(true); object.interactable = false end
-                end, function() return object == nil or (not object.loading_custom and object.resting) end, 15)
-            end})
+        spawnPreview(entry.models[entry.preview or 1], "sets", {origin.x + 6 - i * 3, origin.y + 1, origin.z - 13}, 1, i .. ". " .. entry.name)
+    end
+end
+-- Random operatives of the set, different ones as far as it has them.
+local function chooseSamples()
+    local pool, names, repeats = {}, {}, {}
+    for _, model in ipairs(set.models) do
+        if model.operative then table.insert(pool, math.random(#pool + 1), model) end
+    end
+    if #pool == 0 then pool = set.models end
+    samples = {}
+    for _, model in ipairs(pool) do
+        if names[model.name] then repeats[#repeats + 1] = model else samples[#samples + 1] = model end
+        names[model.name] = true
+        if #samples == SAMPLES then return end
+    end
+    for _, model in ipairs(repeats) do
+        if #samples < SAMPLES then samples[#samples + 1] = model end
+    end
+end
+local function showSamples()
+    clearPreviews()
+    session = session + 1
+    chooseSamples()
+    show("preview")
+    local origin = self.getPosition()
+    for i, model in ipairs(samples) do
+        local enlarge = math.max(1, math.min(SAMPLE_SCALE, SAMPLE_WIDTH / math.max(model.base[1], model.base[2])))
+        local z = origin.z + 17.5 * (0.5 - (i - 0.5) / #samples)
+        spawnPreview(model, "preview", {origin.x - 0.4, origin.y + 1.2, z}, enlarge, model.name)
     end
 end
 
@@ -462,7 +512,9 @@ function pickTeam(player, _, id)
         set = data.sets and #data.sets == 1 and data.sets[1] or nil
         if data.sets and #data.sets > 1 then
             show("sets")
-            showPreviews()
+            showSets()
+        elseif set then
+            showSamples()
         else
             openModels()
         end
@@ -471,14 +523,18 @@ end
 function pickSet(_, _, id)
     if screen ~= "sets" then return end
     set = team.sets[tonumber(id:match("%d+"))]
+    showSamples()
+end
+function chooseModels()
+    if screen ~= "preview" then return end
     openModels()
 end
 function back()
     session = session + 1
     clearPreviews()
-    if screen == "models" and team.sets and #team.sets > 1 then
+    if (screen == "models" or screen == "preview") and team.sets and #team.sets > 1 then
         show("sets")
-        return showPreviews()
+        return showSets()
     end
     show("teams")
 end
