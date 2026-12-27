@@ -363,6 +363,16 @@
     }
    ]
   },
+  "legion-of-the-damned": {
+   "file": "teams/legion-of-the-damned.json",
+   "version": "fb8f6cc31933",
+   "sets": [
+    {
+     "name": "Legion of the Damned by Journey",
+     "count": 12
+    }
+   ]
+  },
   "legionaries": {
    "file": "teams/legionaries.json",
    "version": "6cb48ba5958e",
