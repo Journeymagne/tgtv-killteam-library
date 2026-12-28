@@ -3,7 +3,8 @@
     python -I -X utf8 tools/build_library.py [path to the mod json] [--dry-run]
 
 Every bag of models in the mod becomes a set of its team (tools/sets.json maps
-bags to teams). Stats and same-named weapons are aligned with the team's
+bags to teams). The mod also has boxes that were built from this library (sets of
+tools/extra and custom teams): they are left out, their source is here. Stats and same-named weapons are aligned with the team's
 published datacards. Models are stored without their script: the picker inserts
 model-script.lua when it spawns them. Prints what changed since the last build.
 
@@ -304,9 +305,24 @@ def base_inches(state):
     return [round((base.get(k) or 32) / 25.4, 2) for k in ('x', 'z')]
 
 
+def generated_boxes(names):
+    """GUIDs of the mod's boxes built from this library. The table builder takes the
+    first six digits of md5('box' + team + set + n), n counting up from 0."""
+    return {hashlib.md5(f'box{team}{name}{n}'.encode()).hexdigest()[:6] for team, name in names for n in range(5)}
+
+
+def library_sets():
+    extra = [json.loads(p.read_text(encoding='utf-8')) for p in (ROOT / 'tools/extra').glob('*.json')]
+    names = {(entry['team'], entry['name']) for entry in extra}
+    for path in (ROOT / 'custom').glob('*-models.json'):
+        names |= {(path.name[:-len('-models.json')], s['name']) for s in json.loads(path.read_text(encoding='utf-8'))['sets']}
+    return names
+
+
 def build(mod_path):
     mod = json.loads(Path(mod_path).read_text(encoding='utf-8'))
     mapping = json.loads((ROOT / 'tools/sets.json').read_text(encoding='utf-8'))
+    generated = generated_boxes(library_sets())
     teams = {}
 
     def add(team, name, key, objects, extra=False):
@@ -334,6 +350,8 @@ def build(mod_path):
         if bag['Name'] != 'Custom_Model_Bag' or not bag.get('ContainedObjects'):
             continue
         entry = mapping.get(bag['GUID'])
+        if not entry and bag['GUID'] in generated:
+            continue
         if not entry:
             raise SystemExit(f'New bag {bag["GUID"]} "{plain(bag["Nickname"])}": add it to tools/sets.json')
         add(entry['team'], entry['name'], bag['GUID'], bag['ContainedObjects'])
