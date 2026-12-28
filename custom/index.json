@@ -95,6 +95,11 @@
    "id": "424c1b67-4f0b-4fd2-84f3-20832bca0700",
    "name": "Disciple of Khaine",
    "version": "1.5",
+   "models": {
+    "file": "custom/424c1b67-4f0b-4fd2-84f3-20832bca0700-models.json",
+    "hash": "b9cef5105841",
+    "count": 43
+   },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9619443358441997667/9C314ACBB45E276BC47625373924435B7E61A705/",
    "file": "custom/424c1b67-4f0b-4fd2-84f3-20832bca0700.json",
    "hash": "6331b47f8936"
@@ -148,6 +153,11 @@
    "id": "d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a",
    "name": "GREENSKIN",
    "version": "2.0",
+   "models": {
+    "file": "custom/d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a-models.json",
+    "hash": "bbcc0595bda8",
+    "count": 25
+   },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14144700517820905735/841A49F22809D8CECBE3806A4A32FE1B832C66A0/",
    "file": "custom/d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a.json",
    "hash": "c51c31e951e3"
@@ -254,6 +264,11 @@
    "id": "990a8b8c-975e-4c23-8dad-6286ca39b183",
    "name": "VANGUARD ORGANISMS",
    "version": "1.1",
+   "models": {
+    "file": "custom/990a8b8c-975e-4c23-8dad-6286ca39b183-models.json",
+    "hash": "c7c81e9c9b08",
+    "count": 10
+   },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/17664013269107779766/A154F5A37F5B5FD26276FF2C7A1AD5C8C78C9E73/",
    "file": "custom/990a8b8c-975e-4c23-8dad-6286ca39b183.json",
    "hash": "bdfef9c7842f"

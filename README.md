@@ -29,4 +29,6 @@ The picker's "Custom" list shows the teams of [Kill Team Studio](https://killtea
 
 To add miniatures, run `python -I -X utf8 tools/build_custom_sets.py import <team id> "<set name>" <file.json>` with a saved object or mod that holds the scripted models, then steps 3 and 4. The models must be in Steam Cloud.
 
+Disciple of Khaine, GREENSKIN and VANGUARD ORGANISMS have proxies: models of other kits, matched to the operatives by their weapons and put on the base size of the datacard. They come from [40K Savage Boii Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3156733072), [KT3 operatives](https://steamcommunity.com/sharedfiles/filedetails/?id=3336372255) and [Killteams for Dudes](https://steamcommunity.com/sharedfiles/filedetails/?id=3697250201).
+
 `table/picker.lua` is the tablet's script, `table/tablet.png` its picture (made from `tablet.html`).
