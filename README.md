@@ -18,4 +18,15 @@ A new bag in the mod must first be added to `tools/sets.json` with its team and 
 2. Run `python -I -X utf8 tools/import_extra.py`. It copies the models without their scripts into `tools/extra`.
 3. Run `build_library.py` as above. Stats, weapons and rules of these sets are rebuilt from the published datacards.
 
+## Custom teams
+
+The picker's "Custom" list shows the teams of [Kill Team Studio](https://killteamcompanion.com/studio) that hold the Seal Of Approval. Studio decides who is on the list; `custom/` is a copy of their cards, tokens and dice, with the pictures in Steam Cloud. Teams whose players shared a set also have miniatures (grey teams on the list have none). To bring it up to date after a team changes, gains or loses the seal:
+
+1. `node tools/build_custom.cjs render` draws new and changed teams with Studio's own renderer (needs `playwright-core` and Chrome; `PLAYWRIGHT` can point to the module). `render 1/5` to `render 5/5` can run side by side.
+2. `node tools/build_custom.cjs upload` puts the new pictures in Steam Cloud. Tabletop Simulator must be running.
+3. `python -I -X utf8 tools/build_custom_sets.py` rebuilds the miniatures: stats, weapons and rules come from the team's current version in Studio.
+4. `node tools/build_custom.cjs write` rewrites `custom/`, then commit and push.
+
+To add miniatures, run `python -I -X utf8 tools/build_custom_sets.py import <team id> "<set name>" <file.json>` with a saved object or mod that holds the scripted models, then steps 3 and 4. The models must be in Steam Cloud.
+
 `table/picker.lua` is the tablet's script, `table/tablet.png` its picture (made from `tablet.html`).

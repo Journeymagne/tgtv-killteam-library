@@ -46,6 +46,9 @@ KEPT_BLOCKS = ('KT_MODEL_FACING',)
 # Fields of a saved state that belong to a past game, not to the model.
 GAME_STATE = ('owner', 'savePos', 'order', 'ready', 'move_action', 'display_arrows')
 
+# Give a model a weapon of a kind (ranged, melee) its tooltip does not name.
+add_missing = True
+
 notes = []
 
 
@@ -196,7 +199,7 @@ def refresh(slug, obj, state):
     melee = {base_weapon(w['name']) for w in card['weapons'] if w['type'] == 'melee'}
     for kind in ('ranged', 'melee'):
         same = {base_weapon(w['name']) for w in card['weapons'] if w['type'] == kind}
-        if same and not same & chosen and (not chosen or (len(same) == 1 and (kind == 'melee' or len(melee) < 2))):
+        if add_missing and same and not same & chosen and (not chosen or (len(same) == 1 and (kind == 'melee' or len(melee) < 2))):
             chosen |= same
             notes.append(f'{label}: added {", ".join(sorted(same))}')
     weapons = [w for w in card['weapons'] if base_weapon(w['name']) in chosen]
@@ -374,4 +377,5 @@ def main():
     print('\n'.join(notes))
 
 
-main()
+if __name__ == '__main__':
+    main()

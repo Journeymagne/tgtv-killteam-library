@@ -1,8 +1,12 @@
--- Kill Team Picker: choose a kill team, a miniature set and the models, then
--- spawn them for Red or Blue together with the team's card box, laid out by the
--- box's own "KT table" placement.
+-- Kill Team Picker: choose a kill team and, if it has several, a miniature set.
+-- The whole set is spawned for Red or Blue at once together with the team's card
+-- box, laid out by the box's own "KT table" placement. The scoreboard is told
+-- which team each side plays.
 --   Miniatures: LIBRARY_URL (index.json, teams/<slug>.json, model-script.lua).
 --   Cards: Wen-Qualtu/kt-datacards, the same boxes the Kill Team Spawner uses.
+--   Custom teams: custom/index.json of the library, the Kill Team Studio teams that
+--   hold the Seal Of Approval, with miniatures if somebody shared a set. Pictures and
+--   models are in Steam Cloud.
 -- Nothing is downloaded until a player opens the picker. Models are spawned
 -- with their script already inside, so this object never writes scripts.
 LIBRARY_URL = "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/main/"
@@ -18,19 +22,44 @@ local SIDES = {
     Red = {front = 0, out = 1, box = {-37.5, 2, 24}, boxTurn = 0},
     Blue = {front = 180, out = -1, box = {-37.5, 2, -24}, boxTurn = 180},
 }
+-- Where a custom team's cards go: the places the card boxes use on this table.
+local CARD_SLOTS = {
+    Red = {
+        strategy_ploys = {{-18.01, 27}, {-13.51, 27}, {-9.01, 27}, {-4.51, 27}},
+        firefight_ploys = {{-17.95, 37.58}, {-13.45, 37.58}, {-8.95, 37.59}, {-4.45, 37.58}},
+        faction_rules = {{1.27, 37.59}, {5.46, 37.56}, {9.66, 37.56}},
+        equipment = {{0.73, 27.08}}, datacards = {{-26.5, 22.21}}, token_guide = {{-29.98, 25.45}},
+        token_bag = {{-27.76, 26.15}}, operative_selection = {{-30.27, 22.32}}, dice_team = {{31, 12.25}},
+    },
+    Blue = {
+        strategy_ploys = {{-18, -27}, {-13.23, -27.05}, {-8.73, -27.05}, {-4.23, -27.05}},
+        firefight_ploys = {{-17.75, -37.69}, {-13.25, -37.69}, {-8.75, -37.69}, {-4.25, -37.69}},
+        faction_rules = {{1.83, -37.63}, {5.61, -37.63}, {9.88, -37.63}},
+        equipment = {{1.07, -27.04}}, datacards = {{-26.88, -22.71}}, token_guide = {{-28.41, -27.87}},
+        token_bag = {{-26.41, -28.47}}, operative_selection = {{-31.18, -22.63}}, dice_team = {{31, -12.25}},
+    },
+}
 local AREA_X, AREA_Z = {-46, -23}, {29.5, 42.5} -- z is mirrored for Blue
 local AREA_WIDTH, AREA_DEPTH = AREA_X[2] - AREA_X[1], AREA_Z[2] - AREA_Z[1]
 local PREVIEW_TAG = "KTPickerPreview"
-local PER_PAGE = 30
-local SAMPLES, SAMPLE_SCALE, SAMPLE_WIDTH = 3, 2, 3.6 -- models, their enlargement, the widest base
+local SCOREBOARD = "339b7f"
 local ORANGE, DARK, LIGHT, OFF = "#E95208", "#1D1B1B", "#F0ECE8", "#3A3636"
 
 local index, cards, modelScript, scriptVersion, checkedAt
 local teamFiles = {}
-local screen, color, team, set, picked, page, withCards = "start", "Red", nil, nil, {}, 1, true
-local samples = {} -- the models that show what a set looks like
+local custom, customCheckedAt -- the list of custom teams
+local source = "official" -- which list is shown: "official" or "custom"
+local customNames = {} -- names of the custom teams spawned on this table, by slug
+local screen, color, team = "start", "Red", nil
 local session = 0
 local spawned = {Red = {}, Blue = {}} -- guids of what the picker spawned for each side
+local playing = {} -- the team last spawned for each side
+-- What the players chose by hand on the scoreboard: {team = its name, seen = the
+-- team the picker found for the side at that moment}.
+local named = {Red = {}, Blue = {}}
+local cardTeams = {} -- the team of each card seen so far, by guid
+local showTeams
+local shown, checking -- what the scoreboard was told; a check is already waiting
 local armed, armedVersion -- the side whose Clear button was pressed once
 
 local function esc(text)
@@ -40,6 +69,7 @@ local function say(player, text, bad)
     if player and player.color then player.broadcast(text, bad and {1, 0.45, 0.3} or {1, 0.75, 0.3}) end
 end
 local function title(slug)
+    if slug:find("^custom%-") then return customNames[slug] or "Custom team" end
     return (slug:gsub("%-", " "):gsub("(%a)(%w*)", function(a, b) return a:upper() .. b end):gsub("^Xv", "XV"))
 end
 local function decode(text)
@@ -71,7 +101,7 @@ end
 -- The team's logo on a dark tile. Clicks go through to the button below it.
 local function logo(slug, x, y, w, h)
     local high = h - 8
-    local wide = math.floor(high * 1.115) -- the pictures are 438 x 393
+    local wide = slug:find("^custom%-") and high or math.floor(high * 1.115) -- the pictures are 438 x 393, custom ones square
     return box(x, y, w, h, 'color="' .. DARK .. '" raycastTarget="false"', "Image")
         .. box(x + math.floor((w - wide) / 2), y + 4, wide, high, 'image="logo_' .. slug .. '" raycastTarget="false"', "Image")
 end
@@ -107,18 +137,26 @@ function draw.busy(text)
     render({label(0, 340, 1700, 160, text or "Loading...", 44, "MiddleCenter")})
 end
 function draw.teams()
-    local parts = {label(0, 0, 720, 64, "Choose a kill team. Grey teams have cards only.", 30)}
+    local isCustom = source == "custom"
+    local parts = {
+        button("source_official", "pickSource", 0, 0, 170, 64, "Official", isCustom and OFF or ORANGE),
+        button("source_custom", "pickSource", 180, 0, 170, 64, "Custom", isCustom and ORANGE or OFF),
+        label(365, 0, 375, 64, isCustom and "Custom teams with the Seal of Approval for " .. color .. ". Grey teams have no miniatures."
+            or "Choose a kill team for " .. color .. ". Grey teams have cards only.", 24),
+    }
     clearButtons(parts, 750, 0, 200, 64)
     colorButtons(parts, 1180)
     parts[#parts + 1] = button("close", "closePicker", 1540, 0, 160, 64, "Close")
+    local list = isCustom and custom.teams or index.list
     local columns = 5
-    local height = math.min(74, math.floor(820 / math.ceil(#index.list / columns)))
-    for i, slug in ipairs(index.list) do
+    local height = math.min(isCustom and 110 or 74, math.floor(820 / math.max(1, math.ceil(#list / columns))))
+    for i, entry in ipairs(list) do
         local column, row = (i - 1) % columns, math.floor((i - 1) / columns)
         local x, y = column * 342, 84 + row * height
-        parts[#parts + 1] = button("team_" .. i, "pickTeam", x, y, 332, height - 8, "", index.teams[slug] and "#A83A06" or OFF)
-        parts[#parts + 1] = logo(slug, x, y, 78, height - 8)
-        parts[#parts + 1] = label(x + 86, y, 240, height - 8, title(slug), 24, "MiddleCenter")
+        local slug = isCustom and entry.slug or entry
+        parts[#parts + 1] = button("team_" .. i, "pickTeam", x, y, 332, height - 8, "", (isCustom and entry.models or not isCustom and index.teams[slug]) and "#A83A06" or OFF)
+        if not isCustom or entry.logo then parts[#parts + 1] = logo(slug, x, y, 78, height - 8) end
+        parts[#parts + 1] = label(x + 86, y, 240, height - 8, isCustom and entry.name or title(slug), 24, "MiddleCenter")
     end
     render(parts)
 end
@@ -128,7 +166,7 @@ local function setLine(i)
     return 100 + (i - 1) * step, step - 15
 end
 function draw.sets()
-    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": choose a miniature set", 34)}
+    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": choose a set for " .. color, 34)}
     clearButtons(parts, 595, 0, 190, 64)
     colorButtons(parts, 1000)
     parts[#parts + 1] = button("back", "back", 1345, 0, 200, 64, "Back to teams")
@@ -139,61 +177,31 @@ function draw.sets()
     end
     render(parts)
 end
--- Three models of the set stand on the tablet between the title and the buttons.
-function draw.preview()
-    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. ": " .. set.name, 34)}
-    clearButtons(parts, 595, 0, 190, 64)
-    colorButtons(parts, 1370)
-    parts[#parts + 1] = button("back", "back", 0, 815, 420, 80, "Back to sets", OFF, LIGHT, 34)
-    for i, model in ipairs(samples) do
-        local x = math.floor(1700 * (i - 0.5) / #samples) - 270
-        parts[#parts + 1] = label(x, 690, 540, 44, model.name, 30, "MiddleCenter")
-        parts[#parts + 1] = label(x, 734, 540, 34, model.gear, 20, "MiddleCenter", "#D0C8C0")
-    end
-    parts[#parts + 1] = button("choose", "chooseModels", 440, 815, 1260, 80, "Choose operatives (" .. #set.models .. " models)", ORANGE, LIGHT, 34)
-    render(parts)
-end
-local function pickedCount()
-    local n = 0
-    for _ in pairs(picked) do n = n + 1 end
-    return n
-end
-local function spawnLabel()
-    local n = pickedCount()
-    if n == 0 and not withCards then return "Nothing selected" end
-    return "Spawn for " .. color .. ": " .. (n > 0 and n .. " model" .. (n > 1 and "s" or "") or "")
-        .. (n > 0 and withCards and " + " or "") .. (withCards and "cards" or "")
-end
-function draw.models()
-    local models = set and set.models or {}
-    local pages = math.max(1, math.ceil(#models / PER_PAGE))
-    local parts = {logo(team.slug, 0, 0, 78, 64), label(92, 0, 490, 64, title(team.slug) .. (set and ": " .. set.name or ": no miniatures yet, cards only"), 32)}
-    clearButtons(parts, 595, 0, 190, 64)
-    colorButtons(parts, 1000)
-    parts[#parts + 1] = button("back", "back", 1360, 0, 340, 64, team.sets and #team.sets > 1 and "Back to sets" or "Back to teams")
-    for i = (page - 1) * PER_PAGE + 1, math.min(#models, page * PER_PAGE) do
-        local slot = i - (page - 1) * PER_PAGE - 1
-        local x, y = math.floor(slot / 10) * 570, 80 + (slot % 10) * 72
-        local model = models[i]
-        parts[#parts + 1] = button("model_" .. i, "toggleModel", x, y, 560, 66, "", picked[i] and "#A83A06" or OFF)
-        parts[#parts + 1] = label(x + 14, y + 2, 532, 34, model.name, 24)
-        parts[#parts + 1] = label(x + 14, y + 35, 532, 26, model.gear, 17, nil, "#D0C8C0")
-    end
-    if #models > 0 then parts[#parts + 1] = button("all", "toggleAll", 0, 815, 300, 80, "Whole set", OFF, LIGHT, 30) end
-    parts[#parts + 1] = button("cards", "toggleCards", 310, 815, 300, 80, withCards and "Cards: on" or "Cards: off",
-        withCards and "#A83A06" or OFF, LIGHT, 30)
-    if pages > 1 then
-        parts[#parts + 1] = button("page", "nextPage", 620, 815, 300, 80, "Page " .. page .. " of " .. pages, OFF, LIGHT, 30)
-    end
-    parts[#parts + 1] = button("spawn", "spawnTeam", 1000, 815, 700, 80, spawnLabel(), ORANGE, LIGHT, 34)
-    render(parts)
-end
 local function show(name, text)
     screen = name
     draw[name](text)
 end
 
 -- ---------------------------------------------------------------- downloads
+local function loadLogos()
+    local logos = {}
+    for _, slug in ipairs(index and index.list or {}) do logos[#logos + 1] = {name = "logo_" .. slug, url = LOGO_URL:format(slug, slug)} end
+    for _, entry in ipairs(custom and custom.teams or {}) do
+        if entry.logo then logos[#logos + 1] = {name = "logo_" .. entry.slug, url = entry.logo} end
+    end
+    self.UI.setCustomAssets(logos)
+end
+local function loadCustom(done)
+    if custom and customCheckedAt and os.time() - customCheckedAt < INDEX_MAX_AGE then return done(true) end
+    get(LIBRARY_URL .. "custom/index.json?t=" .. os.time(), function(text)
+        local list = text and decode(text)
+        if not (list and list.schema == 1 and type(list.teams) == "table") then return done(custom ~= nil) end
+        for _, entry in ipairs(list.teams) do entry.slug = "custom-" .. entry.id end
+        custom, customCheckedAt = list, os.time()
+        loadLogos()
+        done(true)
+    end)
+end
 local function loadLists(done)
     if index and checkedAt and os.time() - checkedAt < INDEX_MAX_AGE then return done(true) end
     get(LIBRARY_URL .. "index.json?t=" .. os.time(), function(text)
@@ -213,9 +221,7 @@ local function loadLists(done)
             end
             table.sort(list)
             index.list = list
-            local logos = {}
-            for i, slug in ipairs(list) do logos[i] = {name = "logo_" .. slug, url = LOGO_URL:format(slug, slug)} end
-            self.UI.setCustomAssets(logos)
+            loadLogos()
             done(true)
         end)
     end)
@@ -249,20 +255,20 @@ end
 local function clearPreviews()
     for _, object in ipairs(getObjectsWithTag(PREVIEW_TAG)) do object.destruct() end
 end
--- Places a locked copy without a script; it goes away when the player leaves `on`.
--- With `hover` the pointer shows its name.
-local function spawnPreview(model, on, position, enlarge, name, hover)
+-- Places a locked copy without a script; it goes away when the player leaves the
+-- list of sets. The pointer shows its name.
+local function spawnPreview(model, position, enlarge, name)
     local version = session
     local text = model.json:gsub(SCRIPT_MARK, "")
     spawnObjectJSON({json = text, position = position, rotation = {0, 270, 0}, sound = false,
         callback_function = function(object)
-            if version ~= session or screen ~= on then object.destruct(); return end
+            if version ~= session or screen ~= "sets" then object.destruct(); return end
             object.setTags({PREVIEW_TAG})
             object.setName(name)
             object.setDescription("")
             if enlarge ~= 1 then object.setScale(object.getScale():scale(enlarge)) end
             Wait.condition(function()
-                if object ~= nil then object.setLock(true); object.interactable = hover == true end
+                if object ~= nil then object.setLock(true) end
             end, function() return object == nil or (not object.loading_custom and object.resting) end, 15)
         end})
 end
@@ -275,42 +281,12 @@ local function showSets()
         local model = entry.models[entry.preview or 1]
         local y, height = setLine(i)
         local enlarge = math.min(1.5, height * UNIT / math.max(model.base[1], model.base[2]))
-        spawnPreview(model, "sets", {origin.x + 3.6 - (y + height / 2) * UNIT, origin.y + 1.2, origin.z - 7.7}, enlarge, entry.name, true)
+        spawnPreview(model, {origin.x + 3.6 - (y + height / 2) * UNIT, origin.y + 1.2, origin.z - 7.7}, enlarge, entry.name)
     end
 end
--- Random operatives of the set, different ones as far as it has them.
-local function chooseSamples()
-    local pool, names, repeats = {}, {}, {}
-    for _, model in ipairs(set.models) do
-        if model.operative then table.insert(pool, math.random(#pool + 1), model) end
-    end
-    if #pool == 0 then pool = set.models end
-    samples = {}
-    for _, model in ipairs(pool) do
-        if names[model.name] then repeats[#repeats + 1] = model else samples[#samples + 1] = model end
-        names[model.name] = true
-        if #samples == SAMPLES then return end
-    end
-    for _, model in ipairs(repeats) do
-        if #samples < SAMPLES then samples[#samples + 1] = model end
-    end
-end
-local function showSamples()
-    clearPreviews()
-    session = session + 1
-    chooseSamples()
-    show("preview")
-    local origin = self.getPosition()
-    for i, model in ipairs(samples) do
-        local enlarge = math.max(1, math.min(SAMPLE_SCALE, SAMPLE_WIDTH / math.max(model.base[1], model.base[2])))
-        local z = origin.z + 17.5 * (0.5 - (i - 0.5) / #samples)
-        spawnPreview(model, "preview", {origin.x - 1.5, origin.y + 1.2, z}, enlarge, model.name)
-    end
-end
-
 -- ---------------------------------------------------------------- spawning
-local function occupied(side)
-    if pickedCount() > 0 then
+local function occupied(side, models, withCards)
+    if #models > 0 then
         for _, object in ipairs(getObjectsWithTag("KTUIMini")) do
             local p = object.getPosition()
             local z = p.z * SIDES[side].out
@@ -334,6 +310,10 @@ local CARD_TYPES = {Card = true, Deck = true}
 local TEAM_TYPES = {Card = true, Deck = true, Bag = true, Infinite = true, Dice = true, Tile = true, Generic = true}
 local function teamOf(object)
     if not TEAM_TYPES[object.type] then return nil end
+    for _, tag in ipairs(object.getTags()) do
+        local id = tag:match("^KTCustom_(.+)$")
+        if id then return "custom-" .. id end
+    end
     local ok, slug = pcall(function() return JSON.encode(object.getCustomObject()):match("/kt%-datacards/.-/output/([%w%-]+)/") end)
     return ok and slug or nil
 end
@@ -387,8 +367,66 @@ local function clearTable(side)
         end
     end
     spawned[side] = {}
+    playing[side], named[side] = nil, {}
+    Wait.frames(showTeams, 2) -- the objects are gone by then
     return minis, rest
 end
+local function cardTeam(object)
+    if not CARD_TYPES[object.type] then return false end
+    local guid = object.getGUID()
+    if cardTeams[guid] == nil then cardTeams[guid] = teamOf(object) or false end
+    return cardTeams[guid]
+end
+-- The team each side plays, spawned here or found by its cards.
+local function findTeams()
+    local count, result = {Red = {}, Blue = {}}, {}
+    for _, object in ipairs(getAllObjects()) do
+        local slug = cardTeam(object)
+        local area = slug and areaOf(object.getPosition())
+        if area then count[area][slug] = (count[area][slug] or 0) + 1 end
+    end
+    for side, slugs in pairs(count) do
+        local best = playing[side]
+        for slug, n in pairs(slugs) do
+            if not playing[side] and (not best or n > slugs[best]) then best = slug end
+        end
+        result[side] = best and title(best) or nil
+    end
+    return result
+end
+-- For the scoreboard and the KT Companion panel. A team chosen by hand counts
+-- until another team comes to that side of the table.
+function teamsOnTable()
+    local result = findTeams()
+    for side, hand in pairs(named) do
+        if hand.team and result[side] and result[side] ~= hand.seen then named[side] = {} end
+        result[side] = named[side].team or result[side]
+    end
+    return result
+end
+
+function showTeams()
+    local teams = teamsOnTable()
+    local text = (teams.Red or "") .. "|" .. (teams.Blue or "")
+    local board = text ~= shown and getObjectFromGUID(SCOREBOARD)
+    if board and pcall(function() board.call("setKillTeams", teams) end) then shown = text end
+end
+-- From the scoreboard and the KT Companion panel. Without a team the side goes
+-- back to the one found on the table.
+function nameTeam(params)
+    if not named[params.side] then return false end
+    named[params.side] = params.team and {team = params.team, seen = findTeams()[params.side]} or {}
+    showTeams()
+    return true
+end
+-- Cards of another spawner come and go too. Many changes at once are one check.
+local function checkTeams(object)
+    if checking or not CARD_TYPES[object.type] then return end
+    checking = true
+    Wait.time(function() checking = nil; showTeams() end, 2)
+end
+function onObjectSpawn(object) checkTeams(object) end
+function onObjectDestroy(object) checkTeams(object) end
 
 -- Rows of models, `gap` apart; nil when they don't fit the area.
 local function rowsFor(models, gap)
@@ -412,7 +450,7 @@ end
 local function layout(models, side)
     local info = SIDES[side]
     local cx, cz = (AREA_X[1] + AREA_X[2]) / 2, (AREA_Z[1] + AREA_Z[2]) / 2 * info.out
-    local rows, gap
+    local rows, gap = nil, nil
     for _, try in ipairs({2, 1.5, 1.1, 0.8, 0.5, 0.2, 0.05}) do
         rows, gap = rowsFor(models, try), try
         if rows then break end
@@ -486,10 +524,54 @@ local function spawnCards(slug, side, player, done)
     end)
 end
 
+-- A custom team has no card box: its decks, cards, tokens and dice are put in their
+-- places one by one.
+local function spawnPieces(pieces, side, done)
+    local failed, waiting, red = 0, 0, side == "Red"
+    local function step(i)
+        local piece = pieces[i]
+        if not piece then
+            local function finish() done(failed) end
+            return Wait.condition(finish, function() return waiting <= 0 end, 30, finish)
+        end
+        local spots = CARD_SLOTS[side][piece.place]
+        local spot = spots and spots[piece.slot]
+        local rotation = {0, red and 0 or 180, 0}
+        if piece.place == "token_bag" then rotation[2] = red and 90 or 270 end
+        if piece.place == "dice_team" then rotation = {270, 0, 0} end
+        waiting = waiting + 1
+        local ok, object = pcall(spawnObjectJSON, {json = piece.json, position = spot and {spot[1], 1.2, spot[2]}, rotation = rotation, sound = false,
+            callback_function = function(piece)
+                waiting = waiting - 1
+                spawned[side][piece.getGUID()] = true
+            end})
+        if not ok or not object then failed, waiting = failed + 1, waiting - 1 end
+        Wait.frames(function() step(i + 1) end, 2)
+    end
+    step(1)
+end
+-- A custom team in the form of an official one, plus its cards and tokens (`pieces`).
+local function loadCustomTeam(entry, done)
+    get(LIBRARY_URL .. entry.file .. "?v=" .. entry.hash, function(text)
+        local data = text and decode(text)
+        if not data or type(data.pieces) ~= "table" then return done(nil) end
+        customNames[entry.slug] = entry.name
+        local result = {slug = entry.slug, pieces = data.pieces}
+        if not entry.models then return done(result) end
+        get(LIBRARY_URL .. entry.models.file .. "?v=" .. entry.models.hash, function(text)
+            local models = text and decode(text)
+            if not models or type(models.sets) ~= "table" then return done(nil) end
+            result.sets = models.sets
+            done(result)
+        end)
+    end)
+end
+
 -- ---------------------------------------------------------------- buttons
 function openPicker(player)
     if screen ~= "start" then return end
     if SIDES[player.color] then color = player.color end
+    source = "official"
     show("busy")
     loadLists(function(ok)
         if not ok then say(player, "The team list could not be downloaded. Try again.", true); return show("start") end
@@ -501,71 +583,98 @@ function closePicker()
     clearPreviews()
     show("start")
 end
+-- Official teams or custom ones.
+function pickSource(player, _, id)
+    local name = id:match("^source_(%a+)$")
+    if screen ~= "teams" or name == source then return end
+    if name == "official" then source = name; return show("teams") end
+    show("busy")
+    loadCustom(function(ok)
+        if ok then source = name else say(player, "The list of custom teams could not be downloaded. Try again.", true) end
+        show("teams")
+    end)
+end
 function pickColor(_, _, id)
     color = id:match("^color_(%a+)$") or color
     draw[screen]()
 end
-local function openModels()
+-- Spawns the whole set (or only the cards when the team has no set).
+local function spawnTeam(player, set)
+    local side, slug = color, team.slug
+    local models, pieces = set and set.models or {}, team.pieces
+    local withCards = pieces ~= nil or cards[slug] ~= nil
+    local from = team.sets and #team.sets > 1 and "sets" or "teams"
+    local taken = occupied(side, models, withCards)
+    if taken then
+        say(player, side .. " already has " .. taken .. ". Press Clear " .. side .. " first; nothing was changed.", true)
+        if screen ~= from then show(from) end
+        return
+    end
+    session = session + 1
     clearPreviews()
-    picked, page = {}, 1
-    show("models")
+    show("busy", "Spawning " .. title(slug) .. " for " .. side .. "...")
+    local function start()
+        playing[side], named[side] = slug, {}
+        showTeams()
+    end
+    local function finish(problem)
+        if problem then say(player, problem, true) end
+        show("start")
+    end
+    local function doCards(count, failed)
+        if count > 0 then say(player, title(slug) .. ": " .. count .. " models ready for " .. side .. ".") end
+        if failed > 0 then say(player, failed .. " models could not be spawned.", true) end
+        if not withCards then return finish() end
+        if pieces then
+            return spawnPieces(pieces, side, function(lost)
+                say(player, title(slug) .. ": cards and tokens ready for " .. side .. ".")
+                finish(lost > 0 and lost .. " items could not be spawned." or nil)
+            end)
+        end
+        spawnCards(slug, side, player, finish)
+    end
+    if #models == 0 then start(); return doCards(0, 0) end
+    loadScript(function(ok)
+        if not ok then
+            say(player, "The model script could not be downloaded. Try again.", true)
+            show(from)
+            if from == "sets" then showSets() end
+            return
+        end
+        start()
+        spawnModels(models, side, player, doCards)
+    end)
 end
 function pickTeam(player, _, id)
-    local slug = screen == "teams" and index.list[tonumber(id:match("%d+"))]
+    if screen ~= "teams" then return end
+    local number = tonumber(id:match("%d+"))
+    local entry = source == "custom" and custom.teams[number]
+    local slug = entry and entry.slug or source == "official" and index.list[number]
     if not slug then return end
-    show("busy", "Loading " .. title(slug) .. "...")
+    show("busy", "Loading " .. (entry and entry.name or title(slug)) .. "...")
     session = session + 1
     local version = session
-    loadTeam(slug, function(data)
+    local function loaded(data)
         if version ~= session then return end
-        if not data then say(player, "The miniatures could not be downloaded. Try again.", true); return show("teams") end
-        team, withCards = data, cards[slug] ~= nil
-        set = data.sets and #data.sets == 1 and data.sets[1] or nil
+        if not data then say(player, "The team could not be downloaded. Try again.", true); return show("teams") end
+        team = data
         if data.sets and #data.sets > 1 then
             show("sets")
             showSets()
         else -- nothing to choose between
-            openModels()
+            spawnTeam(player, data.sets and data.sets[1])
         end
-    end)
+    end
+    if entry then loadCustomTeam(entry, loaded) else loadTeam(slug, loaded) end
 end
-function pickSet(_, _, id)
+function pickSet(player, _, id)
     if screen ~= "sets" then return end
-    set = team.sets[tonumber(id:match("%d+"))]
-    showSamples()
-end
-function chooseModels()
-    if screen ~= "preview" then return end
-    openModels()
+    spawnTeam(player, team.sets[tonumber(id:match("%d+"))])
 end
 function back()
     session = session + 1
     clearPreviews()
-    if (screen == "models" or screen == "preview") and team.sets and #team.sets > 1 then
-        show("sets")
-        return showSets()
-    end
     show("teams")
-end
-function toggleModel(_, _, id)
-    local i = tonumber(id:match("%d+"))
-    picked[i] = not picked[i] or nil
-    self.UI.setAttribute(id, "color", picked[i] and "#A83A06" or OFF)
-    self.UI.setAttribute("spawn", "text", spawnLabel())
-end
-function toggleAll()
-    local all = pickedCount() == #set.models
-    picked = {}
-    if not all then for i = 1, #set.models do picked[i] = true end end
-    draw.models()
-end
-function toggleCards()
-    withCards = not withCards and cards[team.slug] ~= nil
-    draw.models()
-end
-function nextPage()
-    page = page % math.ceil(#set.models / PER_PAGE) + 1
-    draw.models()
 end
 -- The first press asks, the second one within 5 seconds clears.
 function clearSide(player, _, id)
@@ -590,42 +699,18 @@ function clearSide(player, _, id)
     if minis + rest == 0 then return say(player, side .. " has nothing to clear.") end
     say(player, side .. " cleared: " .. minis .. " miniatures, " .. rest .. " cards and other team items.")
 end
-function spawnTeam(player)
-    if screen ~= "models" then return end
-    local models = {}
-    for i, model in ipairs(set and set.models or {}) do
-        if picked[i] then models[#models + 1] = model end
-    end
-    if #models == 0 and not withCards then return say(player, "Select models or turn the cards on.", true) end
-    local side, slug, taken = color, team.slug, occupied(color)
-    if taken then return say(player, side .. " already has " .. taken .. ". Press Clear " .. side .. " first; nothing was changed.", true) end
-    show("busy", "Spawning " .. title(slug) .. " for " .. side .. "...")
-    local function finish(problem)
-        if problem then say(player, problem, true) end
-        show("start")
-    end
-    local function doCards(count, failed)
-        if count > 0 then say(player, title(slug) .. ": " .. count .. " models ready for " .. side .. ".") end
-        if failed > 0 then say(player, failed .. " models could not be spawned.", true) end
-        if not withCards then return finish() end
-        spawnCards(slug, side, player, finish)
-    end
-    if #models == 0 then return doCards(0, 0) end
-    loadScript(function(ok)
-        if not ok then
-            say(player, "The model script could not be downloaded. Try again.", true)
-            return show("models")
-        end
-        spawnModels(models, side, player, doCards)
-    end)
-end
-
 function onSave()
-    return JSON.encode(spawned)
+    return JSON.encode({Red = spawned.Red, Blue = spawned.Blue, playing = playing, named = named, customNames = customNames})
 end
 function onLoad(state)
     local saved = state and state ~= "" and decode(state)
-    if saved then spawned = {Red = saved.Red or {}, Blue = saved.Blue or {}} end
+    if saved then
+        spawned = {Red = saved.Red or {}, Blue = saved.Blue or {}}
+        playing = saved.playing or {}
+        customNames = saved.customNames or {}
+        for side, hand in pairs(saved.named or {}) do named[side] = hand end
+    end
     clearPreviews()
     show("start")
+    Wait.time(showTeams, 3) -- the scoreboard is ready by then
 end
