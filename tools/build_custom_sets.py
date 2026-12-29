@@ -117,37 +117,43 @@ def build(teams):
         slug = 'custom-' + entry['team']
         library.card_cache[slug] = {library.norm(o['name']): card_of(o) for o in project['operatives']}
         print(f'== {path.stem}: {entry["name"]}, version of {text_of(project["team"].get("name"))}')
-        models, team_name = [], text_of(project['team'].get('name'))
-        for obj in entry['objects']:
-            obj['Nickname'] = re.sub(r'(\}\s*)(?:The\s+)?' + re.escape(team_name) + r'\s+(?=\S)', r'\1', obj['Nickname'], flags=re.I)
-            for old, new in RENAMED.items():
-                if library.base_weapon(new) in {library.base_weapon(w['name']) for c in library.card_cache[slug].values() for w in c['weapons']}:
-                    obj['Description'] = re.sub(r'(\][MR]\[-\]\s*)' + old + r'\b', r'\1' + new, obj.get('Description', ''))
-            state = library.prepare(slug, obj, True)
-            old = library.model_name(obj['Nickname'])
-            if old in NAMES:
-                obj['Nickname'] = obj['Nickname'].replace(old, NAMES[old])
-                obj['Description'] = re.sub('^' + re.escape(old), NAMES[old], obj['Description'], flags=re.I)
-                state['name'] = state['info']['name'] = state['info']['modelType'] = NAMES[old]
-                obj['LuaScriptState'] = json.dumps(state, ensure_ascii=False, separators=(',', ':'))
-            weapons = [re.sub(r'\s*\([^)]*\)$', '', library.weapon_name(w)) for w in state['info']['weapons']]
-            for holder, key in addresses(obj):
-                if holder[key].split('/')[2] not in HOSTS:
-                    raise SystemExit(f'{obj["Nickname"]}: {holder[key]} is not in Steam Cloud')
-            models.append({'name': library.model_name(obj['Nickname']), 'gear': ', '.join(dict.fromkeys(weapons)),
-                           'base': library.base_inches(state), 'operative': True, 'wounds': state['wounds'],
-                           'json': json.dumps(obj, ensure_ascii=False, separators=(',', ':'))})
-        models.sort(key=lambda m: (m['name'].lower(), m['gear']))
-        preview = max(range(len(models)), key=lambda i: (models[i]['wounds'], -i)) + 1
-        for model in models:
-            del model['wounds']
-            print('  ', model['name'], '|', model['gear'])
-        out = json.dumps({'schema': 1, 'sets': [{'name': entry['name'], 'preview': preview, 'models': models}]}, ensure_ascii=False, separators=(',', ':'))
+        team_name = text_of(project['team'].get('name'))
+        sets = []
+        for item in [entry, *entry.get('alternatives', [])]:
+            models = []
+            for obj in item['objects']:
+                obj['Nickname'] = re.sub(r'(\}\s*)(?:The\s+)?' + re.escape(team_name) + r'\s+(?=\S)', r'\1', obj['Nickname'], flags=re.I)
+                for old, new in RENAMED.items():
+                    if library.base_weapon(new) in {library.base_weapon(w['name']) for c in library.card_cache[slug].values() for w in c['weapons']}:
+                        obj['Description'] = re.sub(r'(\][MR]\[-\]\s*)' + old + r'\b', r'\1' + new, obj.get('Description', ''))
+                state = library.prepare(slug, obj, True)
+                old = library.model_name(obj['Nickname'])
+                if old in NAMES:
+                    obj['Nickname'] = obj['Nickname'].replace(old, NAMES[old])
+                    obj['Description'] = re.sub('^' + re.escape(old), NAMES[old], obj['Description'], flags=re.I)
+                    state['name'] = state['info']['name'] = state['info']['modelType'] = NAMES[old]
+                    obj['LuaScriptState'] = json.dumps(state, ensure_ascii=False, separators=(',', ':'))
+                weapons = [re.sub(r'\s*\([^)]*\)$', '', library.weapon_name(w)) for w in state['info']['weapons']]
+                for holder, key in addresses(obj):
+                    if holder[key].split('/')[2] not in HOSTS:
+                        raise SystemExit(f'{obj["Nickname"]}: {holder[key]} is not in Steam Cloud')
+                models.append({'name': library.model_name(obj['Nickname']), 'gear': ', '.join(dict.fromkeys(weapons)),
+                               'base': library.base_inches(state), 'operative': True, 'wounds': state['wounds'],
+                               'json': json.dumps(obj, ensure_ascii=False, separators=(',', ':'))})
+            models.sort(key=lambda m: (m['name'].lower(), m['gear']))
+            preview = max(range(len(models)), key=lambda i: (models[i]['wounds'], -i)) + 1
+            if item.get('preview_name'):
+                preview = next((i for i, m in enumerate(models, 1) if m['name'] == item['preview_name']), preview)
+            for model in models:
+                del model['wounds']
+                print('  ', model['name'], '|', model['gear'])
+            sets.append({'name': item['name'], 'preview': preview, 'models': models})
+        out = json.dumps({'schema': 1, 'sets': sets}, ensure_ascii=False, separators=(',', ':'))
         if re.search(r'7656119\d{10}|setLuaScript', out):
             raise SystemExit('A model still holds a Steam ID or a script writer.')
         (ROOT / 'custom').mkdir(exist_ok=True)
         (ROOT / f'custom/{entry["team"]}-models.json').write_text(out, encoding='utf-8', newline='')
-        missing = set(library.card_cache[slug]) - {library.norm(json.loads(json.loads(m['json'])['LuaScriptState'])['name']) for m in models}
+        missing = set(library.card_cache[slug]) - {library.norm(json.loads(json.loads(m['json'])['LuaScriptState'])['name']) for item in sets for m in item['models']}
         if missing:
             print('   NO MODEL FOR:', ', '.join(sorted(missing)))
     print('\n'.join(library.notes))

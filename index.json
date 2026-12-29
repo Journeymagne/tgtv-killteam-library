@@ -463,7 +463,7 @@
   },
   "pathfinders": {
    "file": "teams/pathfinders.json",
-   "version": "8fe30fe53dd5",
+   "version": "40fd28ac4ef5",
    "sets": [
     {
      "name": "Pathfinders",
