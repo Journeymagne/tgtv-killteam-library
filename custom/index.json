@@ -8,7 +8,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/16662826367864463416/E89DD2FBE7A6FC8C2F9A90905C57B9E7856A8595/",
    "file": "custom/fa53dfd5-3485-4928-9f58-4a1ec7bb002f.json",
    "hash": "3a9be4be26bd",
-   "stamp": "2|1mk3|2026-12-20T08:44:28.160Z"
+   "stamp": "2|1mk3|2026-12-20T08:44:28.160Z",
+   "models": {
+    "file": "custom/fa53dfd5-3485-4928-9f58-4a1ec7bb002f-models.json",
+    "hash": "3ff2e91ab28f",
+    "count": 34,
+    "source": "1|47314cd5f999"
+   }
   },
   {
    "id": "269e290e-fee8-4b5e-b053-be486d8e0d0e",
@@ -17,7 +23,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15315732071993608676/819F9955D7CF78436C5902C96F3E60497D4E1862/",
    "file": "custom/269e290e-fee8-4b5e-b053-be486d8e0d0e.json",
    "hash": "42ed3588f687",
-   "stamp": "2|4.0|2026-12-26T07:28:34.521Z"
+   "stamp": "2|4.0|2026-12-26T07:28:34.521Z",
+   "models": {
+    "file": "custom/269e290e-fee8-4b5e-b053-be486d8e0d0e-models.json",
+    "hash": "81c0c5277115",
+    "count": 35,
+    "source": "1|afa97610a841"
+   }
   },
   {
    "id": "bfaec843-ba9c-459d-a2e6-6061aa02a6ce",
@@ -26,7 +38,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/16499725628830765843/0A211124205E4A5B94CCB055C9200E69E9C67840/",
    "file": "custom/bfaec843-ba9c-459d-a2e6-6061aa02a6ce.json",
    "hash": "b9791a13d140",
-   "stamp": "2|6.7|2026-10-01T00:07:12.891Z"
+   "stamp": "2|6.7|2026-10-01T00:07:12.891Z",
+   "models": {
+    "file": "custom/bfaec843-ba9c-459d-a2e6-6061aa02a6ce-models.json",
+    "hash": "c58ba257004f",
+    "count": 17,
+    "source": "1|5fabaf817f8c"
+   }
   },
   {
    "id": "ce693d96-ab1f-44d8-ae8a-725dec271aa1",
@@ -50,7 +68,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14613906924717077060/B3773998C7DE6727374EAE31072300609A2C7B6B/",
    "file": "custom/46b37fd2-7fb3-484c-935a-1958bc56c322.json",
    "hash": "e8e42651ee9a",
-   "stamp": "2|April 2026|2026-09-25T18:54:23.670Z"
+   "stamp": "2|April 2026|2026-09-25T18:54:23.670Z",
+   "models": {
+    "file": "custom/46b37fd2-7fb3-484c-935a-1958bc56c322-models.json",
+    "hash": "3f0d7ad5fc2d",
+    "count": 26,
+    "source": "1|09b8d2c1b19e"
+   }
   },
   {
    "id": "f1ba05d6-d3b7-40aa-9e75-db3b2d440ea6",
@@ -59,7 +83,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15136666099288543164/E81940275912B9C3FED323D3B8CFB0944FC48014/",
    "file": "custom/f1ba05d6-d3b7-40aa-9e75-db3b2d440ea6.json",
    "hash": "3e3d2a0a52ac",
-   "stamp": "2|2.2|2026-10-06T09:46:32.218Z"
+   "stamp": "2|2.2|2026-10-06T09:46:32.218Z",
+   "models": {
+    "file": "custom/f1ba05d6-d3b7-40aa-9e75-db3b2d440ea6-models.json",
+    "hash": "0716b83632bb",
+    "count": 22,
+    "source": "1|b0bc0fe6939a"
+   }
   },
   {
    "id": "e535b4a1-0e61-4efc-a48e-658b376bfdff",
@@ -98,7 +128,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15837004807770787932/79FDD4BDB581F791EB1A618D89DC4536619041E5/",
    "file": "custom/2e6db229-8dd3-4d77-a199-e6e432e7a9eb.json",
    "hash": "8c445b736df9",
-   "stamp": "2|September 2026|2026-12-27T18:07:44.970Z"
+   "stamp": "2|September 2026|2026-12-27T18:07:44.970Z",
+   "models": {
+    "file": "custom/2e6db229-8dd3-4d77-a199-e6e432e7a9eb-models.json",
+    "hash": "6ca42d1cbc62",
+    "count": 10,
+    "source": "1|dcf7a06dd016"
+   }
   },
   {
    "id": "98d39c1b-7395-4794-b0b8-46d8c3107d27",
@@ -107,7 +143,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/18222648423908980877/0A831BA3080F52D918164CD49F9EF4E6B715E801/",
    "file": "custom/98d39c1b-7395-4794-b0b8-46d8c3107d27.json",
    "hash": "927f270b37db",
-   "stamp": "2|1.5.141226|2026-12-14T16:15:21.628Z"
+   "stamp": "2|1.5.141226|2026-12-14T16:15:21.628Z",
+   "models": {
+    "file": "custom/98d39c1b-7395-4794-b0b8-46d8c3107d27-models.json",
+    "hash": "cfbd4864edca",
+    "count": 12,
+    "source": "1|8a5d7cf7d30b"
+   }
   },
   {
    "id": "424c1b67-4f0b-4fd2-84f3-20832bca0700",
@@ -146,7 +188,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12573696124106120101/4218F052E8B2209545A7F2A7169FB241A77654FB/",
    "file": "custom/95acd892-5a82-44e8-9fe8-86c19b5226b9.json",
    "hash": "be78556fd2bd",
-   "stamp": "2|1mk3|2026-12-11T15:01:18.750Z"
+   "stamp": "2|1mk3|2026-12-11T15:01:18.750Z",
+   "models": {
+    "file": "custom/95acd892-5a82-44e8-9fe8-86c19b5226b9-models.json",
+    "hash": "4cc50351ccfd",
+    "count": 16,
+    "source": "1|28743b2a1476"
+   }
   },
   {
    "id": "9787dbf8-2f5c-42c0-9599-033c9de0133c",
@@ -155,7 +203,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12364297559152653381/4B57474E301ED1228F84425616771829B922C299/",
    "file": "custom/9787dbf8-2f5c-42c0-9599-033c9de0133c.json",
    "hash": "27a99b7ece72",
-   "stamp": "2|April 2026|2026-10-02T19:15:31.634Z"
+   "stamp": "2|April 2026|2026-10-02T19:15:31.634Z",
+   "models": {
+    "file": "custom/9787dbf8-2f5c-42c0-9599-033c9de0133c-models.json",
+    "hash": "180fdb23dca0",
+    "count": 11,
+    "source": "1|7049a8a5d40b"
+   }
   },
   {
    "id": "d78b2737-3a35-4ee3-813a-289ced4b95bc",
@@ -164,7 +218,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/10725467198540003933/764E592ABE1CB05CB00E60651C81A6060CC43349/",
    "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc.json",
    "hash": "219008266c57",
-   "stamp": "2|2.0|2026-12-24T09:14:23.482Z"
+   "stamp": "2|2.0|2026-12-24T09:14:23.482Z",
+   "models": {
+    "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc-models.json",
+    "hash": "9d794bb1fb58",
+    "count": 16,
+    "source": "1|07b3ffaa3955"
+   }
   },
   {
    "id": "498ca430-1b15-4981-b05e-b9ce6f096a65",
@@ -173,7 +233,13 @@
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_498ca430_logo_cf2ac114a0.png",
    "file": "custom/498ca430-1b15-4981-b05e-b9ce6f096a65.json",
    "hash": "6eef20ebd8dd",
-   "stamp": "2|3.4|2026-12-29T07:49:28.948Z"
+   "stamp": "2|3.4|2026-12-29T07:49:28.948Z",
+   "models": {
+    "file": "custom/498ca430-1b15-4981-b05e-b9ce6f096a65-models.json",
+    "hash": "f36622de3378",
+    "count": 14,
+    "source": "1|3975771aec96"
+   }
   },
   {
    "id": "d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a",
@@ -197,7 +263,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9970668220157257528/A6384CABB567E974DE085F1701CCC54AA9115DA5/",
    "file": "custom/a2f42c18-c539-484e-947a-5003c3205862.json",
    "hash": "8a7dcedad7ad",
-   "stamp": "2|2.0|2026-12-25T04:14:56.057Z"
+   "stamp": "2|2.0|2026-12-25T04:14:56.057Z",
+   "models": {
+    "file": "custom/a2f42c18-c539-484e-947a-5003c3205862-models.json",
+    "hash": "e3797b727d20",
+    "count": 20,
+    "source": "1|19eb8648f411"
+   }
   },
   {
    "id": "d7df776a-ebd5-4696-828f-e4cd097cd361",
@@ -206,7 +278,13 @@
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_d7df776a_logo_bace31ffdf.png",
    "file": "custom/d7df776a-ebd5-4696-828f-e4cd097cd361.json",
    "hash": "ed225f24a841",
-   "stamp": "2|1.9|2026-12-28T23:42:08.344Z"
+   "stamp": "2|1.9|2026-12-28T23:42:08.344Z",
+   "models": {
+    "file": "custom/d7df776a-ebd5-4696-828f-e4cd097cd361-models.json",
+    "hash": "6317cf6f79fe",
+    "count": 28,
+    "source": "1|573f3dfbeb6f"
+   }
   },
   {
    "id": "79de5a19-1f7f-435c-bffe-6ea0c6a39ed3",
@@ -215,7 +293,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9893304575919406486/DB4FCAA44DAA25FDD2550DEE94B367FE69380DA6/",
    "file": "custom/79de5a19-1f7f-435c-bffe-6ea0c6a39ed3.json",
    "hash": "ddea7cbaf043",
-   "stamp": "2|1.0|2026-12-19T07:54:32.965Z"
+   "stamp": "2|1.0|2026-12-19T07:54:32.965Z",
+   "models": {
+    "file": "custom/79de5a19-1f7f-435c-bffe-6ea0c6a39ed3-models.json",
+    "hash": "65609762567c",
+    "count": 22,
+    "source": "1|083049760599"
+   }
   },
   {
    "id": "425ff8a3-83c2-49bf-9f46-b9e72bd060c2",
@@ -284,7 +368,13 @@
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_c9d395d5_logo_4ecee17f10.png",
    "file": "custom/c9d395d5-b51e-4751-920f-c38f5dbde3dc.json",
    "hash": "d6159a8f15f6",
-   "stamp": "2|2.0|2026-12-29T11:27:38.197Z"
+   "stamp": "2|2.0|2026-12-29T11:27:38.197Z",
+   "models": {
+    "file": "custom/c9d395d5-b51e-4751-920f-c38f5dbde3dc-models.json",
+    "hash": "63bdb6665d55",
+    "count": 16,
+    "source": "1|ee881030ee3f"
+   }
   },
   {
    "id": "86d6ee01-d1f0-4975-b90a-e5956d1e416c",
@@ -293,7 +383,13 @@
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_86d6ee01_logo_e87c1827e9.png",
    "file": "custom/86d6ee01-d1f0-4975-b90a-e5956d1e416c.json",
    "hash": "b36f10a951cc",
-   "stamp": "2|1.7|2026-12-29T10:30:03.676Z"
+   "stamp": "2|1.7|2026-12-29T10:30:03.676Z",
+   "models": {
+    "file": "custom/86d6ee01-d1f0-4975-b90a-e5956d1e416c-models.json",
+    "hash": "1cde85ddac68",
+    "count": 12,
+    "source": "1|8e95d7fa8e8d"
+   }
   },
   {
    "id": "067c8b19-a730-489b-a8e7-5628306d2701",
@@ -302,7 +398,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15392926463902777534/ABC8C2C10B79F3DEDB87801E4E6092703BB27794/",
    "file": "custom/067c8b19-a730-489b-a8e7-5628306d2701.json",
    "hash": "a73eb1401edf",
-   "stamp": "2|1.0|2026-10-12T09:56:41.121Z"
+   "stamp": "2|1.0|2026-10-12T09:56:41.121Z",
+   "models": {
+    "file": "custom/067c8b19-a730-489b-a8e7-5628306d2701-models.json",
+    "hash": "4f62870d5a9c",
+    "count": 18,
+    "source": "1|970ff4b5408d"
+   }
   },
   {
    "id": "1a13801d-0051-4dd6-b288-ef0b1a16deea",
@@ -311,7 +413,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14243583089985049886/AFA9C372904871D31DC232BE87159974570C3195/",
    "file": "custom/1a13801d-0051-4dd6-b288-ef0b1a16deea.json",
    "hash": "4aab10cc8595",
-   "stamp": "2|1.2|2026-11-06T22:37:46.456Z"
+   "stamp": "2|1.2|2026-11-06T22:37:46.456Z",
+   "models": {
+    "file": "custom/1a13801d-0051-4dd6-b288-ef0b1a16deea-models.json",
+    "hash": "5e8f48d1be6a",
+    "count": 25,
+    "source": "1|bf6843200207"
+   }
   },
   {
    "id": "990a8b8c-975e-4c23-8dad-6286ca39b183",
@@ -335,7 +443,13 @@
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12180721705253399563/17B38F2091E7F54DFA9AE02D4DBBF1FCC2BFFD22/",
    "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd.json",
    "hash": "3e96ad61ea39",
-   "stamp": "2|2.1 (reworked)|2026-12-20T13:07:09.508Z"
+   "stamp": "2|2.1 (reworked)|2026-12-20T13:07:09.508Z",
+   "models": {
+    "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd-models.json",
+    "hash": "c465f5074aa7",
+    "count": 10,
+    "source": "1|21c78c780e6b"
+   }
   }
  ]
 }
