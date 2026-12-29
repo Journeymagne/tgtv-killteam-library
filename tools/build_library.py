@@ -15,6 +15,9 @@ rebuilt from the published datacards.
 import difflib, hashlib, json, re, sys, unicodedata, urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))  # python -I leaves the script's folder out
+import facing
+
 ROOT = Path(__file__).resolve().parent.parent
 MOD = Path(r'X:\SteamLibrary\steamapps\common\Tabletop Simulator\Tabletop Simulator_Data\Mods\Workshop\3739101318.json')
 CARDS = 'https://raw.githubusercontent.com/Wen-Qualtu/kt-datacards/main/output/'
@@ -277,7 +280,7 @@ def prepare(slug, obj, extra=False):
     if state.get('stats'):
         clean_state(state, state['stats'])
         (refresh if extra else align)(slug, obj, state)
-        state['uiAngle'] = 180  # sculpts face the enemy, the wound bar reads from behind
+        state['uiAngle'] = facing.ui_angle(obj)  # the wound bar reads from behind the sculpt
         state['wounds'] = state['stats'].get('Wounds') or 0
         obj['LuaScriptState'] = json.dumps(state, ensure_ascii=False, separators=(',', ':'))
         blocks = [re.search(r'-- START ' + b + r' --.*?-- END ' + b + r' --', obj['LuaScript'], re.S) for b in KEPT_BLOCKS]

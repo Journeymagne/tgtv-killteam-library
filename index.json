@@ -7,7 +7,7 @@
  "teams": {
   "angels-of-death": {
    "file": "teams/angels-of-death.json",
-   "version": "9e5602d0f258",
+   "version": "1496008a3352",
    "sets": [
     {
      "name": "Angels Of Death",
@@ -33,7 +33,7 @@
   },
   "battleclade": {
    "file": "teams/battleclade.json",
-   "version": "dedd2b4027e2",
+   "version": "9007acbf7467",
    "sets": [
     {
      "name": "Battleclade",
@@ -47,7 +47,7 @@
   },
   "blades-of-khaine": {
    "file": "teams/blades-of-khaine.json",
-   "version": "de45308f2c55",
+   "version": "8775ab6dfd6c",
    "sets": [
     {
      "name": "Blades of Khaine by MightyMoth",
@@ -61,7 +61,7 @@
   },
   "blooded": {
    "file": "teams/blooded.json",
-   "version": "00cc3f9c553b",
+   "version": "495776259ef6",
    "sets": [
     {
      "name": "Blooded",
@@ -71,7 +71,7 @@
   },
   "brood-brothers": {
    "file": "teams/brood-brothers.json",
-   "version": "5203dcd583ea",
+   "version": "ab842d85ccdd",
    "sets": [
     {
      "name": "Brood Brothers",
@@ -81,7 +81,7 @@
   },
   "canoptek-circle": {
    "file": "teams/canoptek-circle.json",
-   "version": "d4f15077e836",
+   "version": "16d8bb01d15c",
    "sets": [
     {
      "name": "Canoptek Circle",
@@ -91,7 +91,7 @@
   },
   "celestian-insidiants": {
    "file": "teams/celestian-insidiants.json",
-   "version": "04f81f82890b",
+   "version": "9dfbed3e064f",
    "sets": [
     {
      "name": "Celestian Insidiants",
@@ -105,7 +105,7 @@
   },
   "chaos-cult": {
    "file": "teams/chaos-cult.json",
-   "version": "e0fead39377d",
+   "version": "deabb29e7bf2",
    "sets": [
     {
      "name": "Chaos Cult",
@@ -115,7 +115,7 @@
   },
   "corsair-voidscarred": {
    "file": "teams/corsair-voidscarred.json",
-   "version": "7fd91d75bb5a",
+   "version": "d81d2f7d9f4f",
    "sets": [
     {
      "name": "Corsairs by Journey",
@@ -129,7 +129,7 @@
   },
   "death-korps": {
    "file": "teams/death-korps.json",
-   "version": "31f932c5ceb1",
+   "version": "081e670f8371",
    "sets": [
     {
      "name": "Death Korps",
@@ -139,7 +139,7 @@
   },
   "deathwatch": {
    "file": "teams/deathwatch.json",
-   "version": "6e1144b7c59d",
+   "version": "e2bc6ea0ad0b",
    "sets": [
     {
      "name": "Deathwatch by Journey",
@@ -157,7 +157,7 @@
   },
   "elucidian-starstriders": {
    "file": "teams/elucidian-starstriders.json",
-   "version": "8fd3fec0f487",
+   "version": "a4805d5f4a45",
    "sets": [
     {
      "name": "Elucidian Starstriders",
@@ -167,7 +167,7 @@
   },
   "exaction-squad": {
    "file": "teams/exaction-squad.json",
-   "version": "df3e5c5ecdf7",
+   "version": "e64f41bc1908",
    "sets": [
     {
      "name": "Exaction Squad",
@@ -181,7 +181,7 @@
   },
   "exodite-dragon-masters": {
    "file": "teams/exodite-dragon-masters.json",
-   "version": "ea68c685ec84",
+   "version": "d09a1e39e467",
    "sets": [
     {
      "name": "Dragon Masters by Seaborne",
@@ -191,7 +191,7 @@
   },
   "farstalker-kinband": {
    "file": "teams/farstalker-kinband.json",
-   "version": "689c0fbba2c7",
+   "version": "8d1df1bb4084",
    "sets": [
     {
      "name": "Farstalker Kinband",
@@ -205,7 +205,7 @@
   },
   "fellgor-ravagers": {
    "file": "teams/fellgor-ravagers.json",
-   "version": "a94926ea1c07",
+   "version": "63ec6dfb15b8",
    "sets": [
     {
      "name": "Fellgor Ravagers",
@@ -219,7 +219,7 @@
   },
   "gellerpox-infected": {
    "file": "teams/gellerpox-infected.json",
-   "version": "95b52a379589",
+   "version": "fa4dc5a8758e",
    "sets": [
     {
      "name": "Gellerpox Infected",
@@ -229,7 +229,7 @@
   },
   "goremongers": {
    "file": "teams/goremongers.json",
-   "version": "40c0c8e72463",
+   "version": "8c7066b03294",
    "sets": [
     {
      "name": "Goremongers",
@@ -243,7 +243,7 @@
   },
   "hand-of-the-archon": {
    "file": "teams/hand-of-the-archon.json",
-   "version": "b94d307d491d",
+   "version": "f4598cb0d526",
    "sets": [
     {
      "name": "Hand of the Archon by Journey",
@@ -273,7 +273,7 @@
   },
   "hearthkyn-salvagers": {
    "file": "teams/hearthkyn-salvagers.json",
-   "version": "cf52fff904c7",
+   "version": "76bac582f3d6",
    "sets": [
     {
      "name": "Hearthkyn by AlAzif",
@@ -287,7 +287,7 @@
   },
   "hernkyn-yaegirs": {
    "file": "teams/hernkyn-yaegirs.json",
-   "version": "9e37acbb13cc",
+   "version": "8f246b97f5d1",
    "sets": [
     {
      "name": "Hernkyn Yaegirs",
@@ -297,7 +297,7 @@
   },
   "hierotek-circle": {
    "file": "teams/hierotek-circle.json",
-   "version": "fd45d785a8be",
+   "version": "544b7b21394c",
    "sets": [
     {
      "name": "KT3 operatives DEC 26",
@@ -307,7 +307,7 @@
   },
   "hunter-clade": {
    "file": "teams/hunter-clade.json",
-   "version": "795487ce388e",
+   "version": "ef7f78fa8be0",
    "sets": [
     {
      "name": "Updated Roster",
@@ -321,7 +321,7 @@
   },
   "imperial-navy-breachers": {
    "file": "teams/imperial-navy-breachers.json",
-   "version": "3bdb86c62f56",
+   "version": "52b190d0bd5c",
    "sets": [
     {
      "name": "Imperial Navy Breachers",
@@ -331,7 +331,7 @@
   },
   "inquisitorial-agents": {
    "file": "teams/inquisitorial-agents.json",
-   "version": "ebfd3f5567dd",
+   "version": "9bab7ee00514",
    "sets": [
     {
      "name": "Full roster, all options",
@@ -345,7 +345,7 @@
   },
   "kasrkin": {
    "file": "teams/kasrkin.json",
-   "version": "a8d3255d3cd4",
+   "version": "ab732cad5762",
    "sets": [
     {
      "name": "Kasrkin",
@@ -355,7 +355,7 @@
   },
   "kommandos": {
    "file": "teams/kommandos.json",
-   "version": "7ede3d91867e",
+   "version": "247e10c6c244",
    "sets": [
     {
      "name": "Kommandos",
@@ -365,7 +365,7 @@
   },
   "legion-of-the-damned": {
    "file": "teams/legion-of-the-damned.json",
-   "version": "c021fbfe345c",
+   "version": "e1c52553475e",
    "sets": [
     {
      "name": "Legion of the Damned by Journey",
@@ -375,7 +375,7 @@
   },
   "legionaries": {
    "file": "teams/legionaries.json",
-   "version": "6cb48ba5958e",
+   "version": "b82e9d706b62",
    "sets": [
     {
      "name": "KT3 operatives DEC 26",
@@ -385,7 +385,7 @@
   },
   "mandrakes": {
    "file": "teams/mandrakes.json",
-   "version": "d673e5fdc794",
+   "version": "43fcf88ef4f8",
    "sets": [
     {
      "name": "Mandrakes by AlAzif",
@@ -403,7 +403,7 @@
   },
   "murderwings": {
    "file": "teams/murderwings.json",
-   "version": "328c7096f38e",
+   "version": "4f69e476774c",
    "sets": [
     {
      "name": "Murderwings by MIHLOBASS and bezvvad",
@@ -421,7 +421,7 @@
   },
   "nemesis-claw": {
    "file": "teams/nemesis-claw.json",
-   "version": "409f88b6ded5",
+   "version": "d72bd093485d",
    "sets": [
     {
      "name": "Nemesis Claw by Draikon",
@@ -439,7 +439,7 @@
   },
   "nobz-mob": {
    "file": "teams/nobz-mob.json",
-   "version": "063a931841b3",
+   "version": "19b6e526f516",
    "sets": [
     {
      "name": "Boss Nobz by Vermilion",
@@ -453,7 +453,7 @@
   },
   "novitiates": {
    "file": "teams/novitiates.json",
-   "version": "c4b539ffac0e",
+   "version": "10d400f4c12e",
    "sets": [
     {
      "name": "KT3 operatives DEC 26",
@@ -463,7 +463,7 @@
   },
   "pathfinders": {
    "file": "teams/pathfinders.json",
-   "version": "ce529ab4efc8",
+   "version": "47ef5a340373",
    "sets": [
     {
      "name": "Pathfinders",
@@ -473,7 +473,7 @@
   },
   "phobos-strike-team": {
    "file": "teams/phobos-strike-team.json",
-   "version": "a222390a5cf9",
+   "version": "234b874c38c2",
    "sets": [
     {
      "name": "Raven Guard by Journey",
@@ -491,7 +491,7 @@
   },
   "plague-marines": {
    "file": "teams/plague-marines.json",
-   "version": "8504e687432a",
+   "version": "a8f479b79cec",
    "sets": [
     {
      "name": "Plague Marines",
@@ -505,7 +505,7 @@
   },
   "ratlings": {
    "file": "teams/ratlings.json",
-   "version": "7a34a4d5f8bd",
+   "version": "4db5313ddf9f",
    "sets": [
     {
      "name": "Ratlings",
@@ -523,7 +523,7 @@
   },
   "raveners": {
    "file": "teams/raveners.json",
-   "version": "56241713aedf",
+   "version": "2876b5ae6577",
    "sets": [
     {
      "name": "Raveners",
@@ -533,7 +533,7 @@
   },
   "sanctifiers": {
    "file": "teams/sanctifiers.json",
-   "version": "eae17db8c89d",
+   "version": "64660957e325",
    "sets": [
     {
      "name": "Sanctifiers",
@@ -543,7 +543,7 @@
   },
   "scout-squad": {
    "file": "teams/scout-squad.json",
-   "version": "463312afc812",
+   "version": "baf6ae1a50b7",
    "sets": [
     {
      "name": "Scout Squad",
@@ -565,7 +565,7 @@
   },
   "spectre-squad": {
    "file": "teams/spectre-squad.json",
-   "version": "f25b62314f1d",
+   "version": "ebaf1e540fb9",
    "sets": [
     {
      "name": "Tallarn by Journey",
@@ -583,7 +583,7 @@
   },
   "tempestus-aquilons": {
    "file": "teams/tempestus-aquilons.json",
-   "version": "5a3626d1e961",
+   "version": "f9e0baca97a0",
    "sets": [
     {
      "name": "Tempestus Aquilons",
@@ -601,7 +601,7 @@
   },
   "vespid-stingwings": {
    "file": "teams/vespid-stingwings.json",
-   "version": "3911cf71aea2",
+   "version": "549c53a67e75",
    "sets": [
     {
      "name": "Vespid Stingwings",
@@ -619,7 +619,7 @@
   },
   "void-dancer-troupe": {
    "file": "teams/void-dancer-troupe.json",
-   "version": "e95aec69a71f",
+   "version": "95ffaee02082",
    "sets": [
     {
      "name": "Void-dancers by Journey",
@@ -633,7 +633,7 @@
   },
   "warpcoven": {
    "file": "teams/warpcoven.json",
-   "version": "8b9d5e53d21c",
+   "version": "08ad7ed78037",
    "sets": [
     {
      "name": "Warpcoven",
@@ -643,7 +643,7 @@
   },
   "wolf-scouts": {
    "file": "teams/wolf-scouts.json",
-   "version": "fa7935ac79de",
+   "version": "0dcf72c80b0c",
    "sets": [
     {
      "name": "Wolf Scouts by AlAzif",
@@ -665,7 +665,7 @@
   },
   "wrecka-krew": {
    "file": "teams/wrecka-krew.json",
-   "version": "378c17bd5072",
+   "version": "9cdb64c14516",
    "sets": [
     {
      "name": "Wrecka Krew KillTeam",
@@ -675,7 +675,7 @@
   },
   "wyrmblade": {
    "file": "teams/wyrmblade.json",
-   "version": "7141cd58ee72",
+   "version": "1576ac3f9fe0",
    "sets": [
     {
      "name": "Ready to play KT24",
@@ -689,7 +689,7 @@
   },
   "xv26-stealth-battlesuits": {
    "file": "teams/xv26-stealth-battlesuits.json",
-   "version": "d0802696a03c",
+   "version": "ba9f814f724b",
    "sets": [
     {
      "name": "Xv26 Stealth Battlesuits",
