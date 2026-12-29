@@ -20,14 +20,13 @@ A new bag in the mod must first be added to `tools/sets.json` with its team and 
 
 ## Custom teams
 
-The picker's "Custom" list shows the teams of [Kill Team Studio](https://killteamcompanion.com/studio) that hold the Seal Of Approval. Studio decides who is on the list; `custom/` is a copy of their cards, tokens and dice, with the pictures in Steam Cloud. Teams whose players shared a set also have miniatures (grey teams on the list have none). To bring it up to date after a team changes, gains or loses the seal:
+The picker's "Custom" list shows the teams of [Kill Team Studio](https://killteamcompanion.com/studio) that hold the Seal Of Approval. Studio decides who is on the list; `custom/` is a copy of their cards, tokens and dice. Teams whose players shared a set also have miniatures (grey teams on the list have none).
 
-1. `node tools/build_custom.cjs render` draws new and changed teams with Studio's own renderer (needs `playwright-core` and Chrome; `PLAYWRIGHT` can point to the module). `render 1/5` to `render 5/5` can run side by side.
-2. `node tools/build_custom.cjs upload` puts the new pictures in Steam Cloud. Tabletop Simulator must be running.
-3. `python -I -X utf8 tools/build_custom_sets.py` rebuilds the miniatures: stats, weapons and rules come from the team's current version in Studio.
-4. `node tools/build_custom.cjs write` rewrites `custom/`, then commit and push.
+The workflow [Studio cards](.github/workflows/studio-cards.yml) keeps the copy up to date: it compares the teams with Studio, draws the changed ones with Studio's own renderer, rebuilds the stats, weapons and rules of their miniatures, and publishes the result. New pictures go to the branch `pictures`; older ones are in Steam Cloud. Never delete that branch or its files: cards on players' tables and in their saves point to them. A team that cannot be updated keeps its published version, and the run is marked as failed once for each version of the team.
 
-To add miniatures, run `python -I -X utf8 tools/build_custom_sets.py import <team id> "<set name>" <file.json>` with a saved object or mod that holds the scripted models, then steps 3 and 4. The models must be in Steam Cloud.
+To try a change of the tools, push it to another branch: the result goes to `<branch>-result` and `<branch>-pictures`, not to players.
+
+To add miniatures, run `python -I -X utf8 tools/build_custom_sets.py import <team id> "<set name>" <file.json>` with a saved object or mod that holds the scripted models, then commit and push the file in `tools/custom_sets`; the workflow builds the set. The models must be in Steam Cloud.
 
 Disciple of Khaine, GREENSKIN and VANGUARD ORGANISMS have proxies: models of other kits, matched to the operatives by their weapons and put on the base size of the datacard. They come from [40K Savage Boii Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3156733072), [KT3 operatives](https://steamcommunity.com/sharedfiles/filedetails/?id=3336372255) and [Killteams for Dudes](https://steamcommunity.com/sharedfiles/filedetails/?id=3697250201).
 

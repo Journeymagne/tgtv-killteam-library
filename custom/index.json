@@ -7,7 +7,8 @@
    "version": "1mk3",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/16662826367864463416/E89DD2FBE7A6FC8C2F9A90905C57B9E7856A8595/",
    "file": "custom/fa53dfd5-3485-4928-9f58-4a1ec7bb002f.json",
-   "hash": "3a9be4be26bd"
+   "hash": "3a9be4be26bd",
+   "stamp": "2|1mk3|2026-12-20T08:44:28.160Z"
   },
   {
    "id": "269e290e-fee8-4b5e-b053-be486d8e0d0e",
@@ -15,7 +16,8 @@
    "version": "4.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15315732071993608676/819F9955D7CF78436C5902C96F3E60497D4E1862/",
    "file": "custom/269e290e-fee8-4b5e-b053-be486d8e0d0e.json",
-   "hash": "42ed3588f687"
+   "hash": "42ed3588f687",
+   "stamp": "2|4.0|2026-12-26T07:28:34.521Z"
   },
   {
    "id": "bfaec843-ba9c-459d-a2e6-6061aa02a6ce",
@@ -23,7 +25,8 @@
    "version": "6.7",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/16499725628830765843/0A211124205E4A5B94CCB055C9200E69E9C67840/",
    "file": "custom/bfaec843-ba9c-459d-a2e6-6061aa02a6ce.json",
-   "hash": "b9791a13d140"
+   "hash": "b9791a13d140",
+   "stamp": "2|6.7|2026-10-01T00:07:12.891Z"
   },
   {
    "id": "ce693d96-ab1f-44d8-ae8a-725dec271aa1",
@@ -32,11 +35,13 @@
    "models": {
     "file": "custom/ce693d96-ab1f-44d8-ae8a-725dec271aa1-models.json",
     "hash": "2f1f41f41fac",
-    "count": 16
+    "count": 16,
+    "source": "1|a624ed7c0080"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/13830115584808585131/C3B57626670FABBE97A26D31D0D851CB65AE0C8C/",
    "file": "custom/ce693d96-ab1f-44d8-ae8a-725dec271aa1.json",
-   "hash": "844e4745bb4a"
+   "hash": "844e4745bb4a",
+   "stamp": "2|2.2|2026-12-09T11:59:42.403Z"
   },
   {
    "id": "46b37fd2-7fb3-484c-935a-1958bc56c322",
@@ -44,7 +49,8 @@
    "version": "April 2026",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14613906924717077060/B3773998C7DE6727374EAE31072300609A2C7B6B/",
    "file": "custom/46b37fd2-7fb3-484c-935a-1958bc56c322.json",
-   "hash": "e8e42651ee9a"
+   "hash": "e8e42651ee9a",
+   "stamp": "2|April 2026|2026-09-25T18:54:23.670Z"
   },
   {
    "id": "f1ba05d6-d3b7-40aa-9e75-db3b2d440ea6",
@@ -52,7 +58,8 @@
    "version": "2.2",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15136666099288543164/E81940275912B9C3FED323D3B8CFB0944FC48014/",
    "file": "custom/f1ba05d6-d3b7-40aa-9e75-db3b2d440ea6.json",
-   "hash": "3e3d2a0a52ac"
+   "hash": "3e3d2a0a52ac",
+   "stamp": "2|2.2|2026-10-06T09:46:32.218Z"
   },
   {
    "id": "e535b4a1-0e61-4efc-a48e-658b376bfdff",
@@ -60,7 +67,8 @@
    "version": "1.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/11645382723556151052/89F1AF3903DCE83EA35E3B6B609F54846EF462CB/",
    "file": "custom/e535b4a1-0e61-4efc-a48e-658b376bfdff.json",
-   "hash": "82e60102d693"
+   "hash": "82e60102d693",
+   "stamp": "2|1.0|2026-12-23T10:27:12.725Z"
   },
   {
    "id": "cc0b0b24-f1de-4e55-9634-8330246fc5d4",
@@ -69,11 +77,13 @@
    "models": {
     "file": "custom/cc0b0b24-f1de-4e55-9634-8330246fc5d4-models.json",
     "hash": "dcb10a97c75f",
-    "count": 17
+    "count": 17,
+    "source": "1|ffbe886c7708"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12947584367434426663/D4822BD3DA978C4C18623EAA37D6C2C334B06F54/",
    "file": "custom/cc0b0b24-f1de-4e55-9634-8330246fc5d4.json",
-   "hash": "6daa8494aef9"
+   "hash": "6daa8494aef9",
+   "stamp": "2|2.0|2026-12-28T09:23:25.749Z"
   },
   {
    "id": "2e6db229-8dd3-4d77-a199-e6e432e7a9eb",
@@ -81,7 +91,8 @@
    "version": "September 2026",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15837004807770787932/79FDD4BDB581F791EB1A618D89DC4536619041E5/",
    "file": "custom/2e6db229-8dd3-4d77-a199-e6e432e7a9eb.json",
-   "hash": "8c445b736df9"
+   "hash": "8c445b736df9",
+   "stamp": "2|September 2026|2026-12-27T18:07:44.970Z"
   },
   {
    "id": "98d39c1b-7395-4794-b0b8-46d8c3107d27",
@@ -89,7 +100,8 @@
    "version": "1.5.141226",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/18222648423908980877/0A831BA3080F52D918164CD49F9EF4E6B715E801/",
    "file": "custom/98d39c1b-7395-4794-b0b8-46d8c3107d27.json",
-   "hash": "927f270b37db"
+   "hash": "927f270b37db",
+   "stamp": "2|1.5.141226|2026-12-14T16:15:21.628Z"
   },
   {
    "id": "424c1b67-4f0b-4fd2-84f3-20832bca0700",
@@ -98,11 +110,13 @@
    "models": {
     "file": "custom/424c1b67-4f0b-4fd2-84f3-20832bca0700-models.json",
     "hash": "b9cef5105841",
-    "count": 43
+    "count": 43,
+    "source": "1|859ec7eb6627"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9619443358441997667/9C314ACBB45E276BC47625373924435B7E61A705/",
    "file": "custom/424c1b67-4f0b-4fd2-84f3-20832bca0700.json",
-   "hash": "6331b47f8936"
+   "hash": "6331b47f8936",
+   "stamp": "2|1.5|2026-10-11T20:37:10.610Z"
   },
   {
    "id": "6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7",
@@ -111,11 +125,13 @@
    "models": {
     "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7-models.json",
     "hash": "95513aac7d9b",
-    "count": 11
+    "count": 11,
+    "source": "1|3b73be5c2bdd"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12603660620266454404/7073A838EC4452155E47E2F165E4F32EDFC8C0F0/",
    "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7.json",
-   "hash": "6e5aba28a172"
+   "hash": "6e5aba28a172",
+   "stamp": "2|1.0 (release)|2026-12-27T16:14:09.460Z"
   },
   {
    "id": "95acd892-5a82-44e8-9fe8-86c19b5226b9",
@@ -123,7 +139,8 @@
    "version": "1mk3",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12573696124106120101/4218F052E8B2209545A7F2A7169FB241A77654FB/",
    "file": "custom/95acd892-5a82-44e8-9fe8-86c19b5226b9.json",
-   "hash": "be78556fd2bd"
+   "hash": "be78556fd2bd",
+   "stamp": "2|1mk3|2026-12-11T15:01:18.750Z"
   },
   {
    "id": "9787dbf8-2f5c-42c0-9599-033c9de0133c",
@@ -131,7 +148,8 @@
    "version": "April 2026",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12364297559152653381/4B57474E301ED1228F84425616771829B922C299/",
    "file": "custom/9787dbf8-2f5c-42c0-9599-033c9de0133c.json",
-   "hash": "27a99b7ece72"
+   "hash": "27a99b7ece72",
+   "stamp": "2|April 2026|2026-10-02T19:15:31.634Z"
   },
   {
    "id": "d78b2737-3a35-4ee3-813a-289ced4b95bc",
@@ -139,7 +157,8 @@
    "version": "2.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/10725467198540003933/764E592ABE1CB05CB00E60651C81A6060CC43349/",
    "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc.json",
-   "hash": "219008266c57"
+   "hash": "219008266c57",
+   "stamp": "2|2.0|2026-12-24T09:14:23.482Z"
   },
   {
    "id": "498ca430-1b15-4981-b05e-b9ce6f096a65",
@@ -147,7 +166,8 @@
    "version": "3.3",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/16891968347816154402/4CCA5A1C003C45DF57D94E910731B9D9EFA456A7/",
    "file": "custom/498ca430-1b15-4981-b05e-b9ce6f096a65.json",
-   "hash": "36186fca758c"
+   "hash": "36186fca758c",
+   "stamp": "2|3.3|2026-12-27T19:06:21.683Z"
   },
   {
    "id": "d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a",
@@ -156,11 +176,13 @@
    "models": {
     "file": "custom/d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a-models.json",
     "hash": "bbcc0595bda8",
-    "count": 25
+    "count": 25,
+    "source": "1|14d57a16980e"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14144700517820905735/841A49F22809D8CECBE3806A4A32FE1B832C66A0/",
    "file": "custom/d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a.json",
-   "hash": "c51c31e951e3"
+   "hash": "c51c31e951e3",
+   "stamp": "2|2.0|2026-12-25T19:56:57.123Z"
   },
   {
    "id": "a2f42c18-c539-484e-947a-5003c3205862",
@@ -168,7 +190,8 @@
    "version": "2.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9970668220157257528/A6384CABB567E974DE085F1701CCC54AA9115DA5/",
    "file": "custom/a2f42c18-c539-484e-947a-5003c3205862.json",
-   "hash": "8a7dcedad7ad"
+   "hash": "8a7dcedad7ad",
+   "stamp": "2|2.0|2026-12-25T04:14:56.057Z"
   },
   {
    "id": "d7df776a-ebd5-4696-828f-e4cd097cd361",
@@ -176,7 +199,8 @@
    "version": "1.8",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12967355745633041731/DED9052619BA603461A942D0263DA457F62985D4/",
    "file": "custom/d7df776a-ebd5-4696-828f-e4cd097cd361.json",
-   "hash": "0a757665e014"
+   "hash": "0a757665e014",
+   "stamp": "2|1.8|2026-12-22T13:35:50.255Z"
   },
   {
    "id": "79de5a19-1f7f-435c-bffe-6ea0c6a39ed3",
@@ -184,7 +208,8 @@
    "version": "1.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9893304575919406486/DB4FCAA44DAA25FDD2550DEE94B367FE69380DA6/",
    "file": "custom/79de5a19-1f7f-435c-bffe-6ea0c6a39ed3.json",
-   "hash": "ddea7cbaf043"
+   "hash": "ddea7cbaf043",
+   "stamp": "2|1.0|2026-12-19T07:54:32.965Z"
   },
   {
    "id": "425ff8a3-83c2-49bf-9f46-b9e72bd060c2",
@@ -193,11 +218,13 @@
    "models": {
     "file": "custom/425ff8a3-83c2-49bf-9f46-b9e72bd060c2-models.json",
     "hash": "a747887612c9",
-    "count": 12
+    "count": 12,
+    "source": "1|97b879313576"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/13417950800780495463/F00A828F58393B408792238E0CF424FAB21D6B0E/",
    "file": "custom/425ff8a3-83c2-49bf-9f46-b9e72bd060c2.json",
-   "hash": "f31bf00bb2f3"
+   "hash": "f31bf00bb2f3",
+   "stamp": "2|1.6|2026-12-09T15:53:00.532Z"
   },
   {
    "id": "e42a7daa-e45b-4fc9-8246-e5b0c68a05b4",
@@ -206,11 +233,13 @@
    "models": {
     "file": "custom/e42a7daa-e45b-4fc9-8246-e5b0c68a05b4-models.json",
     "hash": "d0d43f02c7c9",
-    "count": 6
+    "count": 6,
+    "source": "1|2044b408dac5"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/17525098610484226541/725179364999F520227237DC232621171F9A8461/",
    "file": "custom/e42a7daa-e45b-4fc9-8246-e5b0c68a05b4.json",
-   "hash": "74586609c4a2"
+   "hash": "74586609c4a2",
+   "stamp": "2|1.0|2026-09-25T21:57:16.829Z"
   },
   {
    "id": "06c18287-f948-4ce1-89fb-10b13ee4e184",
@@ -219,11 +248,13 @@
    "models": {
     "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184-models.json",
     "hash": "0661986c9c59",
-    "count": 14
+    "count": 14,
+    "source": "1|d03cbf7f6381"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15647254036069937538/A097F9C57E2D3170B0403A7C70DE9D8BA68CB526/",
    "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184.json",
-   "hash": "9e67f7849b6c"
+   "hash": "9e67f7849b6c",
+   "stamp": "2|1.0|2026-10-03T01:12:15.884Z"
   },
   {
    "id": "9688be9f-db2f-4085-b468-505d1aa6afbc",
@@ -232,11 +263,13 @@
    "models": {
     "file": "custom/9688be9f-db2f-4085-b468-505d1aa6afbc-models.json",
     "hash": "92796769a770",
-    "count": 7
+    "count": 7,
+    "source": "1|d295bffbff84"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12852873858972446850/717E379748EB4F4D2016BD92D137168D9F3F6850/",
    "file": "custom/9688be9f-db2f-4085-b468-505d1aa6afbc.json",
-   "hash": "9783210723ec"
+   "hash": "9783210723ec",
+   "stamp": "2|1.5|2026-12-28T16:54:28.378Z"
   },
   {
    "id": "c9d395d5-b51e-4751-920f-c38f5dbde3dc",
@@ -244,7 +277,8 @@
    "version": "2.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/13979226334993458013/10E53534473708A9075C90378AE88980B053851A/",
    "file": "custom/c9d395d5-b51e-4751-920f-c38f5dbde3dc.json",
-   "hash": "2881516072b9"
+   "hash": "2881516072b9",
+   "stamp": "2|2.0|2026-12-25T15:52:53.502Z"
   },
   {
    "id": "86d6ee01-d1f0-4975-b90a-e5956d1e416c",
@@ -252,7 +286,8 @@
    "version": "1.6",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/11254759064595529941/E78241D00703024FA91199BFAC0CC1889E67D2F6/",
    "file": "custom/86d6ee01-d1f0-4975-b90a-e5956d1e416c.json",
-   "hash": "cdcfcfcd4d44"
+   "hash": "cdcfcfcd4d44",
+   "stamp": "2|1.6|2026-12-21T14:28:47.217Z"
   },
   {
    "id": "067c8b19-a730-489b-a8e7-5628306d2701",
@@ -260,7 +295,8 @@
    "version": "1.0",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15392926463902777534/ABC8C2C10B79F3DEDB87801E4E6092703BB27794/",
    "file": "custom/067c8b19-a730-489b-a8e7-5628306d2701.json",
-   "hash": "a73eb1401edf"
+   "hash": "a73eb1401edf",
+   "stamp": "2|1.0|2026-10-12T09:56:41.121Z"
   },
   {
    "id": "1a13801d-0051-4dd6-b288-ef0b1a16deea",
@@ -268,7 +304,8 @@
    "version": "1.2",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14243583089985049886/AFA9C372904871D31DC232BE87159974570C3195/",
    "file": "custom/1a13801d-0051-4dd6-b288-ef0b1a16deea.json",
-   "hash": "4aab10cc8595"
+   "hash": "4aab10cc8595",
+   "stamp": "2|1.2|2026-11-06T22:37:46.456Z"
   },
   {
    "id": "990a8b8c-975e-4c23-8dad-6286ca39b183",
@@ -277,11 +314,13 @@
    "models": {
     "file": "custom/990a8b8c-975e-4c23-8dad-6286ca39b183-models.json",
     "hash": "c7c81e9c9b08",
-    "count": 10
+    "count": 10,
+    "source": "1|608b15e237a5"
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/17664013269107779766/A154F5A37F5B5FD26276FF2C7A1AD5C8C78C9E73/",
    "file": "custom/990a8b8c-975e-4c23-8dad-6286ca39b183.json",
-   "hash": "bdfef9c7842f"
+   "hash": "bdfef9c7842f",
+   "stamp": "2|1.1|2026-10-02T19:01:37.077Z"
   },
   {
    "id": "581f08bc-bb61-4320-86ca-0a9b36b26fcd",
@@ -289,7 +328,8 @@
    "version": "2.1 (reworked)",
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12180721705253399563/17B38F2091E7F54DFA9AE02D4DBBF1FCC2BFFD22/",
    "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd.json",
-   "hash": "3e96ad61ea39"
+   "hash": "3e96ad61ea39",
+   "stamp": "2|2.1 (reworked)|2026-12-20T13:07:09.508Z"
   }
  ]
 }

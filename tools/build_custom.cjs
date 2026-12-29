@@ -1,29 +1,37 @@
-// Builds custom/ : the Kill Team Studio teams that hold the Seal Of Approval, for
-// the picker's "Custom" list. Studio is the source of truth for who has the seal.
+// Keeps custom/ up to date: the Kill Team Studio teams that hold the Seal Of Approval,
+// for the picker's "Custom" list. Studio is the source of truth for who has the seal.
 //
-//   node tools/build_custom.cjs render [n/m]   draw new or changed teams (part n of m)
-//   node tools/build_custom.cjs upload [n/m]   put their pictures in Steam Cloud (TTS must be running)
-//   node tools/build_custom.cjs write [URL]    write custom/index.json and custom/<id>.json
+//   node tools/build_custom.cjs [folder for new pictures]
 //
-// Miniatures (custom/<id>-models.json) come from tools/build_custom_sets.py; "write" lists them.
-//
-// URL replaces Steam Cloud with a local server for a test. Drawings are kept in
-// BUILD (outside the repository) and are reused while the team's version is the same.
-const fs = require("node:fs"), path = require("node:path"), { createHash } = require("node:crypto"), { execFileSync } = require("node:child_process");
+// Only teams that changed in Studio since the last run (`stamp` in custom/index.json)
+// are drawn again, with Studio's own renderer; their miniatures are rebuilt too, as are
+// those whose set in tools/custom_sets changed. A team that fails keeps its published
+// version and is tried again on the next run. .github/workflows/studio-cards.yml runs
+// this every hour and pushes the new pictures to the branch PICTURES, custom/ to main.
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), { createHash } = require("node:crypto"), { execFileSync } = require("node:child_process");
 const SITE = "https://killteamcompanion.com";
-const COMPANION = process.env.KT_COMPANION || "Y:/Ktcompanion/kt-companion";
-const BUILD = process.env.KT_CUSTOM_BUILD || "Y:/Mods/custom-teams-build";
+const COMPANION = process.env.KT_COMPANION || "Y:/Ktcompanion/kt-companion"; // Journeymagne/tgtv-tournament-system
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const TTS = path.join(process.env.USERPROFILE || "", ".tts/tts.exe");
-const OUT = path.join(__dirname, "../custom"), UPLOADS = path.join(BUILD, "uploads");
+const PICTURES = `https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/${process.env.PICTURES || "pictures"}/`;
+const ROOT = path.join(__dirname, ".."), OUT = path.join(ROOT, "custom"), INDEX = path.join(OUT, "index.json");
+const FAILED = path.join(__dirname, "custom_failed.json"); // teams whose failure has been reported
+const MESHES = require("./custom_meshes.json"); // token shapes in Steam Cloud, made by the site's studio-tts-mesh.js
+const DRAWING = 2; // raise it to draw every team again
+const MINIATURES = 1; // raise it to build every set again
 const sha = value => createHash("sha256").update(value).digest("hex");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
-const part = (list, spec) => { const [n, m] = (spec || "1/1").split("/").map(Number); return list.filter((_, i) => i % m === n - 1); };
 
 async function get(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
-  if (!response.ok) throw Error(url + ": " + response.status);
-  return response.json();
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
+      if (!response.ok) throw Error(url + ": " + response.status);
+      return await response.json();
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise(done => setTimeout(done, attempt * 10000));
+    }
+  }
 }
 async function approvedTeams() {
   const teams = [];
@@ -33,10 +41,7 @@ async function approvedTeams() {
     if (!page.teams.length || teams.length >= page.total) return teams;
   }
 }
-const DRAWING = 2; // raise it to draw every team again
 const stamp = team => `${DRAWING}|${team.version}|${team.updatedAt}`;
-const folder = team => path.join(BUILD, team.id);
-const drawn = team => fs.existsSync(path.join(folder(team), "pack.json")) && read(path.join(folder(team), "pack.json")).stamp === stamp(team);
 
 // Runs inside the Studio page, with its own renderer. Operative cards lie on their
 // side in Studio's atlas; here they get an atlas of their own, the right way up.
@@ -105,53 +110,21 @@ async function drawInPage(project) {
   return { files, team, sheets, tokens, dice, cards };
 }
 
-async function render(spec) {
-  const teams = part(await approvedTeams(), spec).filter(team => !drawn(team));
-  if (!teams.length) return console.log("Every team is drawn already.");
-  const { chromium } = require(process.env.PLAYWRIGHT || "playwright-core");
-  const browser = await chromium.launch({ executablePath: CHROME });
+async function draw(browser, team, pictures) {
+  const { project } = await get(`${SITE}/api/studio/library/${team.id}`), page = await browser.newPage();
   try {
-    const page = await browser.newPage();
     await page.goto(SITE + "/studio", { waitUntil: "load" });
     await page.waitForFunction(() => window.ktStudio && window.KTTTS, null, { timeout: 60000 });
-    for (const team of teams) {
-      const started = Date.now(), { project } = await get(`${SITE}/api/studio/library/${team.id}`);
-      const result = await page.evaluate(drawInPage, project), dir = folder(team);
-      fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-      const files = {};
-      for (const [name, data] of Object.entries(result.files)) {
-        const bytes = Buffer.from(data.slice(data.indexOf(",") + 1), "base64");
-        // The hash in the name gives a changed picture a new address: TTS caches by address.
-        files[name] = `KTCustom_${team.id.slice(0, 8)}_${name.replace(/\.\w+$/, "")}_${sha(bytes).slice(0, 10)}${path.extname(name)}`;
-        fs.writeFileSync(path.join(dir, files[name]), bytes);
-      }
-      fs.writeFileSync(path.join(dir, "pack.json"), JSON.stringify({ ...result, files, stamp: stamp(team) }));
-      console.log(`${team.name.trim()}: ${result.cards.length} cards, ${result.tokens.length} tokens, ${result.dice.length ? "dice" : "no dice"}, ${((Date.now() - started) / 1000).toFixed(1)} s`);
+    const result = await page.evaluate(drawInPage, project), files = {};
+    for (const [name, data] of Object.entries(result.files)) {
+      if (!/^[\w-]+\.(png|jpg)$/.test(name)) throw Error("Unexpected picture " + name);
+      const bytes = Buffer.from(data.slice(data.indexOf(",") + 1), "base64");
+      // The hash in the name gives a changed picture a new address: TTS caches by address.
+      files[name] = `KTCustom_${team.id.slice(0, 8)}_${name.replace(/\.\w+$/, "")}_${sha(bytes).slice(0, 10)}${path.extname(name)}`;
+      fs.writeFileSync(path.join(pictures, files[name]), bytes);
     }
-  } finally { await browser.close(); }
-}
-
-const meshName = shape => `KTCustom_token_${shape}_v1.obj`;
-function writeMeshes() {
-  const { tokenMesh } = require(path.join(COMPANION, "src/domain/studio-tts-mesh.js")), dir = path.join(BUILD, "meshes");
-  fs.mkdirSync(dir, { recursive: true });
-  for (const shape of ["circle", "diamond", "octagon", "trapezoid"]) fs.writeFileSync(path.join(dir, meshName(shape)), tokenMesh(shape));
-  return dir;
-}
-// One small file per upload, so several parts can run at once.
-const uploaded = name => fs.existsSync(path.join(UPLOADS, name + ".url")) ? fs.readFileSync(path.join(UPLOADS, name + ".url"), "utf8") : null;
-async function upload(spec) {
-  const meshes = writeMeshes(), files = fs.readdirSync(meshes).map(name => path.join(meshes, name));
-  for (const team of (await approvedTeams()).filter(drawn)) files.push(...Object.values(read(path.join(folder(team), "pack.json")).files).map(name => path.join(folder(team), name)));
-  fs.mkdirSync(UPLOADS, { recursive: true });
-  const waiting = part(files, spec).filter(file => !uploaded(path.basename(file)));
-  for (const file of waiting) {
-    const reply = JSON.parse(execFileSync(TTS, ["--json", "--timeout", "120", "cloud", "upload", "--path", path.resolve(file)], { encoding: "utf8" }));
-    const url = JSON.stringify(reply.result || {}).match(/https?:\/\/[^"]+/)?.[0];
-    if (!url) throw Error("No address for " + file + ": " + JSON.stringify(reply));
-    fs.writeFileSync(path.join(UPLOADS, path.basename(file) + ".url"), url);
-  }
-  console.log(`${waiting.length} files uploaded.`);
+    return { ...result, files };
+  } finally { await page.close(); }
 }
 
 const PLACES = { selection: "operative_selection", rules: "faction_rules", tokens: "token_guide", strategic: "strategy_ploys", firefight: "firefight_ploys", equipment: "equipment", operatives: "datacards" };
@@ -159,7 +132,8 @@ const TAGS = { operative_selection: "KTCardsOperativeSelection", faction_rules: 
 const SLOTS = { strategy_ploys: 4, firefight_ploys: 4, faction_rules: 3 };
 const TITLES = { operative_selection: "Operatives", faction_rules: "Faction Rules", token_guide: "Token Guide", strategy_ploys: "Strategy Ploys", firefight_ploys: "Firefight Ploys", equipment: "Equipment", datacards: "Datacards" };
 
-function buildTeam(team, pack, link) {
+function buildTeam(team, pack) {
+  const link = name => { if (!name) throw Error("A picture is missing"); return PICTURES + name; };
   const { buildObject } = require(path.join(COMPANION, "src/domain/studio-tts-object.js"));
   const tag = "KTCustom_" + team.id, seed = parseInt(sha(team.id).slice(0, 6), 16);
   let count = 0;
@@ -191,7 +165,7 @@ function buildTeam(team, pack, link) {
     }
     if (typeof value !== "string" || !value.startsWith("asset:")) return value;
     const name = value.slice(6);
-    return link(name.endsWith(".obj") ? meshName(shapes[name.replace(/obj$/, "png")]) : pack.files[name]);
+    return name.endsWith(".obj") ? MESHES[shapes[name.replace(/obj$/, "png")]] : link(pack.files[name]);
   };
   const extras = bag.ContainedObjects.map(fix), tokens = extras.find(item => item.Tags.includes("KTCardsTokenBag")), die = extras.find(item => item.Name === "Custom_Dice");
   if (tokens) pieces.push({ place: "token_bag", slot: 1, object: tokens });
@@ -199,30 +173,59 @@ function buildTeam(team, pack, link) {
   return { schema: 1, id: team.id, name: team.name.trim(), pieces: pieces.map(({ object: item, ...rest }) => ({ ...rest, json: JSON.stringify(item) })) };
 }
 
-async function write(base) {
-  const link = name => {
-    const url = !name ? null : base ? `${base.replace(/\/$/, "")}/${name}` : uploaded(name);
-    if (!url) throw Error("Not uploaded yet: " + name);
-    return url;
-  };
-  writeMeshes();
-  const teams = await approvedTeams(), late = teams.filter(team => !drawn(team));
-  if (late.length) throw Error("Draw first: " + late.map(team => team.name).join(", "));
-  fs.mkdirSync(OUT, { recursive: true });
-  const list = teams.map(team => {
-    const pack = read(path.join(folder(team), "pack.json")), text = JSON.stringify(buildTeam(team, pack, link)), file = `custom/${team.id}.json`;
-    if (text.includes("asset:")) throw Error("An address was not replaced: " + team.name);
-    fs.writeFileSync(path.join(__dirname, "..", file), text + "\n");
-    const miniatures = path.join(OUT, team.id + "-models.json"), sets = fs.existsSync(miniatures) && fs.readFileSync(miniatures, "utf8");
-    const models = sets ? { file: `custom/${team.id}-models.json`, hash: sha(sets).slice(0, 12), count: JSON.parse(sets).sets.reduce((sum, set) => sum + set.models.length, 0) } : undefined;
-    return { id: team.id, name: team.name.trim(), version: team.version || "", models, logo: pack.files["logo.png"] ? link(pack.files["logo.png"]) : null, file, hash: sha(text).slice(0, 12) };
-  }).sort((a, b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1);
-  const keep = new Set(["index.json", ...list.flatMap(team => [team.id + ".json", team.id + "-models.json"])]);
-  for (const name of fs.readdirSync(OUT)) if (/^[0-9a-f-]{36}(-models)?\.json$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(OUT, name)); // the seal was revoked
-  fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify({ schema: 1, teams: list }, null, 1) + "\n");
-  console.log(`${list.length} teams written.`);
+async function update(pictures) {
+  fs.mkdirSync(pictures, { recursive: true });
+  const teams = await approvedTeams(), known = new Map(read(INDEX).teams.map(entry => [entry.id, entry]));
+  if (teams.some(team => !/^[0-9a-f-]{36}$/.test(team.id))) throw Error("Unexpected team id");
+  if (teams.length < known.size / 2) throw Error(`Studio lists only ${teams.length} of ${known.size} teams`);
+  const list = [], failed = {}, news = [];
+  let browser;
+  try {
+    for (const team of teams) {
+      const old = known.get(team.id), name = team.name.trim(), file = `custom/${team.id}.json`, models = `custom/${team.id}-models.json`;
+      const set = path.join(__dirname, "custom_sets", team.id + ".json");
+      const source = fs.existsSync(set) ? `${MINIATURES}|${sha(fs.readFileSync(set)).slice(0, 12)}` : undefined;
+      const cards = old?.stamp !== stamp(team), miniatures = source && (cards || old?.models?.source !== source);
+      if (!cards && !miniatures) { list.push(old); continue; }
+      const before = fs.existsSync(path.join(ROOT, models)) ? fs.readFileSync(path.join(ROOT, models)) : null;
+      try {
+        const entry = { ...old, id: team.id, name };
+        let text;
+        if (cards) {
+          browser ||= await require(process.env.PLAYWRIGHT || "playwright-core").chromium.launch({ executablePath: CHROME });
+          const pack = await draw(browser, team, pictures);
+          text = JSON.stringify(buildTeam(team, pack));
+          if (!pack.cards.length || text.includes("asset:")) throw Error("The team was not drawn completely");
+          Object.assign(entry, { version: team.version || "", logo: pack.files["logo.png"] ? PICTURES + pack.files["logo.png"] : null, file, hash: sha(text).slice(0, 12), stamp: stamp(team) });
+        }
+        if (miniatures) {
+          console.log(execFileSync(process.env.PYTHON || "python", ["-I", "-X", "utf8", path.join(__dirname, "build_custom_sets.py"), team.id], { encoding: "utf8" }));
+          const sets = fs.readFileSync(path.join(ROOT, models), "utf8");
+          entry.models = { file: models, hash: sha(sets).slice(0, 12), count: JSON.parse(sets).sets.reduce((sum, item) => sum + item.models.length, 0), source };
+        }
+        if (text) fs.writeFileSync(path.join(ROOT, file), text + "\n");
+        list.push(entry);
+        news.push(cards ? `${name} ${entry.version}`.trim() : name + " (miniatures)");
+      } catch (error) {
+        if (before) fs.writeFileSync(path.join(ROOT, models), before); else fs.rmSync(path.join(ROOT, models), { force: true });
+        if (old) list.push(old);
+        failed[team.id] = `${stamp(team)}|${source || ""}`;
+        console.log(`::error::${name}: ${String(error.message || error).replace(/\s+/g, " ").slice(0, 600)}`);
+      }
+    }
+  } finally { await browser?.close(); }
+  for (const entry of known.values()) if (!teams.some(team => team.id === entry.id)) news.push(entry.name + " removed"); // the seal was revoked
+  list.sort((a, b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1);
+  const keep = new Set(list.flatMap(team => [team.id + ".json", team.id + "-models.json"]));
+  for (const name of fs.readdirSync(OUT)) if (/^[0-9a-f-]{36}(-models)?\.json$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(OUT, name));
+  fs.writeFileSync(INDEX, JSON.stringify({ schema: 1, teams: list }, null, 1) + "\n");
+  const reported = read(FAILED);
+  fs.writeFileSync(FAILED, JSON.stringify(failed, null, 1) + "\n");
+  console.log(news.length ? "Updated from Studio: " + news.join(", ") : "Nothing changed in Studio.");
+  const output = (name, value) => process.env.GITHUB_OUTPUT && fs.appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${String(value).replace(/\s+/g, " ")}\n`);
+  output("news", news.join(", "));
+  // A failure is reported once for each version of a team, not every hour.
+  output("failed", Object.keys(failed).some(id => reported[id] !== failed[id]));
 }
 
-const [command, argument] = process.argv.slice(2), run = { render, upload, write }[command];
-if (!run) { console.error("Use render, upload or write."); process.exit(2); }
-run(argument).catch(error => { console.error(error); process.exit(1); });
+update(process.argv[2] || path.join(os.tmpdir(), "kt-custom-pictures")).catch(error => { console.log("::error::" + String(error.stack || error).replace(/\s+/g, " ")); process.exit(1); });

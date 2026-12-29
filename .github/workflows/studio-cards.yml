@@ -1,0 +1,100 @@
+# Brings the custom teams of the picker up to date with Kill Team Studio.
+# On main the result is published. On any other branch it goes to <branch>-result
+# and the pictures to <branch>-pictures, to try a change without touching players.
+name: Studio cards
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/studio-cards.yml, tools/build_custom.cjs, tools/build_custom_sets.py, tools/build_library.py, tools/custom_sets/**]
+    branches-ignore: ["*-result", "*-pictures"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio-cards-${{ github.ref_name }}
+
+jobs:
+  update:
+    runs-on: windows-latest # Studio's cards use Windows fonts
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      BRANCH: ${{ github.ref_name }}
+      TARGET: ${{ github.ref_name == 'main' && 'main' || format('{0}-result', github.ref_name) }}
+      PICTURES: ${{ github.ref_name == 'main' && 'pictures' || format('{0}-pictures', github.ref_name) }}
+      REPOSITORY: https://github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: library
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: Journeymagne/tgtv-tournament-system
+          path: site
+          persist-credentials: false
+          sparse-checkout: |
+            src/domain
+            src/tts
+      - name: Install the browser driver
+        run: npm install --ignore-scripts --no-save --prefix driver playwright-core@1.66.1
+      - name: Draw changed teams
+        id: build
+        working-directory: library
+        run: |
+          export PLAYWRIGHT="$(cygpath -am ../driver/node_modules/playwright-core)" KT_COMPANION="$(cygpath -am ../site)"
+          node tools/build_custom.cjs ../new-pictures
+      - name: Publish
+        env:
+          NEWS: ${{ steps.build.outputs.news }}
+          TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global core.autocrlf false
+          auth="http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -C library add custom tools/custom_failed.json
+          if git -C library diff --cached --quiet; then
+            # GitHub stops the schedule of a repository that is quiet for 60 days.
+            if [ "$BRANCH" = main ] && [ $(( $(date +%s) - $(git -C library log -1 --format=%ct) )) -gt 3888000 ]; then
+              git -C library commit --allow-empty -qm "Keep the hourly check running"
+              git -C library -c "$auth" push origin HEAD:main
+            fi
+            exit 0
+          fi
+          # The pictures go first, so that no published card points to a missing one.
+          # Old ones stay: saved games still use them. Only the new ones are transferred.
+          if [ -n "$(ls new-pictures)" ]; then
+            if git ls-remote --exit-code --heads "$REPOSITORY" "$PICTURES" >/dev/null; then
+              git clone -q --depth 1 --filter=blob:none --no-checkout --branch "$PICTURES" "$REPOSITORY" store
+              git -C store read-tree HEAD
+            else
+              git init -q -b "$PICTURES" store
+              git -C store remote add origin "$REPOSITORY"
+            fi
+            (cd new-pictures && ls) > names.txt
+            cp new-pictures/* store/
+            git -C store add --pathspec-from-file=../names.txt
+            if ! git -C store diff --cached --quiet; then
+              git -C store commit -qm "Pictures: ${NEWS:-Studio}"
+              git -C store -c "$auth" push origin "HEAD:refs/heads/$PICTURES"
+            fi
+          fi
+          git -C library commit -qm "${NEWS:+Update from Studio: }${NEWS:-Note teams that could not be updated}"
+          if [ "$TARGET" = main ]; then
+            git -C library fetch -q --unshallow origin main
+            git -C library rebase -q FETCH_HEAD
+            git -C library -c "$auth" push origin HEAD:main
+          else
+            git -C library fetch -q --unshallow origin
+            git -C library -c "$auth" push --force origin "HEAD:refs/heads/$TARGET"
+          fi
+      - name: Report teams that could not be updated
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "::error::Some teams kept their previous version, see the step 'Draw changed teams'."
+          exit 1

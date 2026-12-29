@@ -1,12 +1,13 @@
 """Miniatures of the custom teams: custom/<team id>-models.json for the picker.
 
     python -I -X utf8 tools/build_custom_sets.py import <team id> <set name> <saved object or mod .json>
-    python -I -X utf8 tools/build_custom_sets.py
+    python -I -X utf8 tools/build_custom_sets.py [team id ...]
 
 `import` copies the scripted models of a file into tools/custom_sets, without
-their scripts and the traces of past games. Without arguments every imported set
-is built: stats, weapons, rules and tooltips come from the team's current version
-in Kill Team Studio. Run "build_custom.cjs write" afterwards to list the sets.
+their scripts and the traces of past games. Otherwise the imported sets of the
+named teams (all without a name) are built: stats, weapons, rules and tooltips come
+from the team's current version in Kill Team Studio. build_custom.cjs does this and
+lists the sets.
 """
 import json, re, sys
 from pathlib import Path
@@ -102,8 +103,10 @@ def take(team, name, path):
     print(team, len(found), 'models')
 
 
-def build():
+def build(teams):
     for path in sorted(SETS.glob('*.json')):
+        if teams and path.stem not in teams:
+            continue
         # The old address of the Steam file server no longer answers.
         text = re.sub(r'https?://cloud-3\.steamusercontent\.com', 'https://' + HOSTS[0], path.read_text(encoding='utf-8'))
         entry = json.loads(text)
@@ -150,4 +153,4 @@ def build():
 if sys.argv[1:2] == ['import']:
     take(*sys.argv[2:5])
 else:
-    build()
+    build(sys.argv[1:])
