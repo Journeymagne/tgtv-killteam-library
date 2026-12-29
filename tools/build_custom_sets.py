@@ -19,6 +19,9 @@ SETS = ROOT / 'tools/custom_sets'
 STUDIO = 'https://killteamcompanion.com/api/studio/library/'
 # Weapons renamed in Studio after the models were made.
 RENAMED = {'Relic autopistol': 'Relic las pistol', 'Autopistol': 'Las pistol'}
+# Clearer names than Studio's; the original name finds the datacard.
+NAMES = {'DEATH CULT INITIATE (copy)': 'Death Cult Initiate (Battlesword)', 'Noise Marine HEAVY Gunner': 'Noise Marine Heavy Gunner',
+         'Noise Marine warrior': 'Noise Marine Warrior'}
 HOSTS = ('steamusercontent-a.akamaihd.net',)
 
 
@@ -110,11 +113,17 @@ def build():
         print(f'== {path.stem}: {entry["name"]}, version of {text_of(project["team"].get("name"))}')
         models, team_name = [], text_of(project['team'].get('name'))
         for obj in entry['objects']:
-            obj['Nickname'] = re.sub(r'(\}\s*)' + re.escape(team_name) + r'\s+(?=\S)', r'\1', obj['Nickname'], flags=re.I)
+            obj['Nickname'] = re.sub(r'(\}\s*)(?:The\s+)?' + re.escape(team_name) + r'\s+(?=\S)', r'\1', obj['Nickname'], flags=re.I)
             for old, new in RENAMED.items():
                 if library.base_weapon(new) in {library.base_weapon(w['name']) for c in library.card_cache[slug].values() for w in c['weapons']}:
                     obj['Description'] = re.sub(r'(\][MR]\[-\]\s*)' + old + r'\b', r'\1' + new, obj.get('Description', ''))
             state = library.prepare(slug, obj, True)
+            old = library.model_name(obj['Nickname'])
+            if old in NAMES:
+                obj['Nickname'] = obj['Nickname'].replace(old, NAMES[old])
+                obj['Description'] = re.sub('^' + re.escape(old), NAMES[old], obj['Description'], flags=re.I)
+                state['name'] = state['info']['name'] = state['info']['modelType'] = NAMES[old]
+                obj['LuaScriptState'] = json.dumps(state, ensure_ascii=False, separators=(',', ':'))
             weapons = [re.sub(r'\s*\([^)]*\)$', '', library.weapon_name(w)) for w in state['info']['weapons']]
             for holder, key in addresses(obj):
                 if holder[key].split('/')[2] not in HOSTS:

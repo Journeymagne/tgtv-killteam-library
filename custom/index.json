@@ -203,6 +203,11 @@
    "id": "e42a7daa-e45b-4fc9-8246-e5b0c68a05b4",
    "name": "OFFICIO ASSASSINORUM",
    "version": "1.0",
+   "models": {
+    "file": "custom/e42a7daa-e45b-4fc9-8246-e5b0c68a05b4-models.json",
+    "hash": "d0d43f02c7c9",
+    "count": 6
+   },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/17525098610484226541/725179364999F520227237DC232621171F9A8461/",
    "file": "custom/e42a7daa-e45b-4fc9-8246-e5b0c68a05b4.json",
    "hash": "74586609c4a2"
@@ -211,6 +216,11 @@
    "id": "06c18287-f948-4ce1-89fb-10b13ee4e184",
    "name": "PRINCE'S CHOSEN",
    "version": "1.0",
+   "models": {
+    "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184-models.json",
+    "hash": "0661986c9c59",
+    "count": 14
+   },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15647254036069937538/A097F9C57E2D3170B0403A7C70DE9D8BA68CB526/",
    "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184.json",
    "hash": "9e67f7849b6c"
