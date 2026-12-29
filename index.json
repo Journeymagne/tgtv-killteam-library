@@ -365,7 +365,7 @@
   },
   "legion-of-the-damned": {
    "file": "teams/legion-of-the-damned.json",
-   "version": "36b6d138af4a",
+   "version": "c021fbfe345c",
    "sets": [
     {
      "name": "Legion of the Damned by Journey",
@@ -505,7 +505,7 @@
   },
   "ratlings": {
    "file": "teams/ratlings.json",
-   "version": "229c18be94a4",
+   "version": "7a34a4d5f8bd",
    "sets": [
     {
      "name": "Ratlings",
