@@ -439,14 +439,14 @@
   {
    "id": "581f08bc-bb61-4320-86ca-0a9b36b26fcd",
    "name": "WARP PURIFIERS",
-   "version": "2.1 (reworked)",
-   "logo": "https://steamusercontent-a.akamaihd.net/ugc/12180721705253399563/17B38F2091E7F54DFA9AE02D4DBBF1FCC2BFFD22/",
+   "version": "2.2 (reworked)",
+   "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_581f08bc_logo_2b9961d432.png",
    "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd.json",
-   "hash": "3e96ad61ea39",
-   "stamp": "2|2.1 (reworked)|2026-12-20T13:07:09.508Z",
+   "hash": "f589035d9821",
+   "stamp": "2|2.2 (reworked)|2026-12-29T21:09:42.494Z",
    "models": {
     "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd-models.json",
-    "hash": "c465f5074aa7",
+    "hash": "241026b45509",
     "count": 10,
     "source": "1|21c78c780e6b"
    }
