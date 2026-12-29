@@ -121,17 +121,17 @@
   {
    "id": "6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7",
    "name": "DISCIPLES OF TZEENTCH",
-   "version": "1.0 (release)",
+   "version": "1.1",
    "models": {
     "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7-models.json",
-    "hash": "95513aac7d9b",
+    "hash": "36cf52197ea3",
     "count": 11,
     "source": "1|3b73be5c2bdd"
    },
-   "logo": "https://steamusercontent-a.akamaihd.net/ugc/12603660620266454404/7073A838EC4452155E47E2F165E4F32EDFC8C0F0/",
+   "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_6c539378_logo_7a7e6edf91.png",
    "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7.json",
-   "hash": "6e5aba28a172",
-   "stamp": "2|1.0 (release)|2026-12-27T16:14:09.460Z"
+   "hash": "1b2b0d7a5dfb",
+   "stamp": "2|1.1|2026-12-29T01:32:05.465Z"
   },
   {
    "id": "95acd892-5a82-44e8-9fe8-86c19b5226b9",
@@ -163,11 +163,11 @@
   {
    "id": "498ca430-1b15-4981-b05e-b9ce6f096a65",
    "name": "GHOST LEGION",
-   "version": "3.3",
-   "logo": "https://steamusercontent-a.akamaihd.net/ugc/16891968347816154402/4CCA5A1C003C45DF57D94E910731B9D9EFA456A7/",
+   "version": "3.4",
+   "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_498ca430_logo_cf2ac114a0.png",
    "file": "custom/498ca430-1b15-4981-b05e-b9ce6f096a65.json",
-   "hash": "36186fca758c",
-   "stamp": "2|3.3|2026-12-27T19:06:21.683Z"
+   "hash": "6eef20ebd8dd",
+   "stamp": "2|3.4|2026-12-29T07:49:28.948Z"
   },
   {
    "id": "d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a",
@@ -196,11 +196,11 @@
   {
    "id": "d7df776a-ebd5-4696-828f-e4cd097cd361",
    "name": "HOUNDS OF SAVLAR",
-   "version": "1.8",
-   "logo": "https://steamusercontent-a.akamaihd.net/ugc/12967355745633041731/DED9052619BA603461A942D0263DA457F62985D4/",
+   "version": "1.9",
+   "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_d7df776a_logo_bace31ffdf.png",
    "file": "custom/d7df776a-ebd5-4696-828f-e4cd097cd361.json",
-   "hash": "0a757665e014",
-   "stamp": "2|1.8|2026-12-22T13:35:50.255Z"
+   "hash": "ed225f24a841",
+   "stamp": "2|1.9|2026-12-28T23:42:08.344Z"
   },
   {
    "id": "79de5a19-1f7f-435c-bffe-6ea0c6a39ed3",
