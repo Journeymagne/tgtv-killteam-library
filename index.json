@@ -463,10 +463,14 @@
   },
   "pathfinders": {
    "file": "teams/pathfinders.json",
-   "version": "47ef5a340373",
+   "version": "8fe30fe53dd5",
    "sets": [
     {
      "name": "Pathfinders",
+     "count": 17
+    },
+    {
+     "name": "Pathfinders - Vior'la",
      "count": 17
     }
    ]
