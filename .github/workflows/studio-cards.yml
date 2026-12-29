@@ -4,6 +4,8 @@
 name: Studio cards
 
 on:
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     paths: [.github/workflows/studio-cards.yml, tools/build_custom.cjs, tools/build_custom_sets.py, tools/build_library.py, tools/custom_sets/**]
