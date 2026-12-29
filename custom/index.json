@@ -64,11 +64,17 @@
   {
    "id": "e535b4a1-0e61-4efc-a48e-658b376bfdff",
    "name": "Chosen of Alpharius",
-   "version": "1.0",
-   "logo": "https://steamusercontent-a.akamaihd.net/ugc/11645382723556151052/89F1AF3903DCE83EA35E3B6B609F54846EF462CB/",
+   "version": "1.1",
+   "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_e535b4a1_logo_baaf5e49a0.png",
    "file": "custom/e535b4a1-0e61-4efc-a48e-658b376bfdff.json",
-   "hash": "82e60102d693",
-   "stamp": "2|1.0|2026-12-23T10:27:12.725Z"
+   "hash": "8db8e735bd8f",
+   "stamp": "2|1.1|2026-12-29T13:56:50.267Z",
+   "models": {
+    "file": "custom/e535b4a1-0e61-4efc-a48e-658b376bfdff-models.json",
+    "hash": "49a7cca0beda",
+    "count": 6,
+    "source": "1|5a4d83874a25"
+   }
   },
   {
    "id": "cc0b0b24-f1de-4e55-9634-8330246fc5d4",
@@ -130,8 +136,8 @@
    },
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_6c539378_logo_7a7e6edf91.png",
    "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7.json",
-   "hash": "1b2b0d7a5dfb",
-   "stamp": "2|1.1|2026-12-29T08:10:39.013Z"
+   "hash": "152bba6fb268",
+   "stamp": "2|1.1|2026-12-29T13:08:33.872Z"
   },
   {
    "id": "95acd892-5a82-44e8-9fe8-86c19b5226b9",
