@@ -185,7 +185,7 @@ async function update(pictures) {
       const old = known.get(team.id), name = team.name.trim(), file = `custom/${team.id}.json`, models = `custom/${team.id}-models.json`;
       const set = path.join(__dirname, "custom_sets", team.id + ".json");
       const source = fs.existsSync(set) ? `${MINIATURES}|${sha(fs.readFileSync(set)).slice(0, 12)}` : undefined;
-      const cards = old?.stamp !== stamp(team), miniatures = source && (cards || old?.models?.source !== source);
+      const cards = old?.stamp !== stamp(team) || old.name !== name, miniatures = source && (cards || old?.models?.source !== source);
       if (!cards && !miniatures) { list.push(old); continue; }
       const before = fs.existsSync(path.join(ROOT, models)) ? fs.readFileSync(path.join(ROOT, models)) : null;
       try {
