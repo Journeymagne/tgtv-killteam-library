@@ -48,7 +48,10 @@ def card_of(operative):
     """An operative of a Studio project in the form of a published datacard."""
     stats, weapons = operative['stats'], []
     for weapon in operative.get('weapons') or []:
-        name = text_of(weapon['name']) + (f' ({text_of(weapon["mode"])})' if weapon.get('mode') else '')
+        name, mode = text_of(weapon['name']), text_of(weapon.get('mode'))
+        if mode.lower().startswith(name.lower()):  # "Plasma pistol (standard)" or just the name again
+            mode = mode[len(name):].strip(' ()')
+        name += f' ({mode})' if mode else ''
         rules = re.sub(r"''|\u2033|\u201d", '"', text_of(weapon.get('rules')))
         weapons.append({'name': name, 'type': weapon['kind'], 'weapon_rules': {}, 'stats': {
             'ATK': weapon['attacks'], 'HIT': weapon['hit'], 'DMG': weapon['damage'], 'WR': rules}})
