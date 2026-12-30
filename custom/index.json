@@ -95,7 +95,7 @@
    "stamp": "2|April 2026|2026-09-25T18:54:23.670Z",
    "models": {
     "file": "custom/46b37fd2-7fb3-484c-935a-1958bc56c322-models.json",
-    "hash": "c945775a503a",
+    "hash": "c7082832eb70",
     "count": 26,
     "source": "1|09b8d2c1b19e",
     "sets": [
@@ -469,7 +469,7 @@
    "version": "1.0",
    "models": {
     "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184-models.json",
-    "hash": "3a4736a38b1a",
+    "hash": "1f3140a3dc5e",
     "count": 14,
     "source": "1|d03cbf7f6381",
     "sets": [
@@ -620,7 +620,7 @@
    "stamp": "2|2.2 (reworked)|2026-12-29T21:32:57.113Z",
    "models": {
     "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd-models.json",
-    "hash": "7d336b0b5562",
+    "hash": "83fa7a04b595",
     "count": 19,
     "source": "1|d3fde9c995f1",
     "sets": [
@@ -628,7 +628,7 @@
       "name": "Warp Purifiers",
       "count": 9,
       "file": "custom/sets/581f08bc-bb61-4320-86ca-0a9b36b26fcd-1.json",
-      "version": "fa8e80c5e3b8"
+      "version": "059446133d02"
      },
      {
       "name": "Proxies: Grey Knights and Castellan Crowe",
