@@ -214,14 +214,14 @@
   {
    "id": "d78b2737-3a35-4ee3-813a-289ced4b95bc",
    "name": "FREEBOOTAZ",
-   "version": "3.0",
+   "version": "3.1",
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_d78b2737_logo_ad12883041.png",
    "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc.json",
-   "hash": "204d6a6c3650",
-   "stamp": "2|3.0|2026-12-29T19:08:16.058Z",
+   "hash": "2e16f4ff7677",
+   "stamp": "2|3.1|2026-12-30T07:53:05.665Z",
    "models": {
     "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc-models.json",
-    "hash": "ef976ffe42f7",
+    "hash": "d1f9cdb1530e",
     "count": 16,
     "source": "1|07b3ffaa3955"
    }
