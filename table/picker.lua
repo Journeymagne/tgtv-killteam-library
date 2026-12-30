@@ -238,66 +238,42 @@ local function loadScript(done)
         done(modelScript ~= nil)
     end)
 end
--- In the library's compact JSON each model's own JSON is escaped. These
--- unescaped boundaries let us skip other sets and decode one model per frame.
-local function setText(text, number, expected)
-    local _, first = text:find('"sets":[', 1, true)
-    if not first or text:sub(-4) ~= ']}]}' then return end
-    first = first + 1
-    for i = 1, number do
-        local boundary = text:find(']},{"name":', first, true)
-        if i == number then
-            if boundary and not expected then return end -- a new custom team with several sets
-            return text:sub(first, boundary and boundary + 1 or -3)
-        end
-        if not boundary then return end
-        first = boundary + 3
-    end
-end
-
-local function loadModels(entry, number, expected, done)
-    local url = LIBRARY_URL .. entry.file .. "?v=" .. (entry.version or entry.hash)
-    if lastModels and lastModels.url == url and lastModels.number == number then return done(lastModels.item) end
+-- Each download contains exactly one set. The combined files for multi-set
+-- teams are for older tables only, even if the requested file is unavailable.
+local function loadModels(entry, number, done)
+    local selected = entry.sets and entry.sets[number]
+    if not selected then return done(nil) end
+    if #entry.sets > 1 and selected.file == entry.file then return done(nil) end
+    local asset = #entry.sets == 1 and entry or selected
+    local revision = asset.version or asset.hash
+    if not asset.file or not revision then return done(nil) end
+    local url = LIBRARY_URL .. asset.file .. "?v=" .. revision
+    if lastModels and lastModels.url == url then return done(lastModels.item) end
     local version = session
-    local function finish(item)
-        lastModels = {url = url, number = number, item = item}
-        done(item)
-    end
     get(url, function(text)
         if version ~= session then return end
         if not text then return done(nil) end
-        -- Keep older tables usable when Studio adds, renames or removes sets.
-        local function readLibrary()
-            local data = decode(text)
-            if not data or type(data.sets) ~= "table" or #data.sets == 0 then return done(nil) end
-            local choices = {}
-            for i, item in ipairs(data.sets) do
-                if type(item.models) ~= "table" or not item.name then return done(nil) end
-                choices[i] = {name = item.name, count = #item.models}
-            end
-            local current = choices[number]
-            if current and ((not expected and #choices == 1) or
-                (expected and current.name == expected.name and current.count == expected.count)) then
-                return finish(data.sets[number])
-            end
-            done(nil, choices)
+
+        -- The builder emits compact JSON. A model's nested JSON is escaped,
+        -- so the outer object boundaries let us decode one miniature per frame.
+        local _, first = text:find('"sets":[', 1, true)
+        if not first or text:sub(-4) ~= ']}]}' or text:find(']},{"name":', first, true) then
+            return done(nil)
         end
-        local raw = setText(text, number, expected)
-        if not raw then return readLibrary() end
+        local raw = text:sub(first + 1, -3)
         local _, start = raw:find('"models":[', 1, true)
         local item = start and decode(raw:sub(1, start) .. ']}')
-        if not item or type(item.models) ~= "table" or (expected and item.name ~= expected.name) then
-            return readLibrary()
-        end
-        local function step(first)
+        if not item or item.name ~= selected.name or type(item.models) ~= "table" then return done(nil) end
+        local function step(pos)
             if version ~= session then return end
-            local boundary = raw:find('},{"name":', first, true)
-            local model = decode(raw:sub(first, boundary or -3))
-            if not model or not model.base or not model.json then return readLibrary() end
+            local boundary = raw:find('},{"name":', pos, true)
+            local model = decode(raw:sub(pos, boundary or -3))
+            if not model or not model.base or not model.json then return done(nil) end
             item.models[#item.models + 1] = model
             if boundary then return Wait.frames(function() step(boundary + 2) end, 1) end
-            if expected and #item.models ~= expected.count then return readLibrary() end
-            finish(item)
+            if #item.models ~= selected.count then return done(nil) end
+            lastModels = {url = url, item = item}
+            done(item)
         end
         step(start + 1)
     end)
@@ -707,12 +683,8 @@ local function loadSelection(player, number)
         show("sets")
         showSets()
     end
-    local function loaded(set, updated)
+    local function loaded(set)
         if version ~= session then return end
-        if updated then
-            team.sets = updated
-            return show("sets")
-        end
         if models and not set then return failed() end
         if not entry then return spawnTeam(player, set) end
         get(LIBRARY_URL .. entry.file .. "?v=" .. entry.hash, function(text)
@@ -722,12 +694,13 @@ local function loadSelection(player, number)
             spawnTeam(player, set, data.pieces)
         end)
     end
-    if models then loadModels(models, number, choice, loaded) else loaded(nil) end
+    if models then loadModels(models, number, loaded) else loaded(nil) end
 end
 
 function pickTeam(player, _, id)
     if screen ~= "teams" then return end
-    local number = tonumber(id:match("%d+"))
+    local number = tonumber(id:match("^team_(%d+)$") or "")
+    if not number then return end
     local entry = source == "custom" and custom.teams[number]
     local slug = entry and entry.slug or source == "official" and index.list[number]
     if not slug then return end
@@ -750,7 +723,8 @@ function pickTeam(player, _, id)
 end
 function pickSet(player, _, id)
     if screen ~= "sets" then return end
-    loadSelection(player, tonumber(id:match("%d+")))
+    local number = tonumber(id:match("^set_(%d+)$") or "")
+    if number then loadSelection(player, number) end
 end
 function back()
     session = session + 1

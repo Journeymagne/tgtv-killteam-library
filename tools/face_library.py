@@ -29,3 +29,6 @@ for f in [R+'index.json']+glob.glob(R+'custom/index*.json')+glob.glob(R+'custom/
         k=s.count(a);tot+=k;s=s.replace(a,b)
     open(f,'w',newline='',encoding='utf-8').write(s);print(f,s!=o)
 print('hashes replaced',tot,'of',len(H))
+import split_sets
+split_sets.refresh()
+split_sets.refresh(custom=True)

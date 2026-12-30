@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))  # python -I leaves the script's folder out
 import facing
+import split_sets
 
 ROOT = Path(__file__).resolve().parent.parent
 MOD = Path(r'X:\SteamLibrary\steamapps\common\Tabletop Simulator\Tabletop Simulator_Data\Mods\Workshop\3739101318.json')
@@ -382,16 +383,9 @@ def main():
         text = json.dumps({'team': slug, 'sets': sets}, ensure_ascii=False, separators=(',', ':'))
         out[f'teams/{slug}.json'] = text
         index['teams'][slug] = {'file': f'teams/{slug}.json', 'version': hashlib.sha256(text.encode()).hexdigest()[:12],
-                                'sets': [{'name': s['name'], 'count': len(s['models'])} for s in sets]}
+                                'sets': split_sets.catalog('teams', slug, sets, out)}
     out['index.json'] = json.dumps(index, ensure_ascii=False, indent=1)
-    for name, text in out.items():
-        path = ROOT / name
-        old = path.read_text(encoding='utf-8') if path.exists() else None
-        if old != text:
-            print(('NEW ' if old is None else 'CHANGED ') + name)
-            if '--dry-run' not in sys.argv:
-                path.parent.mkdir(exist_ok=True)
-                path.write_text(text, encoding='utf-8', newline='')
+    split_sets.write_files(out, 'teams', '--dry-run' in sys.argv)
     print(len(teams), 'teams,', sum(len(s) for s in teams.values()), 'sets,',
           sum(len(x['models']) for s in teams.values() for x in s), 'models,',
           sum(len(t.encode()) for t in out.values()) // 1024, 'KB')

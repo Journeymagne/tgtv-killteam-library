@@ -219,6 +219,8 @@ async function update(pictures) {
   const keep = new Set(list.flatMap(team => [team.id + ".json", team.id + "-models.json"]));
   for (const name of fs.readdirSync(OUT)) if (/^[0-9a-f-]{36}(-models)?\.json$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(OUT, name));
   fs.writeFileSync(INDEX, JSON.stringify({ schema: 1, teams: list }, null, 1) + "\n");
+  // Split only the final files, after any failed Studio updates have been rolled back.
+  execFileSync(process.env.PYTHON || "python", ["-I", "-X", "utf8", path.join(__dirname, "split_sets.py"), "--custom"], { stdio: "inherit" });
   const reported = read(FAILED);
   fs.writeFileSync(FAILED, JSON.stringify(failed, null, 1) + "\n");
   console.log(news.length ? "Updated from Studio: " + news.join(", ") : "Nothing changed in Studio.");

@@ -13,7 +13,13 @@
     "file": "custom/fa53dfd5-3485-4928-9f58-4a1ec7bb002f-models.json",
     "hash": "f5fb31f374ac",
     "count": 34,
-    "source": "1|47314cd5f999"
+    "source": "1|47314cd5f999",
+    "sets": [
+     {
+      "name": "Proxies: Battle Sisters, Retributors and Novitiates",
+      "count": 34
+     }
+    ]
    }
   },
   {
@@ -28,7 +34,13 @@
     "file": "custom/269e290e-fee8-4b5e-b053-be486d8e0d0e-models.json",
     "hash": "a9eaa37c886c",
     "count": 35,
-    "source": "1|afa97610a841"
+    "source": "1|afa97610a841",
+    "sets": [
+     {
+      "name": "Proxies: Big Mek, Killa Kan and Mekboyz",
+      "count": 35
+     }
+    ]
    }
   },
   {
@@ -43,7 +55,13 @@
     "file": "custom/bfaec843-ba9c-459d-a2e6-6061aa02a6ce-models.json",
     "hash": "63a17435b6ee",
     "count": 17,
-    "source": "1|5fabaf817f8c"
+    "source": "1|5fabaf817f8c",
+    "sets": [
+     {
+      "name": "Proxies: Wyches by Clostry",
+      "count": 17
+     }
+    ]
    }
   },
   {
@@ -54,7 +72,13 @@
     "file": "custom/ce693d96-ab1f-44d8-ae8a-725dec271aa1-models.json",
     "hash": "c4a0172013bc",
     "count": 16,
-    "source": "1|a624ed7c0080"
+    "source": "1|a624ed7c0080",
+    "sets": [
+     {
+      "name": "Cadian and Krieg proxies by HolyPineapple",
+      "count": 16
+     }
+    ]
    },
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_ce693d96_logo_45385677ad.png",
    "file": "custom/ce693d96-ab1f-44d8-ae8a-725dec271aa1.json",
@@ -73,7 +97,13 @@
     "file": "custom/46b37fd2-7fb3-484c-935a-1958bc56c322-models.json",
     "hash": "c945775a503a",
     "count": 26,
-    "source": "1|09b8d2c1b19e"
+    "source": "1|09b8d2c1b19e",
+    "sets": [
+     {
+      "name": "Proxies: Khorne Berzerkers and Legionaries",
+      "count": 26
+     }
+    ]
    }
   },
   {
@@ -88,7 +118,13 @@
     "file": "custom/f1ba05d6-d3b7-40aa-9e75-db3b2d440ea6-models.json",
     "hash": "b5989801a791",
     "count": 22,
-    "source": "1|b0bc0fe6939a"
+    "source": "1|b0bc0fe6939a",
+    "sets": [
+     {
+      "name": "Proxies: Wraith constructs and Craftworld guardians",
+      "count": 22
+     }
+    ]
    }
   },
   {
@@ -103,7 +139,13 @@
     "file": "custom/e535b4a1-0e61-4efc-a48e-658b376bfdff-models.json",
     "hash": "c784d2355d24",
     "count": 6,
-    "source": "1|5a4d83874a25"
+    "source": "1|5a4d83874a25",
+    "sets": [
+     {
+      "name": "Chosen of Alpharius",
+      "count": 6
+     }
+    ]
    }
   },
   {
@@ -114,7 +156,13 @@
     "file": "custom/cc0b0b24-f1de-4e55-9634-8330246fc5d4-models.json",
     "hash": "c07df218ac19",
     "count": 17,
-    "source": "1|ffbe886c7708"
+    "source": "1|ffbe886c7708",
+    "sets": [
+     {
+      "name": "Death Korps proxies",
+      "count": 17
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12947584367434426663/D4822BD3DA978C4C18623EAA37D6C2C334B06F54/",
    "file": "custom/cc0b0b24-f1de-4e55-9634-8330246fc5d4.json",
@@ -133,7 +181,13 @@
     "file": "custom/2e6db229-8dd3-4d77-a199-e6e432e7a9eb-models.json",
     "hash": "97b649736a79",
     "count": 10,
-    "source": "1|dcf7a06dd016"
+    "source": "1|dcf7a06dd016",
+    "sets": [
+     {
+      "name": "Necrons: Savage Boii and Tomb Worlds",
+      "count": 10
+     }
+    ]
    }
   },
   {
@@ -148,7 +202,13 @@
     "file": "custom/98d39c1b-7395-4794-b0b8-46d8c3107d27-models.json",
     "hash": "4699d5127a25",
     "count": 12,
-    "source": "1|8a5d7cf7d30b"
+    "source": "1|8a5d7cf7d30b",
+    "sets": [
+     {
+      "name": "Proxies: Meganobz, Big Mek and Nobz",
+      "count": 12
+     }
+    ]
    }
   },
   {
@@ -159,7 +219,13 @@
     "file": "custom/424c1b67-4f0b-4fd2-84f3-20832bca0700-models.json",
     "hash": "932c35ae926d",
     "count": 43,
-    "source": "1|859ec7eb6627"
+    "source": "1|859ec7eb6627",
+    "sets": [
+     {
+      "name": "Proxies: all seven aspects",
+      "count": 43
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/9619443358441997667/9C314ACBB45E276BC47625373924435B7E61A705/",
    "file": "custom/424c1b67-4f0b-4fd2-84f3-20832bca0700.json",
@@ -174,7 +240,13 @@
     "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7-models.json",
     "hash": "d9ec289187bf",
     "count": 11,
-    "source": "1|3b73be5c2bdd"
+    "source": "1|3b73be5c2bdd",
+    "sets": [
+     {
+      "name": "Disciples of Tzeentch by DHK",
+      "count": 11
+     }
+    ]
    },
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_6c539378_logo_7a7e6edf91.png",
    "file": "custom/6c539378-b85c-4e7d-b89b-0cfcf7bb4bd7.json",
@@ -193,7 +265,13 @@
     "file": "custom/95acd892-5a82-44e8-9fe8-86c19b5226b9-models.json",
     "hash": "4d0057559393",
     "count": 16,
-    "source": "1|28743b2a1476"
+    "source": "1|28743b2a1476",
+    "sets": [
+     {
+      "name": "Proxies: Krieg artillery observers",
+      "count": 16
+     }
+    ]
    }
   },
   {
@@ -208,7 +286,13 @@
     "file": "custom/9787dbf8-2f5c-42c0-9599-033c9de0133c-models.json",
     "hash": "d6ea6fc451c1",
     "count": 11,
-    "source": "1|7049a8a5d40b"
+    "source": "1|7049a8a5d40b",
+    "sets": [
+     {
+      "name": "Proxies: Archon, Klaivex, Incubi and Sslyth",
+      "count": 11
+     }
+    ]
    }
   },
   {
@@ -223,7 +307,13 @@
     "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc-models.json",
     "hash": "d1f9cdb1530e",
     "count": 16,
-    "source": "1|07b3ffaa3955"
+    "source": "1|07b3ffaa3955",
+    "sets": [
+     {
+      "name": "Proxies: Pirate Nobz, Flash Git and Boyz",
+      "count": 16
+     }
+    ]
    }
   },
   {
@@ -238,7 +328,13 @@
     "file": "custom/498ca430-1b15-4981-b05e-b9ce6f096a65-models.json",
     "hash": "ef289d68a42d",
     "count": 14,
-    "source": "1|3975771aec96"
+    "source": "1|3975771aec96",
+    "sets": [
+     {
+      "name": "Proxies: Alpha Legion, cultists and agents",
+      "count": 14
+     }
+    ]
    }
   },
   {
@@ -249,7 +345,13 @@
     "file": "custom/d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a-models.json",
     "hash": "dd780775ee61",
     "count": 25,
-    "source": "1|14d57a16980e"
+    "source": "1|14d57a16980e",
+    "sets": [
+     {
+      "name": "Proxies: Boyz, Nobz and Kommandos",
+      "count": 25
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/14144700517820905735/841A49F22809D8CECBE3806A4A32FE1B832C66A0/",
    "file": "custom/d2d1a8aa-7c71-4ff0-8036-3d56b35f2f5a.json",
@@ -268,7 +370,13 @@
     "file": "custom/a2f42c18-c539-484e-947a-5003c3205862-models.json",
     "hash": "7cbe76cda394",
     "count": 20,
-    "source": "1|19eb8648f411"
+    "source": "1|19eb8648f411",
+    "sets": [
+     {
+      "name": "Proxies: Grimnyr, Ironkin and E-COGs",
+      "count": 20
+     }
+    ]
    }
   },
   {
@@ -283,7 +391,13 @@
     "file": "custom/d7df776a-ebd5-4696-828f-e4cd097cd361-models.json",
     "hash": "ac617b7054c7",
     "count": 28,
-    "source": "1|573f3dfbeb6f"
+    "source": "1|573f3dfbeb6f",
+    "sets": [
+     {
+      "name": "Proxies: Commissar and renegade guardsmen",
+      "count": 28
+     }
+    ]
    }
   },
   {
@@ -298,7 +412,13 @@
     "file": "custom/79de5a19-1f7f-435c-bffe-6ea0c6a39ed3-models.json",
     "hash": "858eae44a069",
     "count": 22,
-    "source": "1|083049760599"
+    "source": "1|083049760599",
+    "sets": [
+     {
+      "name": "Proxies: Alpha Legion and Raven Guard by Journey",
+      "count": 22
+     }
+    ]
    }
   },
   {
@@ -309,7 +429,13 @@
     "file": "custom/425ff8a3-83c2-49bf-9f46-b9e72bd060c2-models.json",
     "hash": "d89be002d805",
     "count": 12,
-    "source": "1|97b879313576"
+    "source": "1|97b879313576",
+    "sets": [
+     {
+      "name": "Daemons of Slaanesh by KK",
+      "count": 12
+     }
+    ]
    },
    "logo": "https://raw.githubusercontent.com/Journeymagne/tgtv-killteam-library/pictures/KTCustom_425ff8a3_logo_46886eb714.png",
    "file": "custom/425ff8a3-83c2-49bf-9f46-b9e72bd060c2.json",
@@ -324,7 +450,13 @@
     "file": "custom/e42a7daa-e45b-4fc9-8246-e5b0c68a05b4-models.json",
     "hash": "d918d8d4b1d0",
     "count": 6,
-    "source": "1|2044b408dac5"
+    "source": "1|2044b408dac5",
+    "sets": [
+     {
+      "name": "Officio Assassinorum by iJimbo",
+      "count": 6
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/17525098610484226541/725179364999F520227237DC232621171F9A8461/",
    "file": "custom/e42a7daa-e45b-4fc9-8246-e5b0c68a05b4.json",
@@ -339,7 +471,13 @@
     "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184-models.json",
     "hash": "3a4736a38b1a",
     "count": 14,
-    "source": "1|d03cbf7f6381"
+    "source": "1|d03cbf7f6381",
+    "sets": [
+     {
+      "name": "Prince's Chosen by Vermilion",
+      "count": 14
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/15647254036069937538/A097F9C57E2D3170B0403A7C70DE9D8BA68CB526/",
    "file": "custom/06c18287-f948-4ce1-89fb-10b13ee4e184.json",
@@ -354,7 +492,13 @@
     "file": "custom/9688be9f-db2f-4085-b468-505d1aa6afbc-models.json",
     "hash": "34c0aefaeb6b",
     "count": 7,
-    "source": "1|d295bffbff84"
+    "source": "1|d295bffbff84",
+    "sets": [
+     {
+      "name": "Red Corsairs by Journey",
+      "count": 7
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/12852873858972446850/717E379748EB4F4D2016BD92D137168D9F3F6850/",
    "file": "custom/9688be9f-db2f-4085-b468-505d1aa6afbc.json",
@@ -373,7 +517,13 @@
     "file": "custom/c9d395d5-b51e-4751-920f-c38f5dbde3dc-models.json",
     "hash": "f06819961889",
     "count": 16,
-    "source": "1|ee881030ee3f"
+    "source": "1|ee881030ee3f",
+    "sets": [
+     {
+      "name": "Proxies: Grey Knights, Purifiers and Interceptors",
+      "count": 16
+     }
+    ]
    }
   },
   {
@@ -388,7 +538,13 @@
     "file": "custom/86d6ee01-d1f0-4975-b90a-e5956d1e416c-models.json",
     "hash": "e723afcc3314",
     "count": 12,
-    "source": "1|8e95d7fa8e8d"
+    "source": "1|8e95d7fa8e8d",
+    "sets": [
+     {
+      "name": "Proxies: Farseers, Warlocks and Storm Guardians",
+      "count": 12
+     }
+    ]
    }
   },
   {
@@ -403,7 +559,13 @@
     "file": "custom/067c8b19-a730-489b-a8e7-5628306d2701-models.json",
     "hash": "4fcc9b2293d9",
     "count": 18,
-    "source": "1|970ff4b5408d"
+    "source": "1|970ff4b5408d",
+    "sets": [
+     {
+      "name": "Proxies: Obsidius Mallex, Blooded and allies",
+      "count": 18
+     }
+    ]
    }
   },
   {
@@ -418,7 +580,13 @@
     "file": "custom/1a13801d-0051-4dd6-b288-ef0b1a16deea-models.json",
     "hash": "c1a73974db13",
     "count": 25,
-    "source": "1|bf6843200207"
+    "source": "1|bf6843200207",
+    "sets": [
+     {
+      "name": "Proxies: Custodes and Sisters of Silence",
+      "count": 25
+     }
+    ]
    }
   },
   {
@@ -429,7 +597,13 @@
     "file": "custom/990a8b8c-975e-4c23-8dad-6286ca39b183-models.json",
     "hash": "918e58efbb80",
     "count": 10,
-    "source": "1|608b15e237a5"
+    "source": "1|608b15e237a5",
+    "sets": [
+     {
+      "name": "Proxies: Leapers and Lictors",
+      "count": 10
+     }
+    ]
    },
    "logo": "https://steamusercontent-a.akamaihd.net/ugc/17664013269107779766/A154F5A37F5B5FD26276FF2C7A1AD5C8C78C9E73/",
    "file": "custom/990a8b8c-975e-4c23-8dad-6286ca39b183.json",
@@ -448,7 +622,21 @@
     "file": "custom/581f08bc-bb61-4320-86ca-0a9b36b26fcd-models.json",
     "hash": "7d336b0b5562",
     "count": 19,
-    "source": "1|d3fde9c995f1"
+    "source": "1|d3fde9c995f1",
+    "sets": [
+     {
+      "name": "Warp Purifiers",
+      "count": 9,
+      "file": "custom/sets/581f08bc-bb61-4320-86ca-0a9b36b26fcd-1.json",
+      "version": "fa8e80c5e3b8"
+     },
+     {
+      "name": "Proxies: Grey Knights and Castellan Crowe",
+      "count": 10,
+      "file": "custom/sets/581f08bc-bb61-4320-86ca-0a9b36b26fcd-2.json",
+      "version": "3b56d0048725"
+     }
+    ]
    }
   }
  ]
