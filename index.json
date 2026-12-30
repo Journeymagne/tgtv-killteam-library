@@ -89,7 +89,7 @@
   },
   "brood-brothers": {
    "file": "teams/brood-brothers.json",
-   "version": "2317981a9c9f",
+   "version": "1b46ac11d58c",
    "sets": [
     {
      "name": "Brood Brothers",
@@ -351,11 +351,11 @@
   },
   "hernkyn-yaegirs": {
    "file": "teams/hernkyn-yaegirs.json",
-   "version": "8f246b97f5d1",
+   "version": "f40c509f2364",
    "sets": [
     {
      "name": "Hernkyn Yaegirs",
-     "count": 13
+     "count": 17
     }
    ]
   },
