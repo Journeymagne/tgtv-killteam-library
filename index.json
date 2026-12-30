@@ -651,7 +651,7 @@
   },
   "sanctifiers": {
    "file": "teams/sanctifiers.json",
-   "version": "74f4333d5d16",
+   "version": "955e875ce7bd",
    "sets": [
     {
      "name": "Sanctifiers",
