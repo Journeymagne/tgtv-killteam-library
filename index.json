@@ -547,7 +547,7 @@
   },
   "novitiates": {
    "file": "teams/novitiates.json",
-   "version": "10d400f4c12e",
+   "version": "61c255acea32",
    "sets": [
     {
      "name": "KT3 operatives DEC 26",
@@ -651,7 +651,7 @@
   },
   "sanctifiers": {
    "file": "teams/sanctifiers.json",
-   "version": "64660957e325",
+   "version": "74f4333d5d16",
    "sets": [
     {
      "name": "Sanctifiers",
