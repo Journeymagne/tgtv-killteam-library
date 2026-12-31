@@ -305,13 +305,21 @@
    "stamp": "2|3.1|2026-12-30T07:53:05.665Z",
    "models": {
     "file": "custom/d78b2737-3a35-4ee3-813a-289ced4b95bc-models.json",
-    "hash": "d1f9cdb1530e",
-    "count": 16,
-    "source": "1|07b3ffaa3955",
+    "hash": "a9329dca4b71",
+    "count": 27,
+    "source": "1|3a2bcb0b94d8",
     "sets": [
      {
+      "name": "Flash Gitz by Journey",
+      "count": 11,
+      "file": "custom/sets/d78b2737-3a35-4ee3-813a-289ced4b95bc-1.json",
+      "version": "fdd97e7b660f"
+     },
+     {
       "name": "Proxies: Pirate Nobz, Flash Git and Boyz",
-      "count": 16
+      "count": 16,
+      "file": "custom/sets/d78b2737-3a35-4ee3-813a-289ced4b95bc-2.json",
+      "version": "d86b1cd9726c"
      }
     ]
    }
